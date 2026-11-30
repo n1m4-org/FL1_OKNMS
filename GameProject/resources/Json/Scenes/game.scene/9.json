@@ -1,0 +1,34 @@
+{
+  "id": 9,
+  "type": "Actor",
+  "parent": 16,
+  "properties": {
+    "active": true,
+    "name": "ScoreView",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "script": "ScoreView",
+        "smoothDurationMs": 3.0
+      }
+    },
+    "UILayoutComponent": {
+      "type": "UILayoutComponent",
+      "order": 1,
+      "properties": {
+        "layout": "UIScoreView",
+        "sortingOrder": 0,
+        "visible": true
+      }
+    }
+  }
+}
