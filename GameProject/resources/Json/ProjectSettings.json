@@ -7,7 +7,7 @@
         "Height": 1080,
         "Resizable": true,
         "StartFullscreen": false,
-        "TargetFPS": 0,
+        "TargetFPS": 60,
         "VSync": true,
         "Width": 1920
     },

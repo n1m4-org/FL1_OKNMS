@@ -56,5 +56,5 @@ private:
     float remainingTime_ = 0.0f;
 
     TPROPERTY(Visible)
-    State state_ = State::Ready; 
+    State state_ = State::Ready;
 };

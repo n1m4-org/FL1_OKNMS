@@ -43,9 +43,6 @@
     <ClCompile Include="Script\system\score\ScoreView.cpp">
       <Filter>Script\system\score</Filter>
     </ClCompile>
-    <ClCompile Include="Script\system\TimeLimit.cpp">
-      <Filter>Script\system</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
@@ -58,6 +55,12 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Script\system\timelimit\TimeLimit.cpp" />
+    <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp" />
+    <ClCompile Include="Source\system\node\BTUILayout.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -158,9 +161,6 @@
     <ClInclude Include="Script\system\score\ScoreView.h">
       <Filter>Script\system\score</Filter>
     </ClInclude>
-    <ClInclude Include="Script\system\TimeLimit.h">
-      <Filter>Script\system</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Director\Lane.h">
       <Filter>Source\Director</Filter>
     </ClInclude>
@@ -185,5 +185,10 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Script\system\timelimit\TimeLimit.h" />
+    <ClInclude Include="Script\system\timelimit\TimeLimitView.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h" />
+    <ClInclude Include="Source\system\node\BTUILayout.h" />
   </ItemGroup>
 </Project>

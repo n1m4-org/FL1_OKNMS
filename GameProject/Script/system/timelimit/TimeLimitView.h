@@ -16,6 +16,7 @@ public:
 
 private:
     TimeLimit* GetTimeLimitScript() const;
+    void SetTimeLimitToBlackboard() const;
     void UpdateText();
 
     TimeLimit* pTimeLimit_ = nullptr;

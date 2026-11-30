@@ -4,6 +4,9 @@
 #include <Actor.h>
 #include <UILayout.h>
 #include <utility/GameLog.h>
+#include <BehaviorTreeComponent.h>
+#include <BehaviorTree.h>
+#include <cmath>
 
 
 using namespace Tako;
@@ -15,6 +18,9 @@ void TimeLimitView::BeginPlay()
     {
         GameLog::Error(*this, "TimeLimit スクリプトが見つかりませんでした。");
     }
+
+    /// TimeLimit スクリプトを Blackboard に設定する
+    SetTimeLimitToBlackboard();
 
     /// UILayoutComponentが設定されているか確認する
     if (!GetOwner()->GetComponent<UILayoutComponent>())
@@ -40,6 +46,24 @@ TimeLimit* TimeLimitView::GetTimeLimitScript() const
     }
 
     return timeLimitActor->GetScript<TimeLimit>();
+}
+
+void TimeLimitView::SetTimeLimitToBlackboard() const
+{
+    if (!pTimeLimit_) return;
+
+    BehaviorTreeComponent* component = nullptr;
+    component = GetOwner()->GetComponent<BehaviorTreeComponent>();
+    if (!component)
+    {
+        GameLog::Error(*this, "BehaviorTreeComponent が設定されていません。");
+        return;
+    }
+
+    // Blackboard に TimeLimitView のポインタを設定する
+    auto bb = component->GetTree().GetBlackboard();
+    bb->SetPtr("TimeLimit", pTimeLimit_);
+    bb->SetPtr("TimeLimitView", this);
 }
 
 void TimeLimitView::UpdateText()

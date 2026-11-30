@@ -1,0 +1,44 @@
+{
+  "id": 24,
+  "type": "Actor",
+  "parent": 23,
+  "properties": {
+    "active": true,
+    "name": "TimeLimitView",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "BehaviorTreeComponent": {
+      "type": "BehaviorTreeComponent",
+      "order": 2,
+      "properties": {
+        "autoTick": true,
+        "tree": "BTTimeLimitView"
+      }
+    },
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "script": "TimeLimitView",
+        "timeLimitActor": {
+          "actor": 6
+        }
+      }
+    },
+    "UILayoutComponent": {
+      "type": "UILayoutComponent",
+      "order": 1,
+      "properties": {
+        "layout": "UITimeLimit",
+        "sortingOrder": 0,
+        "visible": true
+      }
+    }
+  }
+}
