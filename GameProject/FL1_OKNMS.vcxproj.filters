@@ -4,6 +4,9 @@
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp">
       <Filter>Script\system\MicroController</Filter>
     </ClCompile>
+    <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp">
+      <Filter>Script\system\MicroController</Filter>
+    </ClCompile>
     <ClCompile Include="Script\system\event\TimeUp.cpp">
       <Filter>Script\system\event</Filter>
     </ClCompile>
@@ -126,6 +129,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Script\system\MicroController\MiconConnection.h">
+      <Filter>Script\system\MicroController</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h">
       <Filter>Script\system\MicroController</Filter>
     </ClInclude>
     <ClInclude Include="Script\system\event\TimeUp.h">

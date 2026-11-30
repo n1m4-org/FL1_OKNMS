@@ -72,6 +72,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp" />
+    <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp" />
     <ClCompile Include="Script\system\event\TimeUp.cpp" />
     <ClCompile Include="Script\Eating\Plate.cpp" />
     <ClCompile Include="Script\Eating\Eater.cpp" />
@@ -95,6 +96,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Script\system\MicroController\MiconConnection.h" />
+    <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h" />
     <ClInclude Include="Script\system\event\TimeUp.h" />
     <ClInclude Include="Script\Eating\Plate.h" />
     <ClInclude Include="Script\Eating\Eater.h" />
