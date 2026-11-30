@@ -9,7 +9,7 @@
 #include <Input.h>
 
 #include "Script/Entity/Kamisama.h"
-#include "Eating/Plate.h"
+#include "Script/Director/LaneManager.h"
 #include <utility/GameLog.h>
 
 #ifdef TAKO_EDITOR
@@ -33,22 +33,12 @@ void KamisamaDirector::BeginPlay()
     kamisamas_.clear();
     kamisamas_.reserve(kMaxKamisamaCount);
 
-    pLanes_.clear();
-    pLanes_.reserve(2); 
-    
-    auto actor = GetOwner()->Resolve(plateA_);
-    auto plate = actor ? actor->GetScript<Plate>() : nullptr;
-
-    auto lane1 = std::make_unique<Lane>();
-    lane1->Initialize({ -5.0f, 0, -20.0f }, plate);
-    pLanes_.push_back(std::move(lane1));
-
-    actor = GetOwner()->Resolve(plateB_);
-    plate = actor ? actor->GetScript<Plate>() : nullptr;
-
-    auto lane2 = std::make_unique<Lane>();
-    lane2->Initialize({ 5.0f, 0, -20.0f }, plate);
-    pLanes_.push_back(std::move(lane2));
+    Tako::Actor* actor = GetOwner()->Resolve(laneManager_);
+    pLaneManager_ = actor ? actor->GetScript<LaneManager>() : nullptr;
+    if (!pLaneManager_)
+    {
+        GameLog::Error(*this, "LaneManager is not set");
+    }
 
     Spawn();
     Spawn();
@@ -56,8 +46,12 @@ void KamisamaDirector::BeginPlay()
 
 void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
 {
-    for (auto& lane : pLanes_)
+    if (!pLaneManager_) return;
+
+    for (const auto& lane : pLaneManager_->GetLanes())
     {
+        if (!lane) continue;
+
         if (auto kamisama = lane->GetKamisama(); kamisama && ShouldExit(*kamisama))
         {
             kamisama->BeginExit();
@@ -98,8 +92,12 @@ void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
 
 void KamisamaDirector::LateTick([[maybe_unused]] float deltaTime)
 {
-    for(const auto& lane : pLanes_)
+    if (!pLaneManager_) return;
+
+    for (const auto& lane : pLaneManager_->GetLanes())
     {
+        if (!lane) continue;
+
         if(auto kamisama = lane->GetKamisama(); kamisama && kamisama->IsExited())
         {
             lane->DetachKamisama();

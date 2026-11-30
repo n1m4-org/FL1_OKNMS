@@ -9,10 +9,18 @@ class Plate;
 class Lane
 {
 public:
+    enum class Side
+    {
+        Left,
+        Right,
+
+        Count
+    };
+
     Lane() = default;
     ~Lane() = default;
 
-    void Initialize(const Tako::Vector3& position, Plate* plate);
+    void Initialize(const Tako::Vector3& position, Plate* plate, Side side);
 
     const Tako::Vector3& GetPosition() const { return position_; }
 
@@ -26,10 +34,12 @@ public:
 
     Plate* GetPlate() const { return pPlate_; }
     Kamisama* GetKamisama() const { return pKamisama_; }
+    Side GetSide() const { return side_; }
 
 private:
 
     Tako::Vector3 position_;
+    Side side_ = Side::Left;
 
     Kamisama* pKamisama_ = nullptr;
     Plate* pPlate_ = nullptr;

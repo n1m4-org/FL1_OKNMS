@@ -16,6 +16,9 @@
     <ClCompile Include="Script\Director\KamisamaDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Script\Director\LaneManager.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\Entity\Kamisama.cpp">
       <Filter>Script\Entity</Filter>
     </ClCompile>
@@ -138,6 +141,9 @@
       <Filter>Script\Eating</Filter>
     </ClInclude>
     <ClInclude Include="Script\Director\KamisamaDirector.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\Director\LaneManager.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Script\Entity\Kamisama.h">

@@ -1,14 +1,12 @@
 #include "Lane.h"
 
-void Lane::Initialize(const Tako::Vector3& position, Plate* plate)
+void Lane::Initialize(const Tako::Vector3& position, Plate* plate, Side side)
 {
-    position_ = position;
     pKamisama_ = nullptr;
-
-    if(!plate) return;
+    position_ = position;
     pPlate_ = plate;
+    side_ = side;
 }
-
 
 void Lane::AttachKamisama(Kamisama* kamisama)
 {
@@ -17,6 +15,7 @@ void Lane::AttachKamisama(Kamisama* kamisama)
 
     pKamisama_ = kamisama;
 }
+
 void Lane::DetachKamisama()
 {
     pKamisama_ = nullptr;

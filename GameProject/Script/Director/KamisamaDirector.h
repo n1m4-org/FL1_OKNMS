@@ -1,7 +1,6 @@
 #pragma once
 
 #include <ActorRef.h>
-#include <memory>
 #include <vector>
 
 #include <Script.h>
@@ -9,6 +8,7 @@
 #include "Source/Director/Lane.h"
 
 class Kamisama;
+class LaneManager;
 
 /// <summary>
 /// かみさまの出現、退場管理を行うクラス。
@@ -19,11 +19,8 @@ class KamisamaDirector : public Tako::Script
 {
     GENERATED_BODY()
 
-    TPROPERTY(Edit, Required, ActorWith = "Plate")
-    Tako::ActorRef plateA_;
-    
-    TPROPERTY(Edit, Required, ActorWith = "Plate")
-    Tako::ActorRef plateB_;
+    TPROPERTY(Edit, Required, ActorWith = "LaneManager")
+    Tako::ActorRef laneManager_;
 
 public:
     void BeginPlay() override;
@@ -54,5 +51,6 @@ private:
     // Kamisama.prefab.json から Spawn した Actor のスクリプト。Actor はシーンが持つ
     std::vector<Kamisama*> kamisamas_;
 
-    std::vector<std::unique_ptr<Lane>> pLanes_;
+    // レーンの持ち主。同じシーンに最初から置かれ Play 中は消えないので、BeginPlay で取って持っておく
+    LaneManager* pLaneManager_ = nullptr;
 };
