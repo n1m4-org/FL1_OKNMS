@@ -199,9 +199,11 @@ void Eater::Eat()
     if(!pPlate_ || !gauge) return;
 
     const float taken = pPlate_->Take(pends_);
-    gauge->Charge(taken * percentMul);
-
     pends_ = 0.f;
+ 
+    if (taken <= 0.f) return;
+
+    gauge->Charge(taken * percentMul);
 
     if(auto audio = GetOwner()->GetComponent<Tako::AudioSourceComponent>())
     {
