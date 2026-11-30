@@ -12,6 +12,11 @@ class Plate : public Tako::Script {
     float amount_ = 1.0f;
 
 public:
+    /** @brief 皿に盛る
+     *  @param amount 盛る量
+     */
+    void Add(float amount);
+
     /** @brief 皿から取る
      * @param amount 取りたい量(希望)
      * @return 実際に取れた量(現実)
