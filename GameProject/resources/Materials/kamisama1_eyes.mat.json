@@ -1,0 +1,37 @@
+{
+    "Shader": "Lit",
+    "Textures": {
+        "gTexture": "kamisama1/eyes.png"
+    },
+    "Values": {
+        "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "enableEnvMap": 0,
+        "enableHighlight": 1,
+        "enableLighting": 1,
+        "envMapCoefficient": 1.0,
+        "shininess": 15.0,
+        "uvTransform": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+        ]
+    }
+}
