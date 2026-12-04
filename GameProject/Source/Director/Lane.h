@@ -3,6 +3,7 @@
 #include <Vector3.h>
 
 
+class Akuryo;
 class Kamisama;
 class Plate;
 
@@ -28,13 +29,22 @@ public:
 
     void DetachKamisama();
 
+    void AttachAkuryo(Akuryo* akuryo);
+
+    void DetachAkuryo();
+
     bool IsAttached() const { return pKamisama_ != nullptr; }
 
     bool IsAttachedTo(Kamisama* kamisama) const { return pKamisama_ == kamisama; }
 
+    void ReceiveInput(float amount) const;
+
+    bool HasAkuryo() const { return pAkuryo_ != nullptr; }
+
     Plate* GetPlate() const { return pPlate_; }
     Kamisama* GetKamisama() const { return pKamisama_; }
     Side GetSide() const { return side_; }
+    Akuryo* GetAkuryo() const { return pAkuryo_; }
 
 private:
 
@@ -43,4 +53,5 @@ private:
 
     Kamisama* pKamisama_ = nullptr;
     Plate* pPlate_ = nullptr;
+    Akuryo* pAkuryo_ = nullptr;
 };

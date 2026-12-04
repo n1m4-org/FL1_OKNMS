@@ -16,8 +16,14 @@
     <ClCompile Include="Script\Director\KamisamaDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Script\Director\LaneInput.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\Director\LaneManager.cpp">
       <Filter>Script\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\Entity\Akuryo.cpp">
+      <Filter>Script\Entity</Filter>
     </ClCompile>
     <ClCompile Include="Script\Entity\Kamisama.cpp">
       <Filter>Script\Entity</Filter>
@@ -143,8 +149,14 @@
     <ClInclude Include="Script\Director\KamisamaDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
+    <ClInclude Include="Script\Director\LaneInput.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
     <ClInclude Include="Script\Director\LaneManager.h">
       <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\Entity\Akuryo.h">
+      <Filter>Script\Entity</Filter>
     </ClInclude>
     <ClInclude Include="Script\Entity\Kamisama.h">
       <Filter>Script\Entity</Filter>

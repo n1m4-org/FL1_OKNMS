@@ -76,7 +76,9 @@
     <ClCompile Include="Script\Eating\Plate.cpp" />
     <ClCompile Include="Script\Eating\Eater.cpp" />
     <ClCompile Include="Script\Director\KamisamaDirector.cpp" />
+    <ClCompile Include="Script\Director\LaneInput.cpp" />
     <ClCompile Include="Script\Director\LaneManager.cpp" />
+    <ClCompile Include="Script\Entity\Akuryo.cpp" />
     <ClCompile Include="Script\Entity\Kamisama.cpp" />
     <ClCompile Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.cpp" />
     <ClCompile Include="Script\system\combo\ComboManager.cpp" />
@@ -100,7 +102,9 @@
     <ClInclude Include="Script\Eating\Plate.h" />
     <ClInclude Include="Script\Eating\Eater.h" />
     <ClInclude Include="Script\Director\KamisamaDirector.h" />
+    <ClInclude Include="Script\Director\LaneInput.h" />
     <ClInclude Include="Script\Director\LaneManager.h" />
+    <ClInclude Include="Script\Entity\Akuryo.h" />
     <ClInclude Include="Script\Entity\Kamisama.h" />
     <ClInclude Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.h" />
     <ClInclude Include="Script\system\combo\ComboManager.h" />
