@@ -87,10 +87,17 @@
     <ClCompile Include="Script\system\score\PointTable.cpp" />
     <ClCompile Include="Script\system\score\ScoreManager.cpp" />
     <ClCompile Include="Script\system\score\ScoreView.cpp" />
-    <ClCompile Include="Script\system\TimeLimit.cpp" />
+    <ClCompile Include="Script\system\timelimit\TimeLimit.cpp" />
+    <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp" />
     <ClCompile Include="Source\Director\Lane.cpp" />
     <ClCompile Include="Source\system\EventListener.cpp" />
     <ClCompile Include="Source\system\EventSubscription.cpp" />
+    <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp" />
+    <ClCompile Include="Source\system\node\BTUILayout.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp" />
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp" />
   </ItemGroup>
@@ -112,15 +119,24 @@
     <ClInclude Include="Script\system\score\PointTable.h" />
     <ClInclude Include="Script\system\score\ScoreManager.h" />
     <ClInclude Include="Script\system\score\ScoreView.h" />
-    <ClInclude Include="Script\system\TimeLimit.h" />
+    <ClInclude Include="Script\system\timelimit\TimeLimit.h" />
+    <ClInclude Include="Script\system\timelimit\TimeLimitView.h" />
+    <ClInclude Include="Source\system\node\BTAnimationPlayer.h" />
+    <ClInclude Include="Source\system\node\BTUILayout.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h" />
     <ClInclude Include="Source\Director\Lane.h" />
     <ClInclude Include="Source\event\TimeLimitEvent.h" />
     <ClInclude Include="Source\system\EventListener.h" />
     <ClInclude Include="Source\system\EventSubscription.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h" />
     <ClInclude Include="Source\system\Microcontroller\MiconMessage.h" />
     <ClInclude Include="Source\system\Microcontroller\MiconParse.h" />
     <ClInclude Include="Source\type\Combo.h" />
     <ClInclude Include="Source\type\Score.h" />
+    <ClInclude Include="Source\utility\BTOutputLog.hpp" />
+    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
     <ClInclude Include="Source\utility\GameLog.h" />
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h" />
   </ItemGroup>

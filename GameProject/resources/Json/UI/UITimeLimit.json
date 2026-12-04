@@ -11,10 +11,10 @@
       ],
       "children": [],
       "color": [
-        0.929961085319519,
-        0.08684462308883667,
-        0.5395689010620117,
-        1.0
+        1.0,
+        1.0,
+        1.0,
+        0.4901960790157318
       ],
       "flip": [
         false,
@@ -28,7 +28,7 @@
       ],
       "position": [
         0.0,
-        -388.4632568359375
+        0.0
       ],
       "postEffect": false,
       "preserveAspect": false,
@@ -44,15 +44,15 @@
           0.5,
           0.5
         ],
-        "font": "EngineResources/Fonts/fa-solid-900.ttf",
+        "font": "EngineResources/Fonts/NotoSansJP-Regular.otf",
         "lineSpacing": 1.0,
         "outlineColor": [
           1.0,
-          1.0,
-          1.0,
+          0.0,
+          0.0,
           1.0
         ],
-        "outlineWidth": 4.0,
+        "outlineWidth": 0.0,
         "size": 64.0,
         "string": "0",
         "wrap": true

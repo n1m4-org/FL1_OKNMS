@@ -1,0 +1,38 @@
+{
+  "id": 15,
+  "type": "Actor",
+  "parent": 19,
+  "properties": {
+    "active": true,
+    "name": "PlateB",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [5.0, 1.5, -8.2]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "EngineResources/Model/sphere.gltf",
+        "offset": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": true
+      }
+    },
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 1,
+      "properties": {
+        "amount": 112.8,
+        "script": "Plate"
+      }
+    }
+  }
+}
