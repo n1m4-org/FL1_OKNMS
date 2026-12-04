@@ -85,27 +85,6 @@
       "targetPinId": 20016
     },
     {
-      "id": 30012,
-      "sourceNodeId": 10003,
-      "sourcePinId": 20006,
-      "targetNodeId": 10013,
-      "targetPinId": 20017
-    },
-    {
-      "id": 30013,
-      "sourceNodeId": 10006,
-      "sourcePinId": 20010,
-      "targetNodeId": 10014,
-      "targetPinId": 20018
-    },
-    {
-      "id": 30014,
-      "sourceNodeId": 10001,
-      "sourcePinId": 20002,
-      "targetNodeId": 10015,
-      "targetPinId": 20019
-    },
-    {
       "id": 30015,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
@@ -114,8 +93,8 @@
     }
   ],
   "metadata": {
-    "created": "2026-12-04T12:37:07",
-    "modified": "2026-12-04T12:37:07",
+    "created": "2026-12-04T15:14:59",
+    "modified": "2026-12-04T15:14:59",
     "name": "Behavior Tree"
   },
   "nodes": [
@@ -325,42 +304,6 @@
         "y": 232.0
       },
       "type": "BTTimeLimitViewTimeCondition"
-    },
-    {
-      "displayName": "Output Log",
-      "id": 10013,
-      "parameters": {
-        "message": "Running Normal Format"
-      },
-      "position": {
-        "x": -108.0,
-        "y": 568.0
-      },
-      "type": "BTOutputLog"
-    },
-    {
-      "displayName": "Output Log",
-      "id": 10014,
-      "parameters": {
-        "message": "Running Time is up"
-      },
-      "position": {
-        "x": -652.0,
-        "y": 456.0
-      },
-      "type": "BTOutputLog"
-    },
-    {
-      "displayName": "Output Log",
-      "id": 10015,
-      "parameters": {
-        "message": "Running Animation Node"
-      },
-      "position": {
-        "x": -380.0,
-        "y": 680.0
-      },
-      "type": "BTOutputLog"
     },
     {
       "displayName": "Animation Player",

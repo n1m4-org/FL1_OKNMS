@@ -194,9 +194,9 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h" />
     <ClInclude Include="Source\system\node\BTUILayout.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h" />
-    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h" />
     <ClInclude Include="Source\utility\BTOutputLog.hpp" />
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h" />
+    <ClInclude Include="Source\utility\CommaLocale.h" />
   </ItemGroup>
 </Project>
