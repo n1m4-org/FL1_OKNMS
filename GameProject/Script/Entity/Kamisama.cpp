@@ -50,6 +50,22 @@ void Kamisama::AttachToLane(const Tako::Vector3& target, Plate* plate)
     ChangeState(State::Moving);
 }
 
+bool Kamisama::Possess()
+{
+    if (state_ != State::Eating) return false;
+
+    ChangeState(State::Possessed);
+
+    return true;
+}
+
+void Kamisama::Exorcise()
+{
+    if (state_ != State::Possessed) return;
+    if (pEater_) pEater_->Release();
+    ChangeState(State::Eating);
+}
+
 void Kamisama::OnEnter(State state)
 {
     switch (state)
@@ -62,6 +78,9 @@ void Kamisama::OnEnter(State state)
             break;
         case Kamisama::State::Eating:
             EnterEating();
+            break;
+        case State::Possessed:
+            EnterPossessed();
             break;
         case Kamisama::State::Exiting:
             EnterExiting();
@@ -84,6 +103,9 @@ void Kamisama::OnUpdate(State state, float deltaTime)
             break;
         case State::Eating:
             UpdateEating();
+            break;
+        case State::Possessed:
+            UpdatePossessed();
             break;
         case State::Exiting:
             UpdateExiting();
@@ -213,4 +235,16 @@ void Kamisama::UpdateExiting()
     {
         ChangeState(State::Exited);
     }
+}
+
+void Kamisama::EnterPossessed()
+{
+    if (!pEater_) return;
+
+    pEater_->Suppress();
+}
+
+void Kamisama::UpdatePossessed()
+{
+    
 }
