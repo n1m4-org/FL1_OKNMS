@@ -136,7 +136,7 @@
     <ClInclude Include="Source\type\Combo.h" />
     <ClInclude Include="Source\type\Score.h" />
     <ClInclude Include="Source\utility\BTOutputLog.hpp" />
-    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
+    <ClInclude Include="Source\utility\CommaLocale.h" />
     <ClInclude Include="Source\utility\GameLog.h" />
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h" />
   </ItemGroup>
