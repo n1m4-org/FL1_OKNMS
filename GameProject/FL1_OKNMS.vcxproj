@@ -92,6 +92,8 @@
     <ClCompile Include="Source\system\EventSubscription.cpp" />
     <ClCompile Include="Source\system\node\BTUILayout.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp" />
   </ItemGroup>
@@ -119,9 +121,12 @@
     <ClInclude Include="Source\event\TimeLimitEvent.h" />
     <ClInclude Include="Source\system\EventListener.h" />
     <ClInclude Include="Source\system\EventSubscription.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h" />
     <ClInclude Include="Source\type\Combo.h" />
     <ClInclude Include="Source\type\Score.h" />
+    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
     <ClInclude Include="Source\utility\GameLog.h" />
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h" />
   </ItemGroup>

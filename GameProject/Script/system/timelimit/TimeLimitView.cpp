@@ -20,7 +20,7 @@ void TimeLimitView::BeginPlay()
     }
 
     /// TimeLimit スクリプトを Blackboard に設定する
-    SetTimeLimitToBlackboard();
+    SetPointersToBlackboard();
 
     /// UILayoutComponentが設定されているか確認する
     if (!GetOwner()->GetComponent<UILayoutComponent>())
@@ -31,8 +31,17 @@ void TimeLimitView::BeginPlay()
 
 void TimeLimitView::Tick(float deltaTime)
 {
-    // 残り時間を UI に反映する
-    UpdateText();
+}
+
+float TimeLimitView::GetRemainingTimeDisplayed() const
+{
+    if (!pTimeLimit_)
+    {
+        GameLog::Error(*this, "TimeLimit スクリプトが見つかりませんでした。");
+        return 0.0f;
+    }
+
+    return pTimeLimit_->GetRemainingTime() - 1.0f;
 }
 
 TimeLimit* TimeLimitView::GetTimeLimitScript() const
@@ -48,7 +57,7 @@ TimeLimit* TimeLimitView::GetTimeLimitScript() const
     return timeLimitActor->GetScript<TimeLimit>();
 }
 
-void TimeLimitView::SetTimeLimitToBlackboard() const
+void TimeLimitView::SetPointersToBlackboard()
 {
     if (!pTimeLimit_) return;
 
@@ -64,25 +73,4 @@ void TimeLimitView::SetTimeLimitToBlackboard() const
     auto bb = component->GetTree().GetBlackboard();
     bb->SetPtr("TimeLimit", pTimeLimit_);
     bb->SetPtr("TimeLimitView", this);
-}
-
-void TimeLimitView::UpdateText()
-{
-    Actor* owner = GetOwner();
-    assert(owner != nullptr);
-
-    UILayoutComponent* ulc = owner->GetComponent<UILayoutComponent>();
-
-    if (!pTimeLimit_ || !ulc) return;
-
-    const float kRemainingTime = pTimeLimit_->GetRemainingTime();
-
-    /// 残り時間を分と秒に変換して表示する
-    float remainingMin = kRemainingTime / 60.0f;
-    remainingMin = std::floor(remainingMin);
-    float remainingSec = kRemainingTime - static_cast<int>(remainingMin) * 60.0f;
-    remainingSec = std::floor(remainingSec);
-
-    /// UI に残り時間を反映する (秒は 0埋め 2桁表示にする)
-    ulc->GetLayout().SetText("Time", std::format("{}:{:02}", remainingMin, remainingSec));
 }

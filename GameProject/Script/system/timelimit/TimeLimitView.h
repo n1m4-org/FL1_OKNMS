@@ -5,6 +5,12 @@
 
 #include <system/timelimit/TimeLimit.h>
 
+/// <summary>
+/// 制限時間UIのビュー
+/// TimeLimit スクリプトの残り時間を UI に反映する
+/// 肝心のテキスト更新はビヘイビアツリー(BTTimeLimitViewNormal / BTTimeLimitViewWarnなど) で行う
+/// </summary>
+
 TCLASS()
 class TimeLimitView : public Tako::Script
 {
@@ -14,10 +20,11 @@ public:
     void BeginPlay() override;
     void Tick(float deltaTime) override;
 
+    float GetRemainingTimeDisplayed() const;
+
 private:
     TimeLimit* GetTimeLimitScript() const;
-    void SetTimeLimitToBlackboard() const;
-    void UpdateText();
+    void SetPointersToBlackboard();
 
     TimeLimit* pTimeLimit_ = nullptr;
 
