@@ -31,6 +31,8 @@ class Eater : public Tako::Script {
     TPROPERTY(Edit, Speed = 0.1)
     float percentMul = 1.f;
 
+    static constexpr float kMinBpm = 0.1f;
+
     Plate* pPlate_ = nullptr;
 
     float elapsed_ = 0.f;
@@ -41,6 +43,9 @@ class Eater : public Tako::Script {
     float slideFrom_ = 0.f;
     float slideTime_ = 1.f;
     float slideElapsed_ = 0.f;
+
+    bool suppress_ = false;
+    float resumeInterval_ = 0.f;
 
 #ifdef TAKO_EDITOR
     // デバッグメニュー用（保存しない）
@@ -72,6 +77,9 @@ public: //メンバー関数
     bool IsSatisfied() const;
 
     void SetGaugeVisible(bool visible) const;
+
+    void Suppress();
+    void Release();
 
 private:
     void Eat();
