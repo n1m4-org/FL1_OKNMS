@@ -21,8 +21,8 @@ Tako::BTNodeStatus BTTimeLimitTimeCondition::Execute(Tako::BTBlackboard* bb)
         min_ = std::min(min_, max_);
     }
 
-    /// 残り時間が min より小さい、または max より大きい場合は失敗とする
-    if (remaining < min_ || remaining > max_)
+    /// 残り時間が min 以下、または max より大きい場合は失敗とする
+    if (remaining <= min_ || remaining > max_)
     {
         return Tako::BTNodeStatus::Failure;
     }
