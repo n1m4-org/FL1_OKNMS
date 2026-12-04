@@ -63,6 +63,7 @@
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp" />
+    <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -195,5 +196,7 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h" />
     <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h" />
+    <ClInclude Include="Source\utility\BTOutputLog.hpp" />
+    <ClInclude Include="Source\system\node\BTAnimationPlayer.h" />
   </ItemGroup>
 </Project>

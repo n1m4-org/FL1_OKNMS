@@ -21,6 +21,11 @@
     },
     "Physics": {
         "CollisionPairs": [],
+        "Gravity": [
+            0.0,
+            -9.8100004196167,
+            0.0
+        ],
         "LayerEnumHeader": "",
         "Layers": []
     },
