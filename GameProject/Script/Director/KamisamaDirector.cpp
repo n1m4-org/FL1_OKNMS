@@ -51,8 +51,9 @@ void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
     for (const auto& lane : pLaneManager_->GetLanes())
     {
         if (!lane) continue;
-
-        if (auto kamisama = lane->GetKamisama(); kamisama && ShouldExit(*kamisama))
+        
+        auto kamisama = lane->GetKamisama();
+        if (kamisama && ShouldExit(*kamisama))
         {
             kamisama->BeginExit();
         }
@@ -68,10 +69,10 @@ void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
                 }
 
                 int randomIndex = Tako::RandomEngine::GetInstance()->GetInt(0, static_cast<int>(kamisamas_.size()) - 1);
-                Kamisama* kamisama = kamisamas_[randomIndex];
-                if (kamisama && kamisama->IsWandering())// 徘徊中のかみさまを見つけたらレーンに紐づける
+                Kamisama* pKamisama = kamisamas_[randomIndex];
+                if (pKamisama && pKamisama->IsWandering())// 徘徊中のかみさまを見つけたらレーンに紐づける
                 {
-                    AttachToLane(kamisama, lane.get());
+                    AttachToLane(pKamisama, lane.get());
                     break;
                 }
                 // 無限ループ防止のため、最大ループ回数を設定
