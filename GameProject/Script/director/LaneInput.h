@@ -1,4 +1,6 @@
 #pragma once
+#include <optional>
+#include <system/EventSubscription.h>
 
 #include <ActorRef.h>
 #include <Script.h>
@@ -19,6 +21,8 @@ class LaneInput : public Tako::Script
     float amount_ = 1.f;
 
     LaneManager* pManager_ = nullptr;
+
+    std::optional<EventSubscription> subscription_;
 
 public:
     void BeginPlay() override;

@@ -4,6 +4,8 @@
 #include <BaseScene.h>
 
 #include "LaneManager.h"
+#include "system/EventListener.h"
+#include "system/Microcontroller/MiconMessage.h"
 #include "utility/GameLog.h"
 
 #ifdef TAKO_EDITOR
@@ -12,19 +14,22 @@
 
 void LaneInput::BeginPlay()
 {
+    subscription_ = EventListener::GetInstance()->Subscribe
+    <Event::MiconSensorEvent>([this](const Event::MiconSensorEvent& event)
+    {
+        Deliver(event.side == MiconIrSide::Left ? Lane::Side::Left : Lane::Side::Right);
+    });
+
     auto actor = GetOwner()->Resolve(laneManager_);
     if(!actor) return;
-
     pManager_ = actor->GetScript<LaneManager>();
-    if (!pManager_) GameLog::Warning(*this, "Lane Manager is not found.");
+    if (!pManager_) GameLog::Warning(*this, "LaneManager is not found.");
 }
 
 void LaneInput::EndPlay()
 {
-    Script::EndPlay();
-
-    // Do something...
-    // but not now xd
+    pManager_ = nullptr;
+    subscription_.reset();
 }
 
 #ifdef TAKO_EDITOR
@@ -56,7 +61,6 @@ bool LaneInput::DrawCustomImGui()
         ImGui::TextColored({ 0.95f, 0.35f, 0.35f, 1.f }, "LaneManager is not set");
     }
 
-    // 保存する値（TPROPERTY）は変えていない
     return false;
 }
 #endif
