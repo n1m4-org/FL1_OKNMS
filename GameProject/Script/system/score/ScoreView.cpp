@@ -5,6 +5,7 @@
 #include <Actor.h>
 #include <UILayoutComponent.h>
 #include <UILayout.h>
+#include <utility/CommaLocale.h>
 
 #ifdef TAKO_EDITOR
 #include <imgui.h>
@@ -57,8 +58,8 @@ void ScoreView::UpdateDisplayScore(float deltaTime)
 
     scoreDisplayed_ = static_cast<uint32_t>(
         std::lerp(
-            static_cast<float>(scoreDisplayedLast_), 
-            static_cast<float>(scoreTarget_), 
+            static_cast<float>(scoreDisplayedLast_),
+            static_cast<float>(scoreTarget_),
             easedT
         )
     );
@@ -67,6 +68,6 @@ void ScoreView::UpdateDisplayScore(float deltaTime)
 void ScoreView::UpdateText()
 {
     UILayoutComponent* ulc = GetOwner()->GetComponent<UILayoutComponent>();
-    ulc->GetLayout().SetText("Score", std::to_string(static_cast<int>(scoreDisplayed_)));
+    ulc->GetLayout().SetText("Score", std::format(CommaLocale(), "{:L}", scoreDisplayed_));
     scoreDisplayedPrevFrame_ = scoreDisplayed_;
 }

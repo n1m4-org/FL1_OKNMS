@@ -4,8 +4,6 @@
 #include <BaseScene.h>
 
 #include "LaneManager.h"
-#include "system/EventListener.h"
-#include "system/Microcontroller/MiconMessage.h"
 #include "utility/GameLog.h"
 
 #ifdef TAKO_EDITOR
@@ -14,12 +12,6 @@
 
 void LaneInput::BeginPlay()
 {
-    subscription_ = EventListener::GetInstance()->Subscribe
-    <Event::MiconSensorEvent>([this](const Event::MiconSensorEvent& event)
-    {
-        Deliver(event.side == MiconIrSide::Left ? Lane::Side::Left : Lane::Side::Right);
-    });
-
     auto actor = GetOwner()->Resolve(laneManager_);
     if(!actor) return;
     pManager_ = actor->GetScript<LaneManager>();
@@ -63,14 +55,15 @@ bool LaneInput::DrawCustomImGui()
 
     return false;
 }
+
 #endif
 
-void LaneInput::Deliver(Lane::Side side) const
+void LaneInput::Deliver(Lane::Side side, uint16_t amount) const 
 {
     if (!pManager_) return;
 
     auto lane = pManager_->FindBySide(side);
     if (!lane) return;
 
-    lane->ReceiveInput(amount_);
+    lane->ReceiveInput(amount);
 }

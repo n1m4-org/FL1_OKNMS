@@ -18,8 +18,6 @@ class LaneInput : public Tako::Script
     TPROPERTY(Edit, Required, ActorWith = "LaneManager")
     Tako::ActorRef laneManager_;
 
-    float amount_ = 1.f;
-
     LaneManager* pManager_ = nullptr;
 
     std::optional<EventSubscription> subscription_;
@@ -32,5 +30,5 @@ public:
     bool DrawCustomImGui() override;
 #endif
 
-    void Deliver(Lane::Side side) const;
+    void Deliver(Lane::Side side, uint16_t amount = 1) const;
 };

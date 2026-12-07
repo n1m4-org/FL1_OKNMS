@@ -1,9 +1,10 @@
 {
-  "id": 4100176850,
+  "id": 1376542910,
   "type": "Actor",
+  "parent": 18,
   "properties": {
     "active": true,
-    "name": "Simulator",
+    "name": "SaisenBoxSimulator",
     "tags": [],
     "transform": {
       "rotate": [0.0, 0.0, 0.0],

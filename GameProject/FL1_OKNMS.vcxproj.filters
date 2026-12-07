@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="Script\director\SaisenBoxDirector.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp">
       <Filter>Script\system\MicroController</Filter>
     </ClCompile>
@@ -91,6 +94,9 @@
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp">
       <Filter>Source\system\timelimit\node</Filter>
     </ClCompile>
+    <ClCompile Include="Source\system\Microcontroller\CoinEstimate.cpp">
+      <Filter>Source\system\Microcontroller</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp">
       <Filter>Source\system\Microcontroller</Filter>
     </ClCompile>
@@ -171,6 +177,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Script\director\SaisenBoxDirector.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
     <ClInclude Include="Script\system\MicroController\MiconConnection.h">
       <Filter>Script\system\MicroController</Filter>
     </ClInclude>
@@ -267,6 +276,9 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h">
       <Filter>Source\system\timelimit\node</Filter>
     </ClInclude>
+    <ClInclude Include="Source\system\Microcontroller\CoinEstimate.h">
+      <Filter>Source\system\Microcontroller</Filter>
+    </ClInclude>
     <ClInclude Include="Source\system\Microcontroller\MiconMessage.h">
       <Filter>Source\system\Microcontroller</Filter>
     </ClInclude>
@@ -282,7 +294,7 @@
     <ClInclude Include="Source\utility\BTOutputLog.hpp">
       <Filter>Source\utility</Filter>
     </ClInclude>
-    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h">
+    <ClInclude Include="Source\utility\CommaLocale.h">
       <Filter>Source\utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\utility\GameLog.h">

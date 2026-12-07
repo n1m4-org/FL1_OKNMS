@@ -71,6 +71,7 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Script\director\SaisenBoxDirector.cpp" />
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp" />
     <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp" />
     <ClCompile Include="Script\system\event\TimeUp.cpp" />
@@ -101,10 +102,12 @@
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
+    <ClCompile Include="Source\system\Microcontroller\CoinEstimate.cpp" />
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp" />
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Script\director\SaisenBoxDirector.h" />
     <ClInclude Include="Script\system\MicroController\MiconConnection.h" />
     <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h" />
     <ClInclude Include="Script\system\event\TimeUp.h" />
@@ -137,12 +140,13 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h" />
+    <ClInclude Include="Source\system\Microcontroller\CoinEstimate.h" />
     <ClInclude Include="Source\system\Microcontroller\MiconMessage.h" />
     <ClInclude Include="Source\system\Microcontroller\MiconParse.h" />
     <ClInclude Include="Source\type\Combo.h" />
     <ClInclude Include="Source\type\Score.h" />
     <ClInclude Include="Source\utility\BTOutputLog.hpp" />
-    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h" />
+    <ClInclude Include="Source\utility\CommaLocale.h" />
     <ClInclude Include="Source\utility\GameLog.h" />
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h" />
   </ItemGroup>

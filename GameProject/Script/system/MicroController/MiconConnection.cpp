@@ -80,7 +80,8 @@ void MiconConnection::HandleLine(const std::string& str)
 
     if (auto result = MiconParser::Parse(str); result)
     {
-        EventListener::GetInstance()->Publish(*result);
+        // 中身の型（On / Off）のまま発行する
+        std::visit([](const auto& event) { EventListener::GetInstance()->Publish(event); }, *result);
         // デバッグ用ログ
         GameLog::Info(*this, "Micon event: {}", str);
     }
