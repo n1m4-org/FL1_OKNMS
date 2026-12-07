@@ -8,8 +8,8 @@
 // 仮
 #include <Input.h>
 
-#include "Script/Entity/Kamisama.h"
-#include "Script/Director/LaneManager.h"
+#include "Script/entity/Kamisama.h"
+#include "Script/director/LaneManager.h"
 #include <utility/GameLog.h>
 
 #ifdef TAKO_EDITOR

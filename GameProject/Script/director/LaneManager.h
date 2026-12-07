@@ -6,7 +6,7 @@
 #include <memory>
 #include <Script.h>
 
-#include "Source/Director/Lane.h"
+#include "Source/director/Lane.h"
 
 /// <summary>
 /// レーンの持ち主。シーンに 1 つ置き、ほかのスクリプトは ActorRef でここからレーンを引く。

@@ -3,7 +3,7 @@
 #include <Script.h>
 #include <Vector3.h>
 
-#include "Eating/Eater.h"
+#include "eating/Eater.h"
 
 class Plate;
 

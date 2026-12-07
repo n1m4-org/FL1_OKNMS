@@ -4,7 +4,7 @@
 #include <EaseFunc.h>
 
 #include "Plate.h"
-#include "Script/HUD/SatisfactionGauge/SatisfactionGauge.h"
+#include "Script/hud/SatisfactionGauge/SatisfactionGauge.h"
 #include "AudioSourceComponent.h"
 
 #ifdef TAKO_EDITOR

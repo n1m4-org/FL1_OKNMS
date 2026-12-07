@@ -6,10 +6,10 @@
 #include <RandomEngine.h>
 #include <utility/GameLog.h>
 
-#include "Eating/Plate.h"
+#include "eating/Plate.h"
 
-#include "Entity/Akuryo.h"
-#include "Entity/Kamisama.h"
+#include "entity/Akuryo.h"
+#include "entity/Kamisama.h"
 
 #ifdef TAKO_EDITOR
 #include "imgui.h"

@@ -5,7 +5,7 @@
 
 #include <Script.h>
 
-#include "Source/Director/Lane.h"
+#include "Source/director/Lane.h"
 
 class Kamisama;
 class LaneManager;

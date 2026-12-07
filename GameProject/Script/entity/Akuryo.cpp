@@ -4,8 +4,8 @@
 
 #include <algorithm>
 
-#include "Source/Director/Lane.h"
-#include "Script/Entity/Kamisama.h"
+#include "Source/director/Lane.h"
+#include "Script/entity/Kamisama.h"
 
 void Akuryo::Tick(float deltaTime)
 {

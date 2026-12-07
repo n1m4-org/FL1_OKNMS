@@ -1,7 +1,7 @@
 #include "Lane.h"
 
-#include "Eating/Plate.h"
-#include "Entity/Akuryo.h"
+#include "eating/Plate.h"
+#include "entity/Akuryo.h"
 
 void Lane::Initialize(const Tako::Vector3& position, Plate* plate, Side side)
 {
