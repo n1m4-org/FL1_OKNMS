@@ -27,10 +27,10 @@
           "Meshes": {
             "plane_0": {
               "Textures": {
-                "gTexture": "sample/Brick_Red.png"
+                "gTexture": "sky.png"
               },
               "Values": {
-                "uvTransform": [10.0, 0.0, 0.0, 0.0, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                "uvTransform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
               }
             }
           }

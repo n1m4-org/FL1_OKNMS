@@ -1,12 +1,13 @@
 {
   "id": 6,
   "type": "Actor",
+  "parent": 23,
   "properties": {
     "active": true,
     "name": "TimeLimit",
     "tags": [],
     "transform": {
-      "rotate": [0.0, 0.0, 0.0],
+      "rotate": [0.0, -0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
       "translate": [0.0, 0.0, 0.0]
     }
@@ -14,21 +15,12 @@
   "components": {
     "Script": {
       "type": "ScriptComponent",
-      "order": 1,
+      "order": 0,
       "properties": {
-        "maxLimitTime": 5.0,
+        "maxLimitTime": 20.0,
         "remainingTime": 0.0,
         "script": "TimeLimit",
         "state": "Ready"
-      }
-    },
-    "UILayoutComponent": {
-      "type": "UILayoutComponent",
-      "order": 0,
-      "properties": {
-        "layout": "UITimeLimit",
-        "sortingOrder": 0,
-        "visible": true
       }
     }
   }

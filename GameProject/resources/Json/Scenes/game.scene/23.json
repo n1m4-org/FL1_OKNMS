@@ -1,10 +1,9 @@
 {
   "id": 23,
   "type": "Actor",
-  "parent": 18,
   "properties": {
     "active": true,
-    "name": "MiconConnection",
+    "name": "Time",
     "tags": [],
     "transform": {
       "rotate": [0.0, 0.0, 0.0],
@@ -12,13 +11,5 @@
       "translate": [0.0, 0.0, 0.0]
     }
   },
-  "components": {
-    "Script": {
-      "type": "ScriptComponent",
-      "order": 0,
-      "properties": {
-        "script": "MiconConnection"
-      }
-    }
-  }
+  "components": {}
 }

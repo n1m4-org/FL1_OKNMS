@@ -4,31 +4,34 @@
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp">
       <Filter>Script\system\MicroController</Filter>
     </ClCompile>
+    <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp">
+      <Filter>Script\system\MicroController</Filter>
+    </ClCompile>
     <ClCompile Include="Script\system\event\TimeUp.cpp">
       <Filter>Script\system\event</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Eating\Plate.cpp">
+    <ClCompile Include="Script\eating\Plate.cpp">
       <Filter>Script\Eating</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Eating\Eater.cpp">
+    <ClCompile Include="Script\eating\Eater.cpp">
       <Filter>Script\Eating</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\KamisamaDirector.cpp">
+    <ClCompile Include="Script\director\KamisamaDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\LaneInput.cpp">
+    <ClCompile Include="Script\director\LaneInput.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\LaneManager.cpp">
+    <ClCompile Include="Script\director\LaneManager.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Entity\Akuryo.cpp">
+    <ClCompile Include="Script\entity\Akuryo.cpp">
       <Filter>Script\Entity</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Entity\Kamisama.cpp">
+    <ClCompile Include="Script\entity\Kamisama.cpp">
       <Filter>Script\Entity</Filter>
     </ClCompile>
-    <ClCompile Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.cpp">
+    <ClCompile Include="Script\hud\SatisfactionGauge\SatisfactionGauge.cpp">
       <Filter>Script\HUD\SatisfactionGauge</Filter>
     </ClCompile>
     <ClCompile Include="Script\system\combo\ComboManager.cpp">
@@ -55,10 +58,13 @@
     <ClCompile Include="Script\system\score\ScoreView.cpp">
       <Filter>Script\system\score</Filter>
     </ClCompile>
-    <ClCompile Include="Script\system\TimeLimit.cpp">
-      <Filter>Script\system</Filter>
+    <ClCompile Include="Script\system\timelimit\TimeLimit.cpp">
+      <Filter>Script\system\timelimit</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Director\Lane.cpp">
+    <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp">
+      <Filter>Script\system\timelimit</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
     <ClCompile Include="Source\system\EventListener.cpp">
@@ -67,12 +73,31 @@
     <ClCompile Include="Source\system\EventSubscription.cpp">
       <Filter>Source\system</Filter>
     </ClCompile>
+    <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp">
+      <Filter>Source\system\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\node\BTUILayout.cpp">
+      <Filter>Source\system\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp">
       <Filter>Source\system\Microcontroller</Filter>
     </ClCompile>
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -126,42 +151,57 @@
     <Filter Include="Script\system\score">
       <UniqueIdentifier>{7944449f-7bbb-4074-9ae7-0f0ae52bded0}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Script\system\timelimit">
+      <UniqueIdentifier>{7be181cd-1223-45b7-b9e9-74e26d28da49}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source\system\Microcontroller">
       <UniqueIdentifier>{fb8f8196-07ea-409d-92a3-b4728564be94}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\system\node">
+      <UniqueIdentifier>{1442b96f-1a97-47a5-bf5a-fd22ccdc0aff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\system\timelimit">
+      <UniqueIdentifier>{56978f18-c56f-47eb-afa1-5def97f7fec1}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source\utility\imgui">
       <UniqueIdentifier>{d9b4b6fa-9590-4b08-b55e-37e36c4f09c1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\system\timelimit\node">
+      <UniqueIdentifier>{ccc8baf8-2269-404c-82df-1c2ad2e2d84e}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Script\system\MicroController\MiconConnection.h">
       <Filter>Script\system\MicroController</Filter>
     </ClInclude>
+    <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h">
+      <Filter>Script\system\MicroController</Filter>
+    </ClInclude>
     <ClInclude Include="Script\system\event\TimeUp.h">
       <Filter>Script\system\event</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Eating\Plate.h">
+    <ClInclude Include="Script\eating\Plate.h">
       <Filter>Script\Eating</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Eating\Eater.h">
+    <ClInclude Include="Script\eating\Eater.h">
       <Filter>Script\Eating</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\KamisamaDirector.h">
+    <ClInclude Include="Script\director\KamisamaDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\LaneInput.h">
+    <ClInclude Include="Script\director\LaneInput.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\LaneManager.h">
+    <ClInclude Include="Script\director\LaneManager.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Entity\Akuryo.h">
+    <ClInclude Include="Script\entity\Akuryo.h">
       <Filter>Script\Entity</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Entity\Kamisama.h">
+    <ClInclude Include="Script\entity\Kamisama.h">
       <Filter>Script\Entity</Filter>
     </ClInclude>
-    <ClInclude Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.h">
+    <ClInclude Include="Script\hud\SatisfactionGauge\SatisfactionGauge.h">
       <Filter>Script\HUD\SatisfactionGauge</Filter>
     </ClInclude>
     <ClInclude Include="Script\system\combo\ComboManager.h">
@@ -191,10 +231,22 @@
     <ClInclude Include="Script\system\score\ScoreView.h">
       <Filter>Script\system\score</Filter>
     </ClInclude>
-    <ClInclude Include="Script\system\TimeLimit.h">
-      <Filter>Script\system</Filter>
+    <ClInclude Include="Script\system\timelimit\TimeLimit.h">
+      <Filter>Script\system\timelimit</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Director\Lane.h">
+    <ClInclude Include="Script\system\timelimit\TimeLimitView.h">
+      <Filter>Script\system\timelimit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\node\BTAnimationPlayer.h">
+      <Filter>Source\system\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\node\BTUILayout.h">
+      <Filter>Source\system\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\director\Lane.h">
       <Filter>Source\Director</Filter>
     </ClInclude>
     <ClInclude Include="Source\event\TimeLimitEvent.h">
@@ -205,6 +257,15 @@
     </ClInclude>
     <ClInclude Include="Source\system\EventSubscription.h">
       <Filter>Source\system</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewFormat.h">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.h">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitViewWarn.h">
+      <Filter>Source\system\timelimit\node</Filter>
     </ClInclude>
     <ClInclude Include="Source\system\Microcontroller\MiconMessage.h">
       <Filter>Source\system\Microcontroller</Filter>
@@ -217,6 +278,12 @@
     </ClInclude>
     <ClInclude Include="Source\type\Score.h">
       <Filter>Source\type</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\utility\BTOutputLog.hpp">
+      <Filter>Source\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\utility\TakoEngineUsefulHelper.h">
+      <Filter>Source\utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\utility\GameLog.h">
       <Filter>Source\utility</Filter>

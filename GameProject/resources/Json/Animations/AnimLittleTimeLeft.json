@@ -1,0 +1,59 @@
+{
+  "duration": 1.0,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "Linear",
+          "time": 0.0,
+          "value": 5.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.04999999701976776,
+          "value": 10.0
+        },
+        {
+          "ease": "InQuad",
+          "time": 0.30000001192092896,
+          "value": 8.420525550842285
+        },
+        {
+          "ease": "Linear",
+          "time": 0.550000011920929,
+          "value": 57.22380065917969
+        }
+      ],
+      "property": "ScaleX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "Linear",
+          "time": 0.0,
+          "value": 8.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.04999999701976776,
+          "value": 10.0
+        },
+        {
+          "ease": "InQuad",
+          "time": 0.30000001192092896,
+          "value": 7.663578510284424
+        },
+        {
+          "ease": "Linear",
+          "time": 0.4000000059604645,
+          "value": 0.0
+        }
+      ],
+      "property": "ScaleY",
+      "target": ""
+    }
+  ]
+}

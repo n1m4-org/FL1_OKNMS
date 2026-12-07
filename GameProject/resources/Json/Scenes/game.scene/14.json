@@ -30,7 +30,7 @@
       "type": "ScriptComponent",
       "order": 1,
       "properties": {
-        "amount": 112.8,
+        "amount": 0.0,
         "script": "Plate"
       }
     }
