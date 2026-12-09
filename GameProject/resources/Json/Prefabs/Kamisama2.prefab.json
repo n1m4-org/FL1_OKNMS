@@ -1,0 +1,162 @@
+{
+  "actors": [
+    {
+      "id": 1,
+      "type": "Actor",
+      "properties": {
+        "active": true,
+        "name": "Kamisama",
+        "tags": [],
+        "transform": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        }
+      },
+      "components": {
+        "AudioSourceComponent": {
+          "type": "AudioSourceComponent",
+          "order": 3,
+          "properties": {
+            "loop": false,
+            "playOnStart": false,
+            "sound": "se_kamisama_eat.wav",
+            "volume": 0.2
+          }
+        },
+        "Eater": {
+          "type": "ScriptComponent",
+          "order": 2,
+          "properties": {
+            "active": false,
+            "amount": 5.4,
+            "gauge": {
+              "actor": 2
+            },
+            "interval": 1.6,
+            "percentMul": 1.0,
+            "script": "Eater"
+          }
+        },
+        "Kamisama": {
+          "type": "ScriptComponent",
+          "order": 1,
+          "properties": {
+            "badAnimation": "bad",
+            "badExitDelay": 0.5,
+            "badExitSpeed": 10.0,
+            "eatAnimation": "eat",
+            "exitMoveTime": 2.0,
+            "goodAnimation": "good",
+            "goodExitDelay": 0.5,
+            "goodExitSpeed": 20.0,
+            "idleAnimation": "idle",
+            "script": "Kamisama",
+            "walkAnimation": "walk",
+            "wanderSpeed": 1.0
+          }
+        },
+        "MeshComponent": {
+          "type": "MeshComponent",
+          "order": 0,
+          "properties": {
+            "model": "kamisama/kamisama_2.gltf",
+            "offset": {
+              "rotate": [0.0, 1.5707964, 0.0],
+              "scale": [1.0, 1.0, 1.0],
+              "translate": [0.0, 2.9, 0.0]
+            },
+            "renderSettings": {
+              "Material": ""
+            },
+            "visible": true
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "type": "Actor",
+      "parent": 1,
+      "properties": {
+        "active": true,
+        "name": "SatisfactionGauge",
+        "tags": [],
+        "transform": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 4.0, 0.0]
+        }
+      },
+      "components": {
+        "MeshComponent": {
+          "type": "MeshComponent",
+          "order": 0,
+          "properties": {
+            "model": "",
+            "offset": {
+              "rotate": [0.0, 0.0, 0.0],
+              "scale": [1.0, 1.0, 1.0],
+              "translate": [0.0, 0.0, 0.0]
+            },
+            "renderSettings": {
+              "CastShadow": false,
+              "Values": {
+                "color": [1.0, 1.0, 1.0, 1.0],
+                "enableLighting": 0
+              }
+            },
+            "visible": true
+          }
+        },
+        "SatisfactionGauge": {
+          "type": "ScriptComponent",
+          "order": 1,
+          "properties": {
+            "background": {
+              "actor": 3
+            },
+            "script": "SatisfactionGauge"
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "type": "Actor",
+      "parent": 2,
+      "properties": {
+        "active": true,
+        "name": "Background",
+        "tags": [],
+        "transform": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        }
+      },
+      "components": {
+        "MeshComponent": {
+          "type": "MeshComponent",
+          "order": 0,
+          "properties": {
+            "model": "",
+            "offset": {
+              "rotate": [0.0, 0.0, 0.0],
+              "scale": [1.0, 1.0, 1.0],
+              "translate": [0.0, 0.0, 0.0]
+            },
+            "renderSettings": {
+              "CastShadow": false,
+              "Values": {
+                "color": [0.6627451, 0.6627451, 0.6627451, 1.0],
+                "enableLighting": 0
+              }
+            },
+            "visible": true
+          }
+        }
+      }
+    }
+  ]
+}
