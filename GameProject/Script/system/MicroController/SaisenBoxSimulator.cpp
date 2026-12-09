@@ -5,22 +5,49 @@
 #include "Source/system/EventListener.h"
 #include <utility/GameLog.h>
 
+namespace
+{
+    const char* ToString(MiconIrSide side)
+    {
+        return side == MiconIrSide::Left ? "Left" : "Right";
+    }
+}
+
 void SaisenBoxSimulator::Tick([[maybe_unused]] float deltaTime)
 {
 #ifdef TAKO_EDITOR
-    if (Tako::Input::GetInstance()->TriggerKey(DIK_LEFT))
-    {
-        Emit(MiconIrSide::Left);
-    }
-    if (Tako::Input::GetInstance()->TriggerKey(DIK_RIGHT))
-    {
-        Emit(MiconIrSide::Right);
-    }
+    UpdateKey(DIK_LEFT,  MiconIrSide::Left,  leftHeldSeconds_,  deltaTime);
+    UpdateKey(DIK_RIGHT, MiconIrSide::Right, rightHeldSeconds_, deltaTime);
 #endif // TAKO_EDITOR
 }
 
-void SaisenBoxSimulator::Emit(MiconIrSide side)
+void SaisenBoxSimulator::UpdateKey(unsigned char key,MiconIrSide side, float& heldSeconds, float deltaTime)
 {
-    EventListener::GetInstance()->Publish(Event::MiconSensorEvent{ side });
-    GameLog::Info(*this, "Simulated sensor: {}", side == MiconIrSide::Left ? "Left" : "Right");
+    auto* input = Tako::Input::GetInstance();
+
+    if (input->TriggerKey(key))
+    {
+        heldSeconds = 0.0f;
+        EmitOn(side);
+    }
+    else if (input->PushKey(key))
+    {
+        heldSeconds += deltaTime;
+    }
+    else if (input->ReleaseKey(key))
+    {
+        EmitOff(side, static_cast<uint32_t>(heldSeconds * 1000.0f));
+    }
+}
+
+void SaisenBoxSimulator::EmitOn(MiconIrSide side)
+{
+    EventListener::GetInstance()->Publish(Event::MiconSensorOnEvent{ side });
+    GameLog::Info(*this, "Simulated sensor ON: {}", ToString(side));
+}
+
+void SaisenBoxSimulator::EmitOff(MiconIrSide side, uint32_t durationMs)
+{
+    EventListener::GetInstance()->Publish(Event::MiconSensorOffEvent{ side, durationMs });
+    GameLog::Info(*this, "Simulated sensor OFF: {} ({} ms)", ToString(side), durationMs);
 }
