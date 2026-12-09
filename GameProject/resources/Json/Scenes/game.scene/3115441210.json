@@ -1,0 +1,32 @@
+{
+  "id": 3115441210,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "GameFlowManager",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "script": "GameFlowManager"
+      }
+    },
+    "UILayoutComponent": {
+      "type": "UILayoutComponent",
+      "order": 1,
+      "properties": {
+        "layout": "UIIntro",
+        "sortingOrder": 0,
+        "visible": true
+      }
+    }
+  }
+}

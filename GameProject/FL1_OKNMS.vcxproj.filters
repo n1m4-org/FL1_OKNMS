@@ -88,6 +88,11 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp" />
+    <ClCompile Include="Script\Director\GameFlowManager.cpp" />
+    <ClCompile Include="Source\flow\GameFlow.cpp" />
+    <ClCompile Include="Source\flow\GameFlowIntro.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -272,5 +277,12 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Source\event\ScoreEvent.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h" />
+    <ClInclude Include="Script\Director\GameFlowManager.h" />
+    <ClInclude Include="Source\event\GameFlowEvent.h" />
+    <ClInclude Include="Source\flow\GameFlow.h" />
+    <ClInclude Include="Source\flow\GameFlowIntro.h" />
+    <ClInclude Include="Source\flow\GameFlowContext.h" />
   </ItemGroup>
 </Project>

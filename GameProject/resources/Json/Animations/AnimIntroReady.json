@@ -1,0 +1,50 @@
+{
+  "duration": 2.5,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "bezier": [
+            0.39147818088531494,
+            0.03759826719760895,
+            0.2514845132827759,
+            0.8515463471412659
+          ],
+          "ease": "CubicBezier",
+          "time": 0.0,
+          "value": 1200.0
+        },
+        {
+          "ease": "Linear",
+          "time": 0.9000000357627869,
+          "value": 80.0
+        },
+        {
+          "ease": "OutQuart",
+          "time": 1.5,
+          "value": -80.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 2.5,
+          "value": -1200.0
+        }
+      ],
+      "property": "TranslateX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 0.0
+        }
+      ],
+      "property": "TranslateY",
+      "target": ""
+    }
+  ]
+}

@@ -17,6 +17,9 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
+        "pointTableActor": {
+          "actor": 11
+        },
         "script": "ScoreManager",
         "viewActor": {
           "actor": 9
