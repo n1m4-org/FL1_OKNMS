@@ -21,7 +21,6 @@ void LaneInput::BeginPlay()
 void LaneInput::EndPlay()
 {
     pManager_ = nullptr;
-    subscription_.reset();
 }
 
 #ifdef TAKO_EDITOR

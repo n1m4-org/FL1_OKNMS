@@ -1,14 +1,11 @@
 #pragma once
-#include <optional>
-#include <system/EventSubscription.h>
-
 #include <ActorRef.h>
 #include <Script.h>
 
 #include "LaneManager.h"
 
 /// <summary>
-/// 外から来た入力イベントを「どのレーンへの入力か」に読み替えて、レーンに届ける。
+/// 受け取った入力を、指定されたレーンに届ける。
 /// </summary>
 TCLASS()
 class LaneInput : public Tako::Script
@@ -19,8 +16,6 @@ class LaneInput : public Tako::Script
     Tako::ActorRef laneManager_;
 
     LaneManager* pManager_ = nullptr;
-
-    std::optional<EventSubscription> subscription_;
 
 public:
     void BeginPlay() override;
