@@ -17,11 +17,11 @@
       "type": "MeshComponent",
       "order": 0,
       "properties": {
-        "model": "EngineResources/Model/sphere.gltf",
+        "model": "EngineResources/Model/white_cube.gltf",
         "offset": {
           "rotate": [0.0, 0.0, 0.0],
-          "scale": [1.0, 1.0, 1.0],
-          "translate": [0.0, 0.0, 0.0]
+          "scale": [1.0, 0.1, 1.0],
+          "translate": [0.0, -1.1, 0.0]
         },
         "visible": true
       }
