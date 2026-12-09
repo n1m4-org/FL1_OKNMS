@@ -1,5 +1,7 @@
 #pragma once
+#include <Reflection.h>
 
+TENUM()
 enum class MiconIrSide
 {
     Left,

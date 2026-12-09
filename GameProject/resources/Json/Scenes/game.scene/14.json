@@ -7,17 +7,97 @@
     "name": "PlateA",
     "tags": [],
     "transform": {
-      "rotate": [0.0, 0.0, 0.0],
-      "scale": [1.0, 1.0, 1.0],
-      "translate": [-5.0, 1.5, -8.2]
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.2607061, 0.030144164, 1.3455677],
+      "translate": [-5.0, 0.2, -8.2]
     }
   },
   "components": {
+    "ColliderComponent": {
+      "type": "ColliderComponent",
+      "order": 2,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [0.0, -13.5, 0.0],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Box",
+        "size": [3.0, 30.0, 3.0]
+      }
+    },
+    "ColliderComponent_1": {
+      "type": "ColliderComponent",
+      "order": 3,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [-1.75, 98.5, 0.0],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Box",
+        "size": [0.5, 200.0, 4.0]
+      }
+    },
+    "ColliderComponent_2": {
+      "type": "ColliderComponent",
+      "order": 4,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [1.75, 98.5, 0.0],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Box",
+        "size": [0.5, 200.0, 4.0]
+      }
+    },
+    "ColliderComponent_3": {
+      "type": "ColliderComponent",
+      "order": 5,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [0.0, 98.5, -1.75],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Box",
+        "size": [4.0, 200.0, 0.5]
+      }
+    },
+    "ColliderComponent_4": {
+      "type": "ColliderComponent",
+      "order": 6,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [0.0, 98.5, 1.75],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Box",
+        "size": [4.0, 200.0, 0.5]
+      }
+    },
     "MeshComponent": {
       "type": "MeshComponent",
       "order": 0,
       "properties": {
-        "model": "EngineResources/Model/sphere.gltf",
+        "model": "EngineResources/Model/white_cube.gltf",
         "offset": {
           "rotate": [0.0, 0.0, 0.0],
           "scale": [1.0, 1.0, 1.0],
@@ -30,8 +110,9 @@
       "type": "ScriptComponent",
       "order": 1,
       "properties": {
-        "amount": 112.8,
-        "script": "Plate"
+        "amount": 10.199984,
+        "script": "Plate",
+        "side": "Left"
       }
     }
   }
