@@ -67,6 +67,9 @@
     <ClCompile Include="Source\Director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Source\flow\GameFlowInGame.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
     <ClCompile Include="Source\flow\GameFlowIntro.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -189,6 +192,9 @@
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlowContext.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowInGame.h">
       <Filter>Source\flow</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlowIntro.h">
