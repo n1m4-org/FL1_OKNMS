@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="Source\flow\GameFlow.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\Director\GameFlowManager.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\Director\SaisenBoxDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
@@ -61,6 +67,9 @@
     <ClCompile Include="Source\Director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Source\flow\GameFlowIntro.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\EventListener.cpp">
       <Filter>Source\system</Filter>
     </ClCompile>
@@ -72,6 +81,9 @@
     </ClCompile>
     <ClCompile Include="Source\system\node\BTUILayout.cpp">
       <Filter>Source\system\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
     </ClCompile>
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp">
       <Filter>Source\system\timelimit\node</Filter>
@@ -94,11 +106,6 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
-    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
-    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp" />
-    <ClCompile Include="Script\Director\GameFlowManager.cpp" />
-    <ClCompile Include="Source\flow\GameFlow.cpp" />
-    <ClCompile Include="Source\flow\GameFlowIntro.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -127,6 +134,9 @@
     </Filter>
     <Filter Include="Source\event">
       <UniqueIdentifier>{d127e89d-74ea-43ab-af48-335f35c6c4ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\flow">
+      <UniqueIdentifier>{5ce67a6d-7868-4c86-a051-2c87d4da5b46}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source\system">
       <UniqueIdentifier>{6f30a1d3-d7fe-4c39-add8-eaf14bfba1e4}</UniqueIdentifier>
@@ -172,6 +182,24 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\flow\GameFlow.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\Director\GameFlowManager.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowContext.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowIntro.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\event\GameFlowEvent.h">
+      <Filter>Source\event</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClInclude>
     <ClInclude Include="Script\Director\SaisenBoxDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
@@ -232,6 +260,9 @@
     <ClInclude Include="Script\system\timelimit\TimeLimitView.h">
       <Filter>Script\system\timelimit</Filter>
     </ClInclude>
+    <ClInclude Include="Source\event\ScoreEvent.h">
+      <Filter>Source\event</Filter>
+    </ClInclude>
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h">
       <Filter>Source\system\node</Filter>
     </ClInclude>
@@ -289,12 +320,5 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
-    <ClInclude Include="Source\event\ScoreEvent.h" />
-    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h" />
-    <ClInclude Include="Script\Director\GameFlowManager.h" />
-    <ClInclude Include="Source\event\GameFlowEvent.h" />
-    <ClInclude Include="Source\flow\GameFlow.h" />
-    <ClInclude Include="Source\flow\GameFlowIntro.h" />
-    <ClInclude Include="Source\flow\GameFlowContext.h" />
   </ItemGroup>
 </Project>
