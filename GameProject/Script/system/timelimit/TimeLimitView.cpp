@@ -2,11 +2,9 @@
 
 #include <UILayoutComponent.h>
 #include <Actor.h>
-#include <UILayout.h>
 #include <utility/GameLog.h>
 #include <BehaviorTreeComponent.h>
 #include <BehaviorTree.h>
-#include <cmath>
 
 
 using namespace Tako;
@@ -27,6 +25,10 @@ void TimeLimitView::BeginPlay()
     {
         GameLog::Error(*this, "UILayoutComponent が設定されていません。");
     }
+
+    ssGameStart_ = EventListener::GetInstance()->Subscribe<Event::GameStart>(
+        std::bind(&TimeLimitView::OnGameStart, this, std::placeholders::_1)
+    );
 }
 
 void TimeLimitView::Tick(float deltaTime)
@@ -57,20 +59,35 @@ TimeLimit* TimeLimitView::GetTimeLimitScript() const
     return timeLimitActor->GetScript<TimeLimit>();
 }
 
-void TimeLimitView::SetPointersToBlackboard()
+Tako::BTBlackboard* TimeLimitView::GetBlackboard()
 {
-    if (!pTimeLimit_) return;
-
     BehaviorTreeComponent* component = nullptr;
     component = GetOwner()->GetComponent<BehaviorTreeComponent>();
     if (!component)
     {
         GameLog::Error(*this, "BehaviorTreeComponent が設定されていません。");
-        return;
+        return nullptr;
     }
 
+    return component->GetTree().GetBlackboard();
+}
+
+void TimeLimitView::SetPointersToBlackboard()
+{
+    if (!pTimeLimit_) return;
+
+    auto bb = GetBlackboard();
+    if (!bb) return;
+
     // Blackboard に TimeLimitView のポインタを設定する
-    auto bb = component->GetTree().GetBlackboard();
     bb->SetPtr("TimeLimit", pTimeLimit_);
     bb->SetPtr("TimeLimitView", this);
+}
+
+void TimeLimitView::OnGameStart(const Event::GameStart&)
+{
+    auto bb = GetBlackboard();
+    if (!bb) return;
+
+    bb->SetValue<bool>("IsGameStart", true);
 }
