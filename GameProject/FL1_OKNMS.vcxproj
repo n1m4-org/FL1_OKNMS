@@ -93,6 +93,7 @@
     <ClCompile Include="Script\system\timelimit\TimeLimit.cpp" />
     <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp" />
     <ClCompile Include="Source\Director\Lane.cpp" />
+    <ClCompile Include="Source\flow\GameFlowInGame.cpp" />
     <ClCompile Include="Source\flow\GameFlowIntro.cpp" />
     <ClCompile Include="Source\system\EventListener.cpp" />
     <ClCompile Include="Source\system\EventSubscription.cpp" />
@@ -102,6 +103,7 @@
     <ClInclude Include="Source\flow\GameFlow.h" />
     <ClInclude Include="Script\Director\GameFlowManager.h" />
     <ClInclude Include="Source\flow\GameFlowContext.h" />
+    <ClInclude Include="Source\flow\GameFlowInGame.h" />
     <ClInclude Include="Source\flow\GameFlowIntro.h" />
     <ClInclude Include="Source\event\GameFlowEvent.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h" />
