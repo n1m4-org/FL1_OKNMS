@@ -42,9 +42,12 @@ void KamisamaDirector::BeginPlay()
 
     Spawn();
     Spawn();
+
+    // 最初の間隔もここで決める。0 のままだと開始直後に出てしまう
+    ResetSpawnTimer();
 }
 
-void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
+void KamisamaDirector::Tick(float deltaTime)
 {
     if (!pLaneManager_) return;
 
@@ -84,6 +87,9 @@ void KamisamaDirector::Tick([[maybe_unused]] float deltaTime)
             }
         }
     }
+
+    // レーンへの紐づけで徘徊中が減った後に、補充するかを決める
+    UpdateAutoSpawn(deltaTime);
 
     if (Tako::Input::GetInstance()->TriggerKey(DIK_L))
     {
@@ -178,6 +184,53 @@ bool KamisamaDirector::ShouldExit(const Kamisama& kamisama) const
     return kamisama.IsSatisfied();
 }
 
+void KamisamaDirector::UpdateAutoSpawn(float deltaTime)
+{
+    // 上限の間は数えない。空いてから間隔ぶん待つ
+    if (!CanSpawn()) return;
+
+    // 待機中がいなければ、間隔を待たずに補充する
+    if (CountWandering() == 0)
+    {
+        Spawn();
+        // 補充の直後に間隔ぶんの出現が重ならないよう、数え直す
+        ResetSpawnTimer();
+        return;
+    }
+
+    spawnTimer_ += deltaTime;
+    if (spawnTimer_ < spawnInterval_) return;
+
+    Spawn();
+    ResetSpawnTimer();
+}
+
+size_t KamisamaDirector::CountWandering() const
+{
+    size_t count = 0;
+    for (const Kamisama* kamisama : kamisamas_)
+    {
+        if (kamisama && kamisama->IsWandering())
+        {
+            ++count;
+        }
+    }
+    return count;
+}
+
+void KamisamaDirector::ResetSpawnTimer()
+{
+    spawnTimer_ = 0.f;
+
+    // 最小と最大が逆に設定されていても、最小の値で出るようにする
+    float max = spawnIntervalMax_;
+    if (max < spawnIntervalMin_)
+    {
+        max = spawnIntervalMin_;
+    }
+    spawnInterval_ = Tako::RandomEngine::GetInstance()->GetFloat(spawnIntervalMin_, max);
+}
+
 #ifdef TAKO_EDITOR
 bool KamisamaDirector::DrawCustomImGui()
 {
@@ -199,6 +252,11 @@ bool KamisamaDirector::DrawCustomImGui()
     if (!playing)
     {
         ImGui::TextDisabled("(Play only)");
+    }
+    else
+    {
+        ImGui::Text("Wandering: %zu", CountWandering());
+        ImGui::Text("Next spawn: %.1f / %.1f sec", spawnTimer_, spawnInterval_);
     }
 
     // 保存する値（TPROPERTY）は変えていない

@@ -22,6 +22,12 @@ class KamisamaDirector : public Tako::Script
     TPROPERTY(Edit, Required, ActorWith = "LaneManager")
     Tako::ActorRef laneManager_;
 
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "自動で出す間隔の最小（秒）")
+    float spawnIntervalMin_ = 5.f;
+
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "自動で出す間隔の最大（秒）")
+    float spawnIntervalMax_ = 10.f;
+
 public:
     void BeginPlay() override;
     void Tick(float deltaTime) override;
@@ -46,7 +52,21 @@ private:
 
     bool ShouldExit(const Kamisama& kamisama) const;
 
+    // 待機中が 0 体なら補充し、それ以外は一定間隔で出す
+    void UpdateAutoSpawn(float deltaTime);
+
+    // 徘徊中（レーン待ち）のかみさまの数
+    size_t CountWandering() const;
+
+    // 経過時間を 0 に戻し、次に出すまでの間隔を決め直す
+    void ResetSpawnTimer();
+
 private:
+
+    // 自動で出すまでの経過時間と、今回の間隔（秒）
+    float spawnTimer_ = 0.f;
+    float spawnInterval_ = 0.f;
+
 
     // Kamisama.prefab.json から Spawn した Actor のスクリプト。Actor はシーンが持つ
     std::vector<Kamisama*> kamisamas_;

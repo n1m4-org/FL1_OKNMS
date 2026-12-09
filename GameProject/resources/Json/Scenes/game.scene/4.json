@@ -19,7 +19,9 @@
         "laneManager": {
           "actor": 175269447
         },
-        "script": "KamisamaDirector"
+        "script": "KamisamaDirector",
+        "spawnIntervalMax": 10.0,
+        "spawnIntervalMin": 5.0
       }
     }
   }
