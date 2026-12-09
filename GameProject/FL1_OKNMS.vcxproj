@@ -71,6 +71,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Source\flow\GameFlow.cpp" />
+    <ClCompile Include="Script\Director\GameFlowManager.cpp" />
     <ClCompile Include="Script\Director\SaisenBoxDirector.cpp" />
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp" />
     <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp" />
@@ -91,10 +93,18 @@
     <ClCompile Include="Script\system\timelimit\TimeLimit.cpp" />
     <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp" />
     <ClCompile Include="Source\Director\Lane.cpp" />
+    <ClCompile Include="Source\flow\GameFlowIntro.cpp" />
     <ClCompile Include="Source\system\EventListener.cpp" />
     <ClCompile Include="Source\system\EventSubscription.cpp" />
     <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp" />
     <ClCompile Include="Source\system\node\BTUILayout.cpp" />
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp" />
+    <ClInclude Include="Source\flow\GameFlow.h" />
+    <ClInclude Include="Script\Director\GameFlowManager.h" />
+    <ClInclude Include="Source\flow\GameFlowContext.h" />
+    <ClInclude Include="Source\flow\GameFlowIntro.h" />
+    <ClInclude Include="Source\event\GameFlowEvent.h" />
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewFormat.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewTimeCondition.cpp" />
@@ -124,6 +134,7 @@
     <ClInclude Include="Script\system\score\ScoreView.h" />
     <ClInclude Include="Script\system\timelimit\TimeLimit.h" />
     <ClInclude Include="Script\system\timelimit\TimeLimitView.h" />
+    <ClInclude Include="Source\event\ScoreEvent.h" />
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h" />
     <ClInclude Include="Source\system\node\BTUILayout.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h" />

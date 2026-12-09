@@ -1,0 +1,133 @@
+{
+  "duration": 2.0,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "bezier": [
+            0.41999998688697815,
+            0.0,
+            0.949425458908081,
+            0.3423076868057251
+          ],
+          "ease": "CubicBezier",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.25,
+          "value": 6.0
+        },
+        {
+          "ease": "Linear",
+          "time": 0.3499999940395355,
+          "value": 5.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.45000001788139343,
+          "value": 6.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.550000011920929,
+          "value": 4.0
+        },
+        {
+          "ease": "InQuad",
+          "time": 0.6500000357627869,
+          "value": 6.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 1.0,
+          "value": 0.0
+        }
+      ],
+      "property": "ScaleX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "bezier": [
+            0.41999998688697815,
+            0.0,
+            0.4011855721473694,
+            0.892307698726654
+          ],
+          "ease": "CubicBezier",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.25,
+          "value": 6.0
+        },
+        {
+          "ease": "Linear",
+          "time": 0.30000001192092896,
+          "value": 5.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.4000000059604645,
+          "value": 6.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.5,
+          "value": 4.0
+        },
+        {
+          "ease": "Linear",
+          "time": 0.800000011920929,
+          "value": 7.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 1.0,
+          "value": 0.0
+        }
+      ],
+      "property": "ScaleY",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "bezier": [
+            0.2765759229660034,
+            0.46846145391464233,
+            0.6517119407653809,
+            0.5638461709022522
+          ],
+          "ease": "CubicBezier",
+          "time": 0.45000001788139343,
+          "value": 35.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.6000000238418579,
+          "value": -32.297000885009766
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.75,
+          "value": 10.0
+        }
+      ],
+      "property": "RotateZ",
+      "target": ""
+    }
+  ]
+}

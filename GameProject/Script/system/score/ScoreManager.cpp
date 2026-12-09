@@ -4,6 +4,17 @@
 #include <Actor.h>
 
 #include <utility/imgui/ImWidgetWrapper.h>
+#include <Source/system/EventListener.h>
+#include <utility/GameLog.h>
+#include <system/score/PointTable.h>
+
+
+void ScoreManager::BeginPlay()
+{
+    ssPointAction_ = EventListener::GetInstance()->Subscribe<Event::ScoreAction>(
+        std::bind(&ScoreManager::OnPointAction, this, std::placeholders::_1)
+    );
+}
 
 #ifdef TAKO_EDITOR
 bool ScoreManager::DrawCustomImGui()
@@ -53,4 +64,20 @@ void ScoreManager::ApplyToView()
     if (!pScript) return;
 
     pScript->Apply(score_);
+}
+
+void ScoreManager::OnPointAction(Event::ScoreAction e)
+{
+    auto pActor = GetOwner()->Resolve(pointTableActor_);
+    if (pActor)
+    {
+        GameLog::Error(*this, "ScoreManager::OnPointAction: PointTable actor is not resolved.");
+        return;
+    }
+
+    auto point = pActor->GetScript<PointTable>()->Get(e.action);
+    if (point.has_value())
+    {
+        AddScore(*point);
+    }
 }
