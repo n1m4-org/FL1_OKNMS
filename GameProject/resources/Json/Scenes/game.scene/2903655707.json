@@ -1,6 +1,7 @@
 {
   "id": 2903655707,
   "type": "Actor",
+  "parent": 3875274837,
   "properties": {
     "active": true,
     "name": "Point Light",

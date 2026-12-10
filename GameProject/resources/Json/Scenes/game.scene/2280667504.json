@@ -1,6 +1,7 @@
 {
   "id": 2280667504,
   "type": "Actor",
+  "parent": 3875274837,
   "properties": {
     "active": true,
     "name": "Mesh",

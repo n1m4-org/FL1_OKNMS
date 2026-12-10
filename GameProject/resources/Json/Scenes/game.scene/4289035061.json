@@ -1,0 +1,15 @@
+{
+  "id": 4289035061,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Lane",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {}
+}

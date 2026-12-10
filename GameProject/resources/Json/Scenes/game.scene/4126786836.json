@@ -1,12 +1,13 @@
 {
   "id": 4126786836,
   "type": "Actor",
+  "parent": 4289035061,
   "properties": {
     "active": true,
     "name": "LaneInput",
     "tags": [],
     "transform": {
-      "rotate": [0.0, 0.0, 0.0],
+      "rotate": [0.0, -0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
       "translate": [0.0, 0.0, 0.0]
     }
