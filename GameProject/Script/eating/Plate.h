@@ -1,4 +1,5 @@
 #pragma once
+#include <cstdint>
 #include <deque>
 
 #include <ActorRef.h>
@@ -12,8 +13,8 @@ TCLASS()
 class Plate : public Tako::Script {
     GENERATED_BODY()
 
-    TPROPERTY(Edit, ClampMin=0, Speed=0.1)
-    float amount_ = 1.0f;
+    TPROPERTY(Edit, ClampMin=0)
+    uint32_t amount_ = 1;
 
     TPROPERTY(Edit, Speed = 0.1, Tooltip = "コインを落とす高さ（皿の位置から）")
     float dropHeight_ = 3.f;
@@ -36,13 +37,13 @@ public:
     /** @brief 皿に盛る
      *  @param amount 盛る量
      */
-    void Add(float amount);
+    void Add(uint32_t amount);
 
     /** @brief 皿から取る
      * @param amount 取りたい量(希望)
      * @return 実際に取れた量(現実)
      */
-    float Take(float amount);
+    uint32_t Take(uint32_t amount);
 
 private:
     /** @brief コインを 1 枚、皿の上に落とす */

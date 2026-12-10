@@ -46,7 +46,7 @@
       "type": "ScriptComponent",
       "order": 1,
       "properties": {
-        "amount": 0.0,
+        "amount": 0,
         "dropHeight": 3.0,
         "dropRadius": 1.2,
         "script": "Plate"

@@ -25,5 +25,5 @@ public:
     bool DrawCustomImGui() override;
 #endif
 
-    void Deliver(Lane::Side side, uint16_t amount = 1) const;
+    void Deliver(Lane::Side side, uint32_t amount = 1) const;
 };

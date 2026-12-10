@@ -37,7 +37,7 @@ bool Eater::DrawCustomImGui()
     Tako::Actor* gaugeActor = GetOwner()->Resolve(gauge_);
     const bool   hasGauge   = gaugeActor && gaugeActor->GetScript<SatisfactionGauge>();
     ImGui::TextColored(hasGauge ? kGood : kBad, hasGauge ? "Gauge : OK" : "Gauge : missing");
-    ImGui::Text("Pending : %.2f", pends_);
+    ImGui::Text("Pending : %u", pends_);
 
     // ---- テンポ ----
     ImGui::SeparatorText("Tempo");
@@ -125,8 +125,8 @@ bool Eater::DrawCustomImGui()
 
     // ---- 1 口 ----
     ImGui::SeparatorText("Bite");
-    const float gaugePerBite = amount_ * percentMul;
-    ImGui::Text("Plate  -%.2f / bite", amount_);
+    const float gaugePerBite = static_cast<float>(amount_) * percentMul;
+    ImGui::Text("Plate  -%u / bite", amount_);
     ImGui::Text("Gauge  +%.2f%% / bite", gaugePerBite);
     ImGui::Text("Gauge  +%.2f%% / sec", interval_ > 0.f ? gaugePerBite / interval_ : 0.f);
 
@@ -217,19 +217,19 @@ void Eater::Release()
 
 void Eater::Eat() 
 {
-    if(pends_ <= 0.f) return;
+    if(pends_ == 0) return;
 
     auto actor = GetOwner()->Resolve(gauge_);
     auto* gauge = actor ? actor->GetScript<SatisfactionGauge>() : nullptr;
 
     if(!pPlate_ || !gauge) return;
 
-    const float taken = pPlate_->Take(pends_);
-    pends_ = 0.f;
- 
-    if (taken <= 0.f) return;
+    const uint32_t taken = pPlate_->Take(pends_);
+    pends_ = 0;
 
-    gauge->Charge(taken * percentMul);
+    if (taken == 0) return;
+
+    gauge->Charge(static_cast<float>(taken) * percentMul);
 
     if(auto audio = GetOwner()->GetComponent<Tako::AudioSourceComponent>())
     {
