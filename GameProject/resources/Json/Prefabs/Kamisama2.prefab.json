@@ -29,12 +29,12 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 5,
+            "amount": 7,
             "gauge": {
               "actor": 2
             },
-            "interval": 1.6,
-            "percentMul": 1.0,
+            "interval": 2.5,
+            "percentMul": 1.4,
             "script": "Eater"
           }
         },
@@ -69,7 +69,10 @@
               "translate": [0.0, 2.9, 0.0]
             },
             "renderSettings": {
-              "Material": ""
+              "Material": "",
+              "Textures": {
+                "gTexture": "kamisama2/eyes.png"
+              }
             },
             "visible": true
           }

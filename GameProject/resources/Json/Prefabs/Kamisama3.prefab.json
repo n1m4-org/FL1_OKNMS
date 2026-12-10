@@ -29,12 +29,12 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 5,
+            "amount": 2,
             "gauge": {
               "actor": 2
             },
-            "interval": 1.6,
-            "percentMul": 1.0,
+            "interval": 1.74,
+            "percentMul": 1.6,
             "script": "Eater"
           }
         },
@@ -69,7 +69,14 @@
               "translate": [0.0, 0.6, 0.0]
             },
             "renderSettings": {
-              "Material": ""
+              "Material": "",
+              "Meshes": {
+                "球-0": {
+                  "Textures": {
+                    "gTexture": "kamisama3/eyes.png"
+                  }
+                }
+              }
             },
             "visible": true
           }

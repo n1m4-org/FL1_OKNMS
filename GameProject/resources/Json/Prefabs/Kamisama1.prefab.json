@@ -29,12 +29,12 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 5,
+            "amount": 10,
             "gauge": {
               "actor": 2
             },
-            "interval": 1.6,
-            "percentMul": 1.0,
+            "interval": 3.7,
+            "percentMul": 2.4,
             "script": "Eater"
           }
         },
