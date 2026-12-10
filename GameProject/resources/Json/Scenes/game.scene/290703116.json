@@ -1,0 +1,42 @@
+{
+  "id": 290703116,
+  "type": "Actor",
+  "parent": 19,
+  "properties": {
+    "active": true,
+    "name": "Sky",
+    "tags": [],
+    "transform": {
+      "rotate": [-1.5707964, -0.0, 0.0],
+      "scale": [100.0, 3.28, 100.0],
+      "translate": [0.0, 11.73271, 50.5111]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Meshes": {
+            "plane_0": {
+              "Values": {
+                "color": [0.02649548, 0.03988966, 0.2723736, 1.0]
+              }
+            }
+          },
+          "Values": {
+            "shininess": 100.0
+          }
+        },
+        "visible": true
+      }
+    }
+  }
+}

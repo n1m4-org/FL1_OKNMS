@@ -26,10 +26,8 @@
         "renderSettings": {
           "Meshes": {
             "plane_0": {
-              "Textures": {
-                "gTexture": "sky.png"
-              },
               "Values": {
+                "color": [0.5291829, 0.4711362, 0.1029539, 1.0],
                 "uvTransform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
               }
             }
