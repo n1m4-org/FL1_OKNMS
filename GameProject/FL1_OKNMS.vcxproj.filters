@@ -82,6 +82,9 @@
     <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp">
       <Filter>Source\system\node</Filter>
     </ClCompile>
+    <ClCompile Include="Source\system\node\BTFlagLatch.cpp">
+      <Filter>Source\system\node</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\node\BTUILayout.cpp">
       <Filter>Source\system\node</Filter>
     </ClCompile>
@@ -202,6 +205,9 @@
     </ClInclude>
     <ClInclude Include="Source\event\GameFlowEvent.h">
       <Filter>Source\event</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\node\BTFlagLatch.h">
+      <Filter>Source\system\node</Filter>
     </ClInclude>
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h">
       <Filter>Source\system\timelimit\node</Filter>
