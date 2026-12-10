@@ -80,6 +80,13 @@ void TimeLimit::BeginPlay()
 {
     remainingTime_ = maxLimitTime_;
     ssGameStart_ = EventListener::GetInstance()->Subscribe<Event::GameStart>([this](const Event::GameStart& event) { Start(); });
+    
+    /// タイムボーナスを受け取るイベントの購読
+    auto pFuncClaimTimeBonus = [this](const Event::ClaimTimeBonus& event)
+    {
+        AddRemainingTime(event.timeBonus);
+    };
+    ssTimeBonus_ = EventListener::GetInstance()->Subscribe<Event::ClaimTimeBonus>(pFuncClaimTimeBonus);
 }
 
 void TimeLimit::DecreaseTime(float time)

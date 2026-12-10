@@ -17,7 +17,9 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
+        "combosPerTimeBonus": 3,
         "script": "ComboManager",
+        "timeBonus": 22.0,
         "viewActor": {
           "actor": 12
         }
