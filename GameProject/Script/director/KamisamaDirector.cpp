@@ -61,7 +61,9 @@ void KamisamaDirector::Tick(float deltaTime)
             kamisama->BeginExit();
         }
 
-        if (!lane->HasKamisama())
+        // 賽銭がない皿には寄らない
+        const Plate* plate = lane->GetPlate();
+        if (!lane->HasKamisama() && plate && plate->HasOffering())
         {
             int32_t maxLoopCount = kMaxKamisamaCount * 2;
             while (true)

@@ -76,6 +76,9 @@ public: //メンバー関数
 
     bool IsSatisfied() const;
 
+    // 食べる皿があり、賽銭が残っているか
+    bool HasFood() const { return pPlate_ && pPlate_->HasOffering(); }
+
     void SetGaugeVisible(bool visible) const;
 
     void Suppress();
