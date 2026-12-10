@@ -1,0 +1,33 @@
+{
+  "id": 3700819111,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "BGM",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "AudioSourceComponent": {
+      "type": "AudioSourceComponent",
+      "order": 0,
+      "properties": {
+        "loop": true,
+        "playOnStart": true,
+        "sound": "BGM/BGM_Game.mp3",
+        "volume": 1.0
+      }
+    },
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 1,
+      "properties": {
+        "script": "GameBGM"
+      }
+    }
+  }
+}

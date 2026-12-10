@@ -131,6 +131,9 @@ private:
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "eat の再生速度（1 が通常。小さいほどゆっくり）")
     float eatAnimationSpeed_ = 1.0f;
 
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "憑依中の再生速度")
+    float possessedAnimationSpeed_ = 0.5f;
+
     /// アニメーションの状態
     // 流したいアニメーション
     std::string desiredAnimation_;
