@@ -41,7 +41,8 @@ public:
     /// <summary>
     /// 出現位置を決めて徘徊を始める。Spawn した直後に呼ぶ
     /// </summary>
-    void Initialize(const Tako::Vector3& initPos = { 0.0f, 2.0f, 0.0f });// 初期値yは2.0fで、モデルの原点を考慮
+    // wanderMin / wanderMax は徘徊する範囲（x, z だけ使う）。KamisamaDirector のインスペクターで決める
+    void Initialize(const Tako::Vector3& initPos, const Tako::Vector3& wanderMin, const Tako::Vector3& wanderMax);
 
     void BeginExit();
 
@@ -103,6 +104,9 @@ private:
     Tako::Vector3 wanderStartPosition_ = {};
     // 徘徊先の位置
     Tako::Vector3 wanderTarget_ = {};
+    // 徘徊する範囲（Initialize で受け取る）
+    Tako::Vector3 wanderMin_ = { -30.0f, 0.0f, -10.0f };
+    Tako::Vector3 wanderMax_ = { 30.0f, 0.0f, 20.0f };
     // 移動の速さ（神様ごとにプレハブで変える）
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "徘徊するときの歩く速さ")
     float wanderSpeed_ = 1.0f;

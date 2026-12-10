@@ -16,22 +16,17 @@
 
 using  namespace Tako;
 
-namespace
-{
-    // 徘徊場所の中心座標と範囲
-    static constexpr Vector3 kWanderCenter = { 0.0f, 0.0f, 0.0f };
-    static constexpr Vector3 kWanderRectMin = { -30.0f, 0.0f, -10.0f };
-    static constexpr Vector3 kWanderRectMax = { 30.0f, 0.0f, 20.0f };
-}
-
 void Kamisama::Tick(float deltaTime)
 {
     OnUpdate(state_, deltaTime);
     ApplyAnimation();
 }
 
-void Kamisama::Initialize(const Tako::Vector3& initPos)
+void Kamisama::Initialize(const Tako::Vector3& initPos, const Tako::Vector3& wanderMin, const Tako::Vector3& wanderMax)
 {
+    wanderMin_ = wanderMin;
+    wanderMax_ = wanderMax;
+
     pEater_ = GetOwner()->GetScript<Eater>();
 
     GetOwner()->GetTransform().translate = initPos;
@@ -183,10 +178,10 @@ Tako::Vector3 Kamisama::SelectWanderTarget() const
 {
     auto randomEngine = RandomEngine::GetInstance();
 
-    Tako::Vector3 target = kWanderCenter;
-    target.x += randomEngine->GetFloat(kWanderRectMin.x, kWanderRectMax.x);
+    Tako::Vector3 target;
+    target.x = randomEngine->GetFloat((std::min)(wanderMin_.x, wanderMax_.x), (std::max)(wanderMin_.x, wanderMax_.x));
     target.y = GetOwner()->GetTransform().translate.y; // 現在のY座標を維持
-    target.z += randomEngine->GetFloat(kWanderRectMin.z, kWanderRectMax.z);
+    target.z = randomEngine->GetFloat((std::min)(wanderMin_.z, wanderMax_.z), (std::max)(wanderMin_.z, wanderMax_.z));
 
     return target;
 }

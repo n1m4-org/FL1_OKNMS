@@ -5,19 +5,12 @@
 
 #include "eating/Plate.h"
 
-namespace
-{
-    // レーンの位置（かみさまが移動する先）
-    constexpr Tako::Vector3 kLeftLanePos  = { -5.0f, 0.0f, -20.0f };
-    constexpr Tako::Vector3 kRightLanePos = {  5.0f, 0.0f, -20.0f };
-}
-
 void LaneManager::Awake()
 {
     lanes_ = {};
 
-    SetupLane(Lane::Side::Left,  kLeftLanePos,  plateLeft_);
-    SetupLane(Lane::Side::Right, kRightLanePos, plateRight_);
+    SetupLane(Lane::Side::Left,  leftLanePosition_,  plateLeft_);
+    SetupLane(Lane::Side::Right, rightLanePosition_, plateRight_);
 }
 
 Lane* LaneManager::FindBySide(Lane::Side side) const
