@@ -76,7 +76,6 @@
     <ClCompile Include="Script\director\SaisenBoxDirector.cpp" />
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp" />
     <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp" />
-    <ClCompile Include="Script\system\event\TimeUp.cpp" />
     <ClCompile Include="Script\eating\Plate.cpp" />
     <ClCompile Include="Script\eating\Eater.cpp" />
     <ClCompile Include="Script\director\AkuryoSpawner.cpp" />
@@ -127,7 +126,6 @@
     <ClInclude Include="Script\director\SaisenBoxDirector.h" />
     <ClInclude Include="Script\system\MicroController\MiconConnection.h" />
     <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h" />
-    <ClInclude Include="Script\system\event\TimeUp.h" />
     <ClInclude Include="Script\eating\Plate.h" />
     <ClInclude Include="Script\eating\Eater.h" />
     <ClInclude Include="Script\director\AkuryoSpawner.h" />
