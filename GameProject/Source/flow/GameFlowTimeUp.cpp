@@ -76,6 +76,8 @@ void GameFlowTimeUp::Tick(float deltaTime)
             float alpha = (timeSinceFinishIn - kDisplayInputGuideDelay) / kInputGuideFadeInDuration; // フェードインの時間を0.5秒とする
             alpha = std::clamp(alpha, 0.0f, 1.0f);
             layout.SetAlpha(kGuideTextName, alpha);
+
+            // アウトラインの透明度も同様にフェードする
         }
     }
 

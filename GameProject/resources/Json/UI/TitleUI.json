@@ -20,7 +20,7 @@
         false,
         false
       ],
-      "locked": false,
+      "locked": true,
       "name": "control",
       "pivot": [
         0.5,
@@ -34,7 +34,7 @@
       "preserveAspect": false,
       "rotation": -12.0,
       "size": [
-        380.0,
+        510.0,
         63.60922622680664
       ],
       "sliceOverride": false,
@@ -52,8 +52,8 @@
           0.0,
           1.0
         ],
-        "outlineWidth": 0.0,
-        "size": 32.0,
+        "outlineWidth": 2.0,
+        "size": 48.0,
         "string": "スペースを押して開始",
         "wrap": true
       },
@@ -98,7 +98,7 @@
         -337.4602966308594,
         -78.80496215820313
       ],
-      "postEffect": false,
+      "postEffect": true,
       "preserveAspect": false,
       "rotation": -12.0,
       "size": [

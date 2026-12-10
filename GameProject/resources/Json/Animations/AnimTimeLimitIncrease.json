@@ -1,0 +1,49 @@
+{
+  "duration": 0.15000000596046448,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "OutQuart",
+          "time": 0.0,
+          "value": 1.0
+        },
+        {
+          "ease": "InCubic",
+          "time": 0.09999999403953552,
+          "value": 2.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.15000000596046448,
+          "value": 1.0
+        }
+      ],
+      "property": "ScaleX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutQuart",
+          "time": 0.0,
+          "value": 1.0
+        },
+        {
+          "ease": "InCubic",
+          "time": 0.09999999403953552,
+          "value": 1.5
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.15000000596046448,
+          "value": 1.0
+        }
+      ],
+      "property": "ScaleY",
+      "target": ""
+    }
+  ]
+}
