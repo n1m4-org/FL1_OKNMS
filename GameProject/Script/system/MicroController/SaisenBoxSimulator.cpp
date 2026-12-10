@@ -15,10 +15,8 @@ namespace
 
 void SaisenBoxSimulator::Tick([[maybe_unused]] float deltaTime)
 {
-#ifdef TAKO_EDITOR
     UpdateKey(DIK_LEFT,  MiconIrSide::Left,  leftHeldSeconds_,  deltaTime);
     UpdateKey(DIK_RIGHT, MiconIrSide::Right, rightHeldSeconds_, deltaTime);
-#endif // TAKO_EDITOR
 }
 
 void SaisenBoxSimulator::UpdateKey(unsigned char key,MiconIrSide side, float& heldSeconds, float deltaTime)
