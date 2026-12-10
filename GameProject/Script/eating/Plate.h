@@ -1,12 +1,12 @@
 #pragma once
-#include <vector>
+#include <deque>
 
+#include <ActorRef.h>
 #include "Script.h"
-
-namespace Tako { class Actor; }
 
 /// <summary>
 /// レーンごとの皿。賽銭がどれだけ溜まったか、どれくらい取ったのかをここで処理する。
+/// 入ったコインを皿の上に出し、食べられて減った分を消す。
 /// </summary>
 TCLASS()
 class Plate : public Tako::Script {
@@ -15,10 +15,23 @@ class Plate : public Tako::Script {
     TPROPERTY(Edit, ClampMin=0, Speed=0.1)
     float amount_ = 1.0f;
 
-    std::vector<Tako::Actor*> coins_;
+    TPROPERTY(Edit, Speed = 0.1, Tooltip = "コインを落とす高さ（皿の位置から）")
+    float dropHeight_ = 3.f;
+
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.05, Tooltip = "コインを落とす範囲の半径（皿の中心から）")
+    float dropRadius_ = 1.2f;
+
+    // 皿の上に出しているコイン。古い順
+    std::deque<Tako::ActorRef> coins_;
+
+    // 皿の上に出しておきたいコインの枚数。最初の量のぶんは出さないので、Add で入った分だけ数える
+    size_t coinTarget_ = 0;
 
 public:
+    void BeginPlay() override;
     void EndPlay() override;
+
+    void Tick(float deltaTime) override;
 
     /** @brief 皿に盛る
      *  @param amount 盛る量
@@ -32,9 +45,9 @@ public:
     float Take(float amount);
 
 private:
-    /// 皿の上にコインを count 枚出す
-    void Spawn(int count);
+    /** @brief コインを 1 枚、皿の上に落とす */
+    void DropCoin();
 
-    /// 皿に残っている量より多いコインを、古いものから消す
-    void Despawn();
+    /** @brief 一番古いコインを 1 枚消す */
+    void RemoveOldestCoin();
 };
