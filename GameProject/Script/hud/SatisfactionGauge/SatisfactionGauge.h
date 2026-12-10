@@ -1,17 +1,14 @@
 #pragma once
 #include <chrono>
+#include <memory>
+#include <string>
 
-#include "ActorRef.h"
-#include "PrimitiveBuilder.h"
 #include "Script.h"
-#include "Vector2.h"
-#include "Vector3.h"
 
-namespace Tako { class MeshComponent; }
+namespace Tako { class MeshComponent; class Model; }
 
 /// <summary>
-/// 満足度ゲージ。同じ Actor の Mesh にゲージのリングを、背景の Actor の Mesh に背景のリングを描かせ、カメラの方を向ける。
-/// リングの形は割合で変わるのでコードで作る（Mesh の Model の欄は空のまま）。色・ライティング・影は、それぞれの Mesh の Rendering で決める
+/// 満足度ゲージ
 /// </summary>
 TCLASS(Requires = "MeshComponent")
 class SatisfactionGauge : public Tako::Script
@@ -19,36 +16,18 @@ class SatisfactionGauge : public Tako::Script
     GENERATED_BODY()
 
     static constexpr float kMaxAngle_ = 270.f;
-    static constexpr float kStartAngleOffset_ = (360.f - kMaxAngle_) / 2.f;
+    // 光輪の真上。+X を 0 として +Z へ回る向き
+    static constexpr float kCenterAngle_ = 90.f;
+    static constexpr uint32_t kSegments_ = 64;
 
-    TPROPERTY(Edit, Required, ActorWith = "MeshComponent", Tooltip = "背景のリングを描く Actor（MeshComponent を付ける。モデルはコードが作る）")
-    Tako::ActorRef background_;
+    TPROPERTY(Edit, Tooltip = "テクスチャ")
+    std::string texture_ = "kamisamaGauge.png";
 
     float denominator = 0.f;
     float fraction_ = 0.f;
 
-    Tako::Vector2 radius_ {0.3f, 0.5f };
-
-    Tako::PrimitiveBuilder::RingParams gaugeParams_{
-        .innerRadius = radius_.x,
-        .outerRadius = radius_.y,
-        .segments = 64,
-        .startAngleDeg = 0.f,
-        .sweepAngleDeg = 30.f
-    };
-    Tako::PrimitiveBuilder::RingParams backgroundParams_{
-        .innerRadius = radius_.x,
-        .outerRadius = radius_.y,
-        .segments = 64,
-        .startAngleDeg = 0.f,
-        .sweepAngleDeg = kMaxAngle_
-    };
-
-    // 背景を、ゲージからワールドでずらす量
-    Tako::Vector3 offset_ = { 0.f, 0.f, 0.001f};
-
-    // メッシュ再生成は描画コマンド記録中に行えないため、次の Tick まで遅延させる
-    bool isRingDirty_ = false;
+    // メッシュ再生成は 次のTickまで遅延させる
+    bool isGaugeDirty_ = false;
 
     float percentage_ = 0.f;
 
@@ -93,9 +72,8 @@ public:
     bool IsFull() const;
 
 private:
-    void RebuildRings();
+    void RebuildGauge();
+    std::unique_ptr<Tako::Model> CreateGaugeModel() const;
     void Decay();
-	void Apply(float delta);
-
-    Tako::MeshComponent* BackgroundMesh() const;
+    void Apply(float delta);
 };

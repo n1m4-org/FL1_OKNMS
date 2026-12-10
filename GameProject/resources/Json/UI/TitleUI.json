@@ -34,15 +34,15 @@
       "preserveAspect": false,
       "rotation": -12.0,
       "size": [
-        300.0000305175781,
+        380.0,
         63.60922622680664
       ],
       "sliceOverride": false,
       "sliced": false,
       "text": {
         "align": [
-          0.0,
-          0.0
+          0.5,
+          0.5
         ],
         "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
         "lineSpacing": 1.0,

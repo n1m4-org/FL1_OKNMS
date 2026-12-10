@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="Script\director\TransitionToGame.cpp">
+      <Filter>Script\director</Filter>
+    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -200,6 +203,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Script\director\TransitionToGame.h">
+      <Filter>Script\director</Filter>
+    </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>
     </ClInclude>

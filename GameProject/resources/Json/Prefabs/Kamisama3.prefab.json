@@ -124,8 +124,8 @@
         "tags": [],
         "transform": {
           "rotate": [-1.5707964, 0.0, 0.0],
-          "scale": [1.0, 1.0, 1.0],
-          "translate": [0.0, 5.7, 0.0]
+          "scale": [3.0, 1.0, 3.0],
+          "translate": [0.0, 4.0, 0.0]
         }
       },
       "components": {
@@ -153,47 +153,7 @@
           "type": "ScriptComponent",
           "order": 1,
           "properties": {
-            "background": {
-              "actor": 3
-            },
             "script": "SatisfactionGauge"
-          }
-        }
-      }
-    },
-    {
-      "id": 3,
-      "type": "Actor",
-      "parent": 2,
-      "properties": {
-        "active": true,
-        "name": "Background",
-        "tags": [],
-        "transform": {
-          "rotate": [1.110223e-16, -0.0, 0.0],
-          "scale": [1.0, 1.0, 1.0],
-          "translate": [-0.0009902474, -0.00014019012, -2.3841858e-07]
-        }
-      },
-      "components": {
-        "MeshComponent": {
-          "type": "MeshComponent",
-          "order": 0,
-          "properties": {
-            "model": "",
-            "offset": {
-              "rotate": [0.0, 0.0, 0.0],
-              "scale": [1.0, 1.0, 1.0],
-              "translate": [0.0, 0.0, 0.0]
-            },
-            "renderSettings": {
-              "CastShadow": false,
-              "Values": {
-                "color": [0.6627451, 0.6627451, 0.6627451, 1.0],
-                "enableLighting": 0
-              }
-            },
-            "visible": true
           }
         }
       }

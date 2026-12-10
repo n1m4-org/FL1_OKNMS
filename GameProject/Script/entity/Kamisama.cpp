@@ -10,6 +10,9 @@
 #include <algorithm>
 #include <cmath>
 
+#include "Source/event/ScoreEvent.h"
+#include "Source/system/EventListener.h"
+
 using  namespace Tako;
 
 namespace
@@ -70,7 +73,11 @@ bool Kamisama::Possess()
 void Kamisama::Exorcise()
 {
     if (state_ != State::Possessed) return;
-    if (pEater_) pEater_->Release();
+    if (pEater_)
+    {
+        pEater_->Release();
+        pEater_->SetGaugeVisible(true);
+    }
     ChangeState(State::Eating);
 }
 
@@ -250,6 +257,10 @@ void Kamisama::EnterExiting()
         // good：上へ飛んでいく
         exitDelay_    = goodExitDelay_;
         exitVelocity_ = { 0.0f, goodExitSpeed_, 0.0f };
+
+        Event::ScoreAction event;
+        event.action = PointAction::SatisfiedGod;
+        EventListener::GetInstance()->Publish(event);
     }
     else
     {
@@ -288,9 +299,12 @@ void Kamisama::UpdateExiting(float deltaTime)
 
 void Kamisama::EnterPossessed()
 {
+    PlayAnimation(idleAnimation_);
+
     if (!pEater_) return;
 
     pEater_->Suppress();
+    pEater_->SetGaugeVisible(false);
 }
 
 void Kamisama::UpdatePossessed()
@@ -318,8 +332,16 @@ void Kamisama::ApplyAnimation()
         return;
     }
 
-    // eatのときだけ再生速度を調整できるようにする
-    model->SetAnimationSpeed(desiredAnimation_ == eatAnimation_?eatAnimationSpeed_:1.0f);
+    float speed = 1.0f;
+    if (state_ == State::Possessed)
+    {
+        speed = possessedAnimationSpeed_;
+    }
+    else if (desiredAnimation_ == eatAnimation_)
+    {
+        speed = eatAnimationSpeed_;
+    }
+    model->SetAnimationSpeed(speed);
 
     // モデルが読み直されたら、ループの設定からやり直す
     if (model != appliedModel_) 
