@@ -1,0 +1,38 @@
+{
+    "Name": "GroundFog",
+    "Queue": 3000,
+    "Forward": {
+        "VS": "resources/Shaders/GroundFog/GroundFog.VS.hlsl",
+        "PS": "resources/Shaders/GroundFog/GroundFog.PS.hlsl",
+        "Blend": "Alpha",
+        "Cull": "None",
+        "DepthWrite": false
+    },
+    "Properties": {
+        "density": [0, 8],
+        "height": [0, 2],
+        "liftHeight": [0, 4],
+        "softDepth": [0.01, 2],
+        "detail": [0, 1],
+        "detailScale": [0.05, 2],
+        "hillScale": [0.02, 1],
+        "hillAmount": [0, 1],
+        "lit": [0, 1],
+        "ambient": [0, 1],
+        "edgeFade": [0.01, 1]
+    },
+    "Defaults": {
+        "color": [0.78, 0.86, 0.95, 1],
+        "density": 1.3,
+        "height": 0.55,
+        "liftHeight": 1.6,
+        "softDepth": 0.35,
+        "detail": 0.8,
+        "detailScale": 0.6,
+        "hillScale": 0.12,
+        "hillAmount": 0.45,
+        "lit": 0.6,
+        "ambient": 0.15,
+        "edgeFade": 0.2
+    }
+}

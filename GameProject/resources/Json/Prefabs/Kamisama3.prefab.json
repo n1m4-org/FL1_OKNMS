@@ -28,6 +28,17 @@
             "script": "Eater"
           }
         },
+        "FogDisturber": {
+          "type": "ScriptComponent",
+          "order": 8,
+          "properties": {
+            "clear": 14.0,
+            "drag": 3.0,
+            "radius": 1.2,
+            "reach": 1.2,
+            "script": "FogDisturber"
+          }
+        },
         "Kamisama": {
           "type": "ScriptComponent",
           "order": 1,
