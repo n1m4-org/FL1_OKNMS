@@ -47,6 +47,9 @@ class Eater : public Tako::Script {
     // 1 口食べたら立てる。ConsumeBite で読んだ側が下ろす
     bool bitten_ = false;
 
+    // 続けて食べられなかった回数（食べられたら 0 に戻す）
+    uint32_t missedBites_ = 0;
+
     bool suppress_ = false;
     float resumeInterval_ = 0.f;
 
@@ -89,6 +92,9 @@ public: //メンバー関数
 
     /** @brief 前に読んでから 1 口食べていたら true を返し、印を下ろす（食べるアニメーション用） */
     bool ConsumeBite();
+
+    /** @brief 続けて食べられなかった回数 */
+    uint32_t GetMissedBites() const { return missedBites_; }
 
 private:
     void Eat();

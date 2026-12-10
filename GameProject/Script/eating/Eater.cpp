@@ -177,9 +177,11 @@ void Eater::SetTempoFromBpm(float bpm, float time)
     SetTempo(60.f / bpm, time);
 }
 
-void Eater::Activate(bool active) 
+void Eater::Activate(bool active)
 {
     active_ = active;
+    // 食べ始めるたびに数え直す
+    if (active) missedBites_ = 0;
 }
 
 bool Eater::IsSatisfied() const 
@@ -235,7 +237,13 @@ void Eater::Eat()
     const uint32_t taken = pPlate_->Take(pends_);
     pends_ = 0;
 
-    if (taken == 0) return;
+    // 賽銭がなくて食べられなかった回数を数える
+    if (taken == 0)
+    {
+        ++missedBites_;
+        return;
+    }
+    missedBites_ = 0;
 
     bitten_ = true;
 

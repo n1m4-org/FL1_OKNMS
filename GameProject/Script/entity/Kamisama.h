@@ -56,6 +56,8 @@ public:
     bool IsExited() const { return state_ == State::Exited; }
     bool IsEating() const { return state_ == State::Eating; }
     bool IsSatisfied() const { return state_ == State::Eating && pEater_ && pEater_->IsSatisfied(); }
+    // 賽銭がなく、続けて angryMissedBites_ 回食べられなかった
+    bool IsAngry() const { return state_ == State::Eating && pEater_ && angryMissedBites_ > 0 && angryMissedBites_ <= pEater_->GetMissedBites(); }
     bool IsPossessed() const { return state_ == State::Possessed; }
 
 private:
@@ -104,7 +106,12 @@ private:
     // 移動の速さ（神様ごとにプレハブで変える）
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "徘徊するときの歩く速さ")
     float wanderSpeed_ = 1.0f;
-    // 次の徘徊を始めるまでの時間
+    // 徘徊先に着いてから、次の徘徊を始めるまで立ち止まる時間（この範囲からランダム）
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "徘徊中に立ち止まる時間の最小（秒）")
+    float wanderWaitTimeMin_ = 2.0f;
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "徘徊中に立ち止まる時間の最大（秒）")
+    float wanderWaitTimeMax_ = 5.0f;
+    // 今回立ち止まる時間
     float wanderWaitTime_ = 1.0f;
     float wanderWaitElapsed_ = 0.0f;
 
@@ -114,6 +121,7 @@ private:
     // 移動先
     Tako::Vector3 targetPosition_ = {};
     // 移動時間
+    TPROPERTY(Edit, ClampMin = 0.05, Speed = 0.1, Tooltip = "レーンへ向かうのにかける時間（秒）")
     float moveDuration_ = 2.0f;
     float moveElapsed_ = 0.0f;
 
@@ -128,6 +136,12 @@ private:
     TPROPERTY(Edit) std::string eatAnimation_  = "eat";
     TPROPERTY(Edit) std::string goodAnimation_ = "good";
     TPROPERTY(Edit) std::string badAnimation_  = "bad";
+
+    TPROPERTY(Edit, ClampMin = 1, Tooltip = "賽銭がなくて続けてこの回数食べられないと、怒って帰る")
+    uint32_t angryMissedBites_ = 3;
+
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "アニメーションを切り替えるときに、前の動きから移る時間（秒）。0 で一瞬で切り替わる")
+    float animationBlendTime_ = 0.1f;
 
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "eat の再生速度（1 が通常。小さいほどゆっくり）")
     float eatAnimationSpeed_ = 1.0f;
