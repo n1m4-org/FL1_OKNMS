@@ -238,8 +238,9 @@ void Kamisama::EnterEating()
 
 void Kamisama::UpdateEating()
 {
-    // 食事中の処理
-    // アニメーションやゲージの更新イベントなどをここで処理する
+    // 皿に賽銭がない間は、食べる動きを止めて待つ
+    const bool hasFood = pEater_ && pEater_->HasFood();
+    PlayAnimation(hasFood ? eatAnimation_ : idleAnimation_);
 }
 
 void Kamisama::EnterExiting()

@@ -29,7 +29,7 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 2.0,
+            "amount": 2,
             "gauge": {
               "actor": 2
             },
@@ -110,6 +110,7 @@
             },
             "renderSettings": {
               "CastShadow": false,
+              "Transparent": true,
               "Values": {
                 "color": [1.0, 1.0, 1.0, 1.0],
                 "enableLighting": 0
