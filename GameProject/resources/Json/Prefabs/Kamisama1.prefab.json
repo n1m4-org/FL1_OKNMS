@@ -46,11 +46,13 @@
             "badExitDelay": 0.5,
             "badExitSpeed": 10.0,
             "eatAnimation": "eat",
+            "eatAnimationSpeed": 1.0,
             "exitMoveTime": 2.0,
             "goodAnimation": "good",
             "goodExitDelay": 0.5,
             "goodExitSpeed": 20.0,
             "idleAnimation": "idleANDwalk",
+            "possessedAnimationSpeed": 0.5,
             "script": "Kamisama",
             "walkAnimation": "idleANDwalk",
             "wanderSpeed": 1.0
@@ -101,6 +103,7 @@
             },
             "renderSettings": {
               "CastShadow": false,
+              "Transparent": true,
               "Values": {
                 "color": [1.0, 1.0, 1.0, 1.0],
                 "enableLighting": 0
@@ -113,7 +116,8 @@
           "type": "ScriptComponent",
           "order": 1,
           "properties": {
-            "script": "SatisfactionGauge"
+            "script": "SatisfactionGauge",
+            "texture": "kamisamaGauge.png"
           }
         }
       }
