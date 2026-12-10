@@ -9,7 +9,7 @@
     "transform": {
       "rotate": [0.0, 0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
-      "translate": [5.0, 1.5, -8.2]
+      "translate": [5.0, 0.0, -23.0]
     }
   },
   "components": {
