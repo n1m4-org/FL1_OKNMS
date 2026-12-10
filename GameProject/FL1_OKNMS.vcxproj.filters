@@ -4,9 +4,6 @@
     <ClCompile Include="Script\director\TransitionToGame.cpp">
       <Filter>Script\director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\GameBGM.cpp">
-      <Filter>Script</Filter>
-    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -127,6 +124,9 @@
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp">
       <Filter>Source\system\Microcontroller</Filter>
     </ClCompile>
+    <ClCompile Include="Source\utility\Sound.cpp">
+      <Filter>Source\utility</Filter>
+    </ClCompile>
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
@@ -208,9 +208,6 @@
   <ItemGroup>
     <ClInclude Include="Script\director\TransitionToGame.h">
       <Filter>Script\director</Filter>
-    </ClInclude>
-    <ClInclude Include="Script\GameBGM.h">
-      <Filter>Script</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>
@@ -363,6 +360,9 @@
       <Filter>Source\utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\utility\GameLog.h">
+      <Filter>Source\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\utility\Sound.h">
       <Filter>Source\utility</Filter>
     </ClInclude>
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">

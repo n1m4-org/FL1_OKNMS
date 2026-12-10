@@ -60,4 +60,6 @@ private:
     State state_ = State::Ready;
 
     std::optional<EventSubscription> ssGameStart_ = std::nullopt;
+
+    bool isWarning_ = false;
 };

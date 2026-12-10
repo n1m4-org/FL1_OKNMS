@@ -3,6 +3,7 @@
 #include <Actor.h>
 #include <MeshComponent.h>
 #include <Object3d.h>
+#include <utility/Sound.h>
 
 #include <algorithm>
 #include <cmath>
@@ -52,10 +53,12 @@ void Akuryo::TakeDamage()
     if (state_ != State::Possessed) return;
 
     --hp_;
+    Sound::PlayOneShot(GetOwner(), "SE_EvilHit");
     StartDamageEffect();
     if (hp_ > 0) return;
 
     state_ = State::Defeated;
+    Sound::Play(GetOwner(), "SE_EvilDisappear");
 
     if (!pLane_) return;
 

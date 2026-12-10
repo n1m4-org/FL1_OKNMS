@@ -6,6 +6,7 @@
 #include <SceneManager.h>
 #include <system/Microcontroller/MiconMessage.h>
 #include <Source/system/EventListener.h>
+#include <utility/Sound.h>
 
 namespace
 {
@@ -36,6 +37,10 @@ void GameFlowTimeUp::Begin()
     };
 
     ssMiconOn_ = EventListener::GetInstance()->Subscribe<Event::MiconSensorOnEvent>(pFuncOnMiconEvent);
+  
+    // BGMを停止して、タイムアップのSEを鳴らす
+    Sound::Stop(GetContext().pOwner, "BGM_Game");
+    Sound::Play(GetContext().pOwner, "SE_TimeUp");
 }
 
 void GameFlowTimeUp::Tick(float deltaTime)
