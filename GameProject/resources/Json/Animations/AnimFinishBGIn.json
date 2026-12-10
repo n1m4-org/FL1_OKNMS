@@ -1,0 +1,39 @@
+{
+  "duration": 1.0,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 2500.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.4500000476837158,
+          "value": 0.0
+        }
+      ],
+      "property": "TranslateX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": -500.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.4500000476837158,
+          "value": 0.0
+        }
+      ],
+      "property": "TranslateY",
+      "target": ""
+    }
+  ]
+}

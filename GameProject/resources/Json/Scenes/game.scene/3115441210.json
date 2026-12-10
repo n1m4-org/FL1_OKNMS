@@ -27,6 +27,15 @@
         "sortingOrder": 0,
         "visible": true
       }
+    },
+    "UILayoutComponent_1": {
+      "type": "UILayoutComponent",
+      "order": 2,
+      "properties": {
+        "layout": "UIFinish",
+        "sortingOrder": 0,
+        "visible": true
+      }
     }
   }
 }

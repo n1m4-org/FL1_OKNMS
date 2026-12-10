@@ -23,6 +23,8 @@ public:
     void LateTick(float deltaTime) override;
 
 private:
+    /// ゲームフローを切り替える
+    /// 現在のフローの終了処理と破棄、次のフローの生成を行う
     void ChangeFlow(GameFlowType flowType);
     void MakeFlowContext();
 
