@@ -15,12 +15,6 @@
 
 using namespace Tako;
 
-namespace
-{
-    // UI が赤くなる範囲（BTTimeLimitView の DisplayTimeCondition：表示 10 以下 ＝ 残り 9 秒以下）と同じ値。変えるときは両方そろえる
-    constexpr float kWarningTime = 9.0f;
-}
-
 void TimeLimit::Tick(float deltaTime)
 {
     switch (state_)
