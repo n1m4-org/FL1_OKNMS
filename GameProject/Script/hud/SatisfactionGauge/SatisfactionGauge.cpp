@@ -1,11 +1,17 @@
 #include "SatisfactionGauge.h"
 
 #include "Actor.h"
+#include "Mesh.h"
 #include "MeshComponent.h"
 #include "Model.h"
+#include "ModelManager.h"
+#include "ModelStruct.h"
+#include "TextureManager.h"
 
 #include <algorithm>
+#include <cmath>
 #include <numbers>
+#include <vector>
 
 #include "Camera.h"
 #include "Renderer.h"
@@ -16,18 +22,18 @@
 
 void SatisfactionGauge::BeginPlay()
 {
-    RebuildRings();
+    RebuildGauge();
 
     start_ = std::chrono::system_clock::now();
 }
 
 void SatisfactionGauge::Tick([[maybe_unused]] float deltaTime)
 {
-    // 要素の変更があったフレームのみリングのリビルド
-    if (isRingDirty_)
+    // 要素の変更があったフレームのみゲージのリビルド
+    if (isGaugeDirty_)
     {
-        RebuildRings();
-        isRingDirty_ = false;
+        RebuildGauge();
+        isGaugeDirty_ = false;
     }
 
     if (Tako::Camera* camera = *Tako::Renderer::GetInstance()->GetCamera()) {
@@ -48,23 +54,13 @@ void SatisfactionGauge::Tick([[maybe_unused]] float deltaTime)
     }
 
     Decay();
-
-    // 背景は、ゲージと同じ向きと大きさで、ワールドの offset_ だけずらして置く
-    if (Tako::Actor* background = GetOwner()->Resolve(background_))
-    {
-        Tako::Transform bg = GetOwner()->GetWorldTransform();
-        bg.translate += offset_;
-        background->SetWorldTransform(bg);
-    }
 }
 
 #ifdef TAKO_EDITOR
 bool SatisfactionGauge::DrawCustomImGui()
 {
-    isRingDirty_ |= ImGui::DragFloat2("Radius", &radius_.x, 0.1f, 0.f, radius_.y + 0.1f);
-
     ImGui::SeparatorText("Gauge");
-    isRingDirty_ |= ImGui::DragFloat("Percentage", &percentage_, 1.f, 0.f, 100.f);
+    isGaugeDirty_ |= ImGui::DragFloat("Percentage", &percentage_, 1.f, 0.f, 100.f);
 
     if(ImGui::Button("Charge"))
     {
@@ -130,28 +126,63 @@ bool SatisfactionGauge::IsFull() const
     return 100.f <= percentage_;
 }
 
-void SatisfactionGauge::RebuildRings()
+void SatisfactionGauge::RebuildGauge()
 {
-    radius_.y = std::max(radius_.x, radius_.y);
-
-    gaugeParams_.sweepAngleDeg = kMaxAngle_ * (percentage_ / 100.f);
-    gaugeParams_.startAngleDeg = -kStartAngleOffset_ + kMaxAngle_/2.f - gaugeParams_.sweepAngleDeg/2.f;
-    gaugeParams_.innerRadius = radius_.x;
-    gaugeParams_.outerRadius = radius_.y;
-
     if (Tako::MeshComponent* mesh = GetOwner()->GetComponent<Tako::MeshComponent>())
     {
-        mesh->SetGeneratedModel(Tako::PrimitiveBuilder::CreateRing(gaugeParams_));
+        mesh->SetGeneratedModel(CreateGaugeModel());
     }
+}
 
-    backgroundParams_.startAngleDeg = -kStartAngleOffset_;
-    backgroundParams_.innerRadius = radius_.x;
-    backgroundParams_.outerRadius = radius_.y;
+std::unique_ptr<Tako::Model> SatisfactionGauge::CreateGaugeModel() const
+{
+    constexpr float kDegToRad = std::numbers::pi_v<float> / 180.f;
 
-    if (Tako::MeshComponent* mesh = BackgroundMesh())
+    const float sweep = kMaxAngle_ * (percentage_ / 100.f) * kDegToRad;
+    const float start = kCenterAngle_ * kDegToRad - sweep / 2.f;
+
+    // 背景のモデル（読み込み時に x を反転、UV を上下反転）と同じ UV にして、絵を重ねる
+    auto makeVertex = [](float x, float z)
     {
-        mesh->SetGeneratedModel(Tako::PrimitiveBuilder::CreateRing(backgroundParams_));
+        Tako::VertexData vertex{};
+        vertex.position = { x, 0.f, z, 1.f };
+        vertex.texcoord = { 0.5f - 0.5f * x, 0.5f - 0.5f * z };
+        vertex.normal   = { 0.f, 1.f, 0.f };
+        return vertex;
+    };
+
+    // 中心から外周への扇
+    std::vector<Tako::VertexData> vertices;
+    vertices.reserve(kSegments_ + 2);
+    vertices.push_back(makeVertex(0.f, 0.f));
+    for (uint32_t i = 0; i <= kSegments_; ++i)
+    {
+        const float theta = start + sweep * static_cast<float>(i) / static_cast<float>(kSegments_);
+        vertices.push_back(makeVertex(std::cos(theta), std::sin(theta)));
     }
+
+    std::vector<uint32_t> indices;
+    indices.reserve(kSegments_ * 3);
+    for (uint32_t i = 0; i < kSegments_; ++i)
+    {
+        indices.push_back(0);
+        indices.push_back(i + 2);
+        indices.push_back(i + 1);
+    }
+
+    Tako::ModelBasic* basic = Tako::ModelManager::GetInstance()->GetModelBasic();
+
+    Tako::TextureData textureData{};
+    textureData.textureIndex = Tako::TextureManager::GetInstance()->GetEngineDefaultSRVIndex("white.dds");
+    textureData.baseColor = { 1.f, 1.f, 1.f, 1.f };
+
+    auto mesh = std::make_unique<Tako::Mesh>();
+    mesh->Initialize(basic, vertices, indices, textureData);
+    mesh->SetTexture(texture_);
+
+    auto model = std::make_unique<Tako::Model>();
+    model->InitializeFromPrimitive(basic, std::move(mesh), "<SatisfactionGauge>");
+    return model;
 }
 
 void SatisfactionGauge::Decay()
@@ -173,11 +204,5 @@ void SatisfactionGauge::Apply(float delta)
 {
     percentage_ += delta;
     percentage_ = std::clamp(percentage_, 0.f, 100.f);
-	isRingDirty_ = true;
-}
-
-Tako::MeshComponent* SatisfactionGauge::BackgroundMesh() const
-{
-    const Tako::Actor* background = GetOwner()->Resolve(background_);
-    return background ? background->GetComponent<Tako::MeshComponent>() : nullptr;
+	isGaugeDirty_ = true;
 }
