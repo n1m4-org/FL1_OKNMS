@@ -4,7 +4,7 @@
 #include <EaseFunc.h>
 
 #include "Plate.h"
-#include "Script/HUD/SatisfactionGauge/SatisfactionGauge.h"
+#include "Script/hud/SatisfactionGauge/SatisfactionGauge.h"
 #include "AudioSourceComponent.h"
 
 #ifdef TAKO_EDITOR
@@ -42,7 +42,6 @@ bool Eater::DrawCustomImGui()
     // ---- テンポ ----
     ImGui::SeparatorText("Tempo");
 
-    constexpr float kMinBpm = 1.f;
     constexpr float kMaxBpm = 1200.f;   // interval_ の ClampMin 0.05 秒
     const float bpm = interval_ > 0.f ? 60.f / interval_ : kMinBpm;
 
@@ -141,6 +140,8 @@ void Eater::Tick(float deltaTime)
 
     SlideTempo(deltaTime);
 
+    if (suppress_ && !slideTarget_) return;
+
     elapsed_ += deltaTime;
 
     while (interval_ <= elapsed_)
@@ -158,6 +159,12 @@ void Eater::SetPlate(Plate* plate) {
 
 void Eater::SetTempo(float sec, float time) 
 {
+    if (suppress_)
+    {
+        resumeInterval_ = sec;
+        return;
+    }
+
     slideFrom_ = interval_;
     slideElapsed_ = 0.f;
     slideTarget_ = sec;
@@ -189,6 +196,25 @@ void Eater::SetGaugeVisible(bool visible) const
     }
 }
 
+void Eater::Suppress()
+{
+    if (suppress_) return;
+    resumeInterval_ = interval_;
+    if (slideTarget_)
+    {
+        resumeInterval_ = *slideTarget_;
+    }
+    SetTempoFromBpm(kMinBpm);
+    suppress_ = true;
+}
+
+void Eater::Release()
+{
+    if (!suppress_) return;
+    suppress_ = false;
+    SetTempo(resumeInterval_);
+}
+
 void Eater::Eat() 
 {
     if(pends_ <= 0.f) return;
@@ -199,9 +225,11 @@ void Eater::Eat()
     if(!pPlate_ || !gauge) return;
 
     const float taken = pPlate_->Take(pends_);
-    gauge->Charge(taken * percentMul);
-
     pends_ = 0.f;
+ 
+    if (taken <= 0.f) return;
+
+    gauge->Charge(taken * percentMul);
 
     if(auto audio = GetOwner()->GetComponent<Tako::AudioSourceComponent>())
     {
@@ -209,7 +237,7 @@ void Eater::Eat()
     }
 }
 
-void Eater::SlideTempo(float deltaTime) 
+void Eater::SlideTempo(float deltaTime)
 {
     if (!slideTarget_)return;
 
