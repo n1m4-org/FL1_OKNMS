@@ -16,6 +16,7 @@ public:
     enum class State{
         Waiting,
         Approaching,
+        // 憑依
         Possessed,
         Defeated
     };

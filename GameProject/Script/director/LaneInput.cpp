@@ -54,7 +54,6 @@ bool LaneInput::DrawCustomImGui()
 
     return false;
 }
-
 #endif
 
 void LaneInput::Deliver(Lane::Side side, uint16_t amount) const 

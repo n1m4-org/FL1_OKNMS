@@ -48,18 +48,27 @@ void Akuryo::TakeDamage()
     --hp_;
     if (hp_ > 0) return;
 
+    state_ = State::Defeated;
+
+    if (!pLane_) return;
+
     // 憑りつかれたかみさまは満足できず退場しないので、ここでもレーンに居る
-    if (Kamisama* pKamisama = pLane_ ? pLane_->GetKamisama() : nullptr)
+    if (Kamisama* pKamisama = pLane_->GetKamisama())
     {
         pKamisama->Exorcise();
     }
-    state_ = State::Defeated;
 }
 
 void Akuryo::UpdateApproaching(float deltaTime)
 {
+    if (!pLane_)
+    {
+        ReturnToWaiting();
+        return;
+    }
+
     // 相手が退場し始めた等で、Eating のかみさまが居なくなったら次を待つ
-    Kamisama* pKamisama = pLane_ ? pLane_->GetKamisama() : nullptr;
+    Kamisama* pKamisama = pLane_->GetKamisama();
     if (!pKamisama || !pKamisama->IsEating())
     {
         ReturnToWaiting();
@@ -75,6 +84,7 @@ void Akuryo::UpdateApproaching(float deltaTime)
 
     if (t < 1.0f) return;
 
+    // かみさまに憑りつく
     if (pKamisama->Possess())
     {
         state_ = State::Possessed;

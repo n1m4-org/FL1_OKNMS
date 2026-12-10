@@ -199,7 +199,11 @@ void Eater::SetGaugeVisible(bool visible) const
 void Eater::Suppress()
 {
     if (suppress_) return;
-    resumeInterval_ = slideTarget_ ? *slideTarget_ : interval_;
+    resumeInterval_ = interval_;
+    if (slideTarget_)
+    {
+        resumeInterval_ = *slideTarget_;
+    }
     SetTempoFromBpm(kMinBpm);
     suppress_ = true;
 }

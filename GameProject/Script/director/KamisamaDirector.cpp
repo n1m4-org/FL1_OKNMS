@@ -31,7 +31,10 @@ void KamisamaDirector::BeginPlay()
     kamisamas_.reserve(kMaxKamisamaCount);
 
     Tako::Actor* actor = GetOwner()->Resolve(laneManager_);
-    pLaneManager_ = actor ? actor->GetScript<LaneManager>() : nullptr;
+    if (actor)
+    {
+        pLaneManager_ = actor->GetScript<LaneManager>();
+    }
     if (!pLaneManager_)
     {
         GameLog::Error(*this, "LaneManager is not set");
@@ -58,7 +61,7 @@ void KamisamaDirector::Tick(float deltaTime)
             kamisama->BeginExit();
         }
 
-        if (!lane->IsAttached())
+        if (!lane->HasKamisama())
         {
             int32_t maxLoopCount = kMaxKamisamaCount * 2;
             while (true)

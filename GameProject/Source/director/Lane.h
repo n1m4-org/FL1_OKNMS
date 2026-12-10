@@ -33,7 +33,7 @@ public:
 
     void DetachAkuryo();
 
-    bool IsAttached() const { return pKamisama_ != nullptr; }
+    bool HasKamisama() const { return pKamisama_ != nullptr; }
 
     bool IsAttachedTo(Kamisama* kamisama) const { return pKamisama_ == kamisama; }
 
