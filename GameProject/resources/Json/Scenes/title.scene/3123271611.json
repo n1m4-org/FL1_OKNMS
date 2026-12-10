@@ -1,0 +1,29 @@
+{
+  "id": 3123271611,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Mesh",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [-4.9208827, -2.8815753, 6.82876]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "kadomatu/kadomatu.gltf",
+        "offset": {
+          "rotate": [0.0, -1.4660766, 0.0],
+          "scale": [0.6, 0.6, 0.6],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": true
+      }
+    }
+  }
+}

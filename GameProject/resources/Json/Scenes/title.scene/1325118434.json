@@ -1,0 +1,29 @@
+{
+  "id": 1325118434,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Mesh",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [2.6302419, -2.2318366, 4.093028]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "manekineko/manekineko.gltf",
+        "offset": {
+          "rotate": [0.0, -2.0420353, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": true
+      }
+    }
+  }
+}

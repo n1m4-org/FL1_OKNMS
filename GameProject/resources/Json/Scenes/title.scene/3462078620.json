@@ -1,0 +1,49 @@
+{
+  "id": 3462078620,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Mesh",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [7.8256774, 3.5800881, -2.5773654]
+    }
+  },
+  "components": {
+    "AnimatorComponent": {
+      "type": "AnimatorComponent",
+      "order": 1,
+      "properties": {
+        "animationFiles": [],
+        "clip": "",
+        "playOnStart": true,
+        "skeletalAnimation": "idleANDwalk",
+        "speed": 1.0
+      }
+    },
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "kamisama/kamisama_1.gltf",
+        "offset": {
+          "rotate": [0.0, 0.31415927, 0.0],
+          "scale": [2.0, 2.0, 2.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Meshes": {
+            "立方体.001-2": {
+              "Textures": {
+                "gTexture": "kamisama1/eyes.png"
+              }
+            }
+          }
+        },
+        "visible": true
+      }
+    }
+  }
+}
