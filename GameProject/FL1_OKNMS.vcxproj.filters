@@ -16,9 +16,6 @@
     <ClCompile Include="Script\system\MicroController\SaisenBoxSimulator.cpp">
       <Filter>Script\system\MicroController</Filter>
     </ClCompile>
-    <ClCompile Include="Script\system\event\TimeUp.cpp">
-      <Filter>Script\system\event</Filter>
-    </ClCompile>
     <ClCompile Include="Script\eating\Plate.cpp">
       <Filter>Script\eating</Filter>
     </ClCompile>
@@ -83,6 +80,9 @@
       <Filter>Source\flow</Filter>
     </ClCompile>
     <ClCompile Include="Source\flow\GameFlowIntro.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\flow\GameFlowTimeUp.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
     <ClCompile Include="Source\system\EventListener.cpp">
@@ -218,6 +218,9 @@
     <ClInclude Include="Source\event\GameFlowEvent.h">
       <Filter>Source\event</Filter>
     </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowTimeUp.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
     <ClInclude Include="Source\system\node\BTFlagLatch.h">
       <Filter>Source\system\node</Filter>
     </ClInclude>
@@ -232,9 +235,6 @@
     </ClInclude>
     <ClInclude Include="Script\system\MicroController\SaisenBoxSimulator.h">
       <Filter>Script\system\MicroController</Filter>
-    </ClInclude>
-    <ClInclude Include="Script\system\event\TimeUp.h">
-      <Filter>Script\system\event</Filter>
     </ClInclude>
     <ClInclude Include="Script\eating\Plate.h">
       <Filter>Script\eating</Filter>
