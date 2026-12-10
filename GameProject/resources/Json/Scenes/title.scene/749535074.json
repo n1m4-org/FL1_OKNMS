@@ -11,5 +11,13 @@
       "translate": [0.0, 0.0, 0.0]
     }
   },
-  "components": {}
+  "components": {
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "script": "TransitionToGame"
+      }
+    }
+  }
 }
