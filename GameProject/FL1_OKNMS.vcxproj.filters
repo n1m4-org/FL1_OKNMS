@@ -124,12 +124,11 @@
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp">
       <Filter>Source\system\Microcontroller</Filter>
     </ClCompile>
-    <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
-      <Filter>Source\utility\imgui</Filter>
-    </ClCompile>
-    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
     <ClCompile Include="Source\utility\Sound.cpp">
       <Filter>Source\utility</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
+      <Filter>Source\utility\imgui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -363,11 +362,11 @@
     <ClInclude Include="Source\utility\GameLog.h">
       <Filter>Source\utility</Filter>
     </ClInclude>
-    <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
-      <Filter>Source\utility\imgui</Filter>
-    </ClInclude>
     <ClInclude Include="Source\utility\Sound.h">
       <Filter>Source\utility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
+      <Filter>Source\utility\imgui</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
