@@ -23,10 +23,7 @@ constexpr float kSpawnRangeX = 15.0f;
 constexpr float kSpawnRangeZ = 10.0f;
 
 // フロアを基準としたプレイヤーのy座標
-constexpr float kPlayerY = 2.0f;
-
-// resources/Json/Prefabs にあるかみさまのプレハブ
-constexpr const char* kKamisamaPrefab = "Kamisama";
+constexpr float kPlayerY = 0.0f;
 
 void KamisamaDirector::BeginPlay()
 {
@@ -113,18 +110,37 @@ void KamisamaDirector::LateTick([[maybe_unused]] float deltaTime)
     RemoveExited();
 }
 
+std::string KamisamaDirector::SelectKamisamaPrefab() const
+{
+    if (kamisamaPrefabs_.empty())
+    {
+        return {};
+    }
+    const int last  = static_cast<int>(kamisamaPrefabs_.size()) - 1;
+    const int index = Tako::RandomEngine::GetInstance()->GetInt(0, last);   // 両端を含む
+    return kamisamaPrefabs_[index];
+}
+
 Kamisama* KamisamaDirector::Spawn()
 {
     if (!CanSpawn())
     {
         return nullptr;
     }
-
-    Tako::Actor* actor = GetOwner()->GetScene()->Spawn(kKamisamaPrefab);
+    
+    // ランダムに選んだプレハブからSpawnする
+    const std::string prefab = SelectKamisamaPrefab();
+    if (prefab.empty())
+    {
+        GameLog::Error(*this, "No kamisama prefab is set. (Check \"kamisamaPrefabs\" in the inspector)");
+        return nullptr;
+    }
+        
+    Tako::Actor* actor = GetOwner()->GetScene()->Spawn(prefab);
     Kamisama* kamisama = actor ? actor->GetScript<Kamisama>() : nullptr;
     if (!kamisama)
     {
-        GameLog::Error(*this, "The prefab \"{}\" is missing or has no Kamisama script", kKamisamaPrefab);
+        GameLog::Error(*this, "The prefab \"{}\" is missing or has no Kamisama script", prefab);
         if (actor)
         {
             actor->Destroy();

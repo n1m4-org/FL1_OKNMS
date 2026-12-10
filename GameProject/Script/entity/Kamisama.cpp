@@ -1,9 +1,13 @@
 #include "Kamisama.h"
 
 #include <Actor.h>
+#include <MeshComponent.h>
+#include <Model.h>
+#include <Object3d.h>
 #include <RandomEngine.h>
 
 #include <algorithm>
+#include <cmath>
 
 using  namespace Tako;
 
@@ -16,11 +20,14 @@ namespace
 
     static constexpr float kWanderWaitTimeMin = 2.0f; // 徘徊中の待機時間の最小値
     static constexpr float kWanderWaitTimeMax = 5.0f; // 徘徊中の待機時間の最大値
+
+    static constexpr float kAnimationBlendTime = 0.5f;  // アニメーションを切り替えるときに、前の動きから移る時間（秒）
 }
 
 void Kamisama::Tick(float deltaTime)
 {
     OnUpdate(state_, deltaTime);
+    ApplyAnimation();
 }
 
 void Kamisama::Initialize(const Tako::Vector3& initPos)
@@ -39,13 +46,13 @@ void Kamisama::BeginExit()
     ChangeState(State::Exiting);
 }
 
-void Kamisama::AttachToLane(const Tako::Vector3& target, Plate* plate) 
+void Kamisama::AttachToLane(const Tako::Vector3& target, Plate* plate)
 {
     // レーンを割り当て移動を開始する
     targetPosition_= target;
     targetPosition_.y = GetOwner()->GetTransform().translate.y; // Y座標は現在の位置を維持
-    
-    if(pEater_) pEater_->SetPlate(plate);
+
+    if (pEater_) pEater_->SetPlate(plate);
 
     ChangeState(State::Moving);
 }
@@ -108,7 +115,7 @@ void Kamisama::OnUpdate(State state, float deltaTime)
             UpdatePossessed();
             break;
         case State::Exiting:
-            UpdateExiting();
+            UpdateExiting(deltaTime);
             break;
         case State::Exited:
             // 何もしない
@@ -128,6 +135,7 @@ void Kamisama::EnterWandering()
     wanderTarget_ = SelectWanderTarget();
 
     if (pEater_) pEater_->SetGaugeVisible(false);
+    PlayAnimation(walkAnimation_);
 }
 
 void Kamisama::UpdateWandering(float deltaTime)
@@ -142,6 +150,7 @@ void Kamisama::UpdateWandering(float deltaTime)
     {
         // 徘徊先に到達したら新しい徘徊先を選択
         wanderStartPosition_= translate;
+        PlayAnimation(idleAnimation_);  // 立ち止まって待つ
         // wanderWaitStateを用意するのを検討
         if (wanderWaitElapsed_ == 0.0f)// 初回の待機時間を設定
             wanderWaitTime_ = RandomEngine::GetInstance()->GetFloat(kWanderWaitTimeMin, kWanderWaitTimeMax); // 2秒から5秒のランダムな待機時間
@@ -162,6 +171,8 @@ void Kamisama::UpdateWandering(float deltaTime)
     Tako::Vector3 newPos = translate + direction * (wanderSpeed_ * deltaTime);
 
     translate = newPos;
+    PlayAnimation(walkAnimation_);
+    FaceDirection(direction);
 }
 
 Tako::Vector3 Kamisama::SelectWanderTarget() const
@@ -182,6 +193,7 @@ void Kamisama::EnterMoving()
     startPosition_= GetOwner()->GetTransform().translate;
     moveElapsed_ = 0.0f;
     if (pEater_) pEater_->SetGaugeVisible(true);
+    PlayAnimation(walkAnimation_);
 }
 
 void Kamisama::UpdateMoving(float deltaTime)
@@ -194,18 +206,27 @@ void Kamisama::UpdateMoving(float deltaTime)
 
     Tako::Vector3 newPos = Tako::Vector3::Lerp(startPosition_, targetPosition_, t);
 
+    Tako::Vector3 direction = targetPosition_ - startPosition_;
+    direction = direction.Normalize();
+    FaceDirection(direction);
+
     GetOwner()->GetTransform().translate = newPos;
 
     if (t >= 1.0f)
     {
         ChangeState(State::Eating);
     }
+
 }
 
-void Kamisama::EnterEating() 
+void Kamisama::EnterEating()
 {
-    if (!pEater_) return;
+    PlayAnimation(eatAnimation_);
+    if (!pEater_)
+        return;
     pEater_->Activate(true);
+    FaceDirection(Tako::Vector3(0, 0, -1.f));
+
 }
 
 void Kamisama::UpdateEating()
@@ -214,24 +235,49 @@ void Kamisama::UpdateEating()
     // アニメーションやゲージの更新イベントなどをここで処理する
 }
 
-void Kamisama::EnterExiting() 
+void Kamisama::EnterExiting()
 {
+    // 満足したかで反応を変える（食べるのを止める前に調べる）
+    const bool satisfied = pEater_ && pEater_->IsSatisfied();
+    PlayAnimation(satisfied?goodAnimation_:badAnimation_);
+    exitReactionElapsed_ = 0.0f;
+
+    if (satisfied)
+    {
+        // good：上へ飛んでいく
+        exitDelay_    = goodExitDelay_;
+        exitVelocity_ = { 0.0f, goodExitSpeed_, 0.0f };
+    }
+    else
+    {
+        // bad：レーンの外側へはける（左のレーンなら左、右のレーンなら右）
+        const float side = GetOwner()->GetTransform().translate.x < 0.0f?-1.0f:1.0f;
+        exitDelay_    = badExitDelay_;
+        exitVelocity_ = { side * badExitSpeed_, 0.0f, 0.0f };
+    }
+
     if (!pEater_) return;
     pEater_->Activate(false);
     pEater_->SetPlate(nullptr);
 }
 
-void Kamisama::UpdateExiting()
+void Kamisama::UpdateExiting(float deltaTime)
 {
     // 退場中の処理
     // 退場したら ChangeState(State::Exited) を呼び出す
 
-    Tako::Vector3& translate = GetOwner()->GetTransform().translate;
+    // bad or goodのアニメーションを再生
+    // 数秒留まらせる
+    exitReactionElapsed_ += deltaTime;
+    if (exitReactionElapsed_ < exitDelay_)
+    {
+        return;
+    }
 
-    // 一旦適当に場外に
-    translate.y -= 0.1f;
+    // velocityで動かして画面外に出す
+    GetOwner()->GetTransform().translate += exitVelocity_ * deltaTime;
 
-    if (translate.y < -10.0f)
+    if (exitDelay_ + exitMoveTime_ <= exitReactionElapsed_)
     {
         ChangeState(State::Exited);
     }
@@ -246,5 +292,57 @@ void Kamisama::EnterPossessed()
 
 void Kamisama::UpdatePossessed()
 {
-    
+}
+
+void Kamisama::FaceDirection(const Tako::Vector3& direction)
+{
+    // 向いている方向に正面向ける
+    if (direction.x == 0.0f && direction.z == 0.0f)
+        return;   // 止まっているときは変えない
+
+    GetOwner()->GetTransform().rotate.y = std::atan2(direction.x, direction.z);
+}
+void Kamisama::PlayAnimation(const std::string& name)
+{
+    desiredAnimation_ = name;
+}
+
+void Kamisama::ApplyAnimation()
+{
+    Tako::Model* model = GetModel();
+    if (!model || !model->HasAnimation() || desiredAnimation_.empty())
+    {
+        return;
+    }
+
+    // eatのときだけ再生速度を調整できるようにする
+    model->SetAnimationSpeed(desiredAnimation_ == eatAnimation_?eatAnimationSpeed_:1.0f);
+
+    // モデルが読み直されたら、ループの設定からやり直す
+    if (model != appliedModel_) 
+    {
+        // good / bad は 1 回だけ流す（それ以外はエンジンの既定どおりループ）
+        model->SetAnimationLoop(goodAnimation_, false);
+        model->SetAnimationLoop(badAnimation_, false);
+        // 読み直したモデルは名前順で先頭の動きになっているので、すぐ切り替える
+        model->SetAnimation(desiredAnimation_);
+        appliedModel_     = model;
+        appliedAnimation_ = desiredAnimation_;
+        return;
+    }
+
+    if (appliedAnimation_ == desiredAnimation_)
+    {
+        return;
+    }
+    // 前の動きから少しずつ移る
+    model->SetAnimation(desiredAnimation_, kAnimationBlendTime);
+    appliedAnimation_ = desiredAnimation_;
+}
+
+Tako::Model* Kamisama::GetModel() const
+{
+    auto* mesh = GetOwner()->GetComponent<Tako::MeshComponent>();
+    Tako::Object3d* object = mesh?mesh->GetObject3d():nullptr;
+    return object?object->GetModel():nullptr;
 }

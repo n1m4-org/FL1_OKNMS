@@ -17,6 +17,7 @@ bool PointTable::DrawCustomImGui()
 
     return add;
 }
+#endif // TAKO_EDITOR
 
 std::optional<Score> PointTable::Get(PointAction action)
 {
@@ -29,4 +30,3 @@ std::optional<Score> PointTable::Get(PointAction action)
     return std::nullopt;
 }
 
-#endif // TAKO_EDITOR

@@ -16,6 +16,7 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
+        "kamisamaPrefabs": ["Kamisama1", "Kamisama2", "Kamisama3"],
         "laneManager": {
           "actor": 175269447
         },

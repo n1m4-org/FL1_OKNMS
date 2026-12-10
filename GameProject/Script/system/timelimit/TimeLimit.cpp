@@ -10,6 +10,7 @@
 #include <imgui.h>
 #include <utility/imgui/ImWidgetWrapper.h>
 #endif // TAKO_EDITOR
+#include <event/GameFlowEvent.h>
 
 using namespace Tako;
 
@@ -76,6 +77,7 @@ void TimeLimit::AddRemainingTime(float time)
 void TimeLimit::BeginPlay()
 {
     remainingTime_ = maxLimitTime_;
+    ssGameStart_ = EventListener::GetInstance()->Subscribe<Event::GameStart>([this](const Event::GameStart& event) { Start(); });
 }
 
 void TimeLimit::DecreaseTime(float time)

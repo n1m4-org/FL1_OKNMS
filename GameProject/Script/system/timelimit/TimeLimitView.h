@@ -4,6 +4,10 @@
 #include <ActorRef.h>
 
 #include <system/timelimit/TimeLimit.h>
+#include <optional>
+#include <system/EventSubscription.h>
+#include <Source/event/GameFlowEvent.h>
+#include <BTBlackboard.h>
 
 /// <summary>
 /// 制限時間UIのビュー
@@ -24,10 +28,15 @@ public:
 
 private:
     TimeLimit* GetTimeLimitScript() const;
+    Tako::BTBlackboard* GetBlackboard();
+
     void SetPointersToBlackboard();
+    void OnGameStart(const Event::GameStart& event);
 
     TimeLimit* pTimeLimit_ = nullptr;
 
     TPROPERTY(Edit, Required, ActorWith = "TimeLimit", Tooltip = "TimeLimit コンポーネントを持つアクター")
     Tako::ActorRef timeLimitActor_;
+
+    std::optional<EventSubscription> ssGameStart_ = std::nullopt;
 };

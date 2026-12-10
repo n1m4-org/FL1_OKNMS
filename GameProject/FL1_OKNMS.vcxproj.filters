@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
+    <ClCompile Include="Source\flow\GameFlow.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\director\GameFlowManager.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\director\SaisenBoxDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
@@ -73,6 +79,12 @@
     <ClCompile Include="Source\director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Source\flow\GameFlowInGame.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\flow\GameFlowIntro.cpp">
+      <Filter>Source\flow</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\EventListener.cpp">
       <Filter>Source\system</Filter>
     </ClCompile>
@@ -82,8 +94,14 @@
     <ClCompile Include="Source\system\node\BTAnimationPlayer.cpp">
       <Filter>Source\system\node</Filter>
     </ClCompile>
+    <ClCompile Include="Source\system\node\BTFlagLatch.cpp">
+      <Filter>Source\system\node</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\node\BTUILayout.cpp">
       <Filter>Source\system\node</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp">
+      <Filter>Source\system\timelimit\node</Filter>
     </ClCompile>
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.cpp">
       <Filter>Source\system\timelimit\node</Filter>
@@ -136,6 +154,9 @@
     <Filter Include="Source\event">
       <UniqueIdentifier>{d127e89d-74ea-43ab-af48-335f35c6c4ef}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\flow">
+      <UniqueIdentifier>{5ce67a6d-7868-4c86-a051-2c87d4da5b46}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Source\system">
       <UniqueIdentifier>{6f30a1d3-d7fe-4c39-add8-eaf14bfba1e4}</UniqueIdentifier>
     </Filter>
@@ -145,7 +166,7 @@
     <Filter Include="Source\utility">
       <UniqueIdentifier>{ffcc5f3c-9e40-4cbb-ac3c-b59dc71b4a5c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Script\HUD\SatisfactionGauge">
+    <Filter Include="Script\hud\SatisfactionGauge">
       <UniqueIdentifier>{c3a94dd3-09fc-4d56-b3dc-ec78e326c3a5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Script\system\combo">
@@ -180,6 +201,30 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\flow\GameFlow.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\director\GameFlowManager.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowContext.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowInGame.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\flow\GameFlowIntro.h">
+      <Filter>Source\flow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\event\GameFlowEvent.h">
+      <Filter>Source\event</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\node\BTFlagLatch.h">
+      <Filter>Source\system\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h">
+      <Filter>Source\system\timelimit\node</Filter>
+    </ClInclude>
     <ClInclude Include="Script\director\SaisenBoxDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
@@ -251,6 +296,9 @@
     </ClInclude>
     <ClInclude Include="Script\system\timelimit\TimeLimitView.h">
       <Filter>Script\system\timelimit</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\event\ScoreEvent.h">
+      <Filter>Source\event</Filter>
     </ClInclude>
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h">
       <Filter>Source\system\node</Filter>

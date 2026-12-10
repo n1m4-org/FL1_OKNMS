@@ -30,16 +30,19 @@ void SatisfactionGauge::Tick([[maybe_unused]] float deltaTime)
         isRingDirty_ = false;
     }
 
-    Tako::Transform& transform = GetOwner()->GetTransform();
-
     if (Tako::Camera* camera = *Tako::Renderer::GetInstance()->GetCamera()) {
         constexpr float kHalfPi = std::numbers::pi_v<float> * 0.5f;
 
         const Tako::Vector3 cameraRotate = camera->GetRotate();
-        transform.rotate =
+
+        // 親の回転を打ち消す 
+        const Tako::Actor* parent = GetOwner()->GetParent();
+        const float parentYaw = parent ? parent->GetTransform().rotate.y : 0.0f;
+
+        GetOwner()->GetTransform().rotate =
         {
             cameraRotate.x - kHalfPi,
-            cameraRotate.y,
+            cameraRotate.y - parentYaw,
             cameraRotate.z
         };
     }

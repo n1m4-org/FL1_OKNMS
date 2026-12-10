@@ -3,13 +3,20 @@
 #include <Script.h>
 #include <Vector3.h>
 
+#include <string>
+
 #include "eating/Eater.h"
 
 class Plate;
 
+namespace Tako
+{
+    class Model;
+}
+
 /// <summary>
 /// かみさま。徘徊し、レーンを割り当てられるとそこへ移動する。
-/// モデル・大きさ・色は、プレハブ（Kamisama.prefab.json）の Mesh と Transform が持つ
+/// 種類ごとにプレハブ（Kamisama1〜3.prefab.json）があり、モデル・大きさ・色・歩く速さはそこで決める
 /// </summary>
 TCLASS()
 class Kamisama : public Tako::Script
@@ -70,7 +77,16 @@ private:
     void UpdateEating();
 
     void EnterExiting();
-    void UpdateExiting();
+    void UpdateExiting(float deltaTime);
+
+    void FaceDirection(const Tako::Vector3& direction);
+
+    // 次のアニメーションを決める
+    void PlayAnimation(const std::string& name);
+
+    void ApplyAnimation();
+
+    Tako::Model* GetModel() const;
 
     void EnterPossessed();
     void UpdatePossessed();
@@ -84,7 +100,8 @@ private:
     Tako::Vector3 wanderStartPosition_ = {};
     // 徘徊先の位置
     Tako::Vector3 wanderTarget_ = {};
-    // 移動の速さ
+    // 移動の速さ（神様ごとにプレハブで変える）
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "徘徊するときの歩く速さ")
     float wanderSpeed_ = 1.0f;
     // 次の徘徊を始めるまでの時間
     float wanderWaitTime_ = 1.0f;
@@ -102,4 +119,39 @@ private:
     /// レーニング中のパラメータ
     // 
     Eater* pEater_ = nullptr;
+
+
+    // モデルファイルごとにアニメーション名が異なるため個別で設定
+    TPROPERTY(Edit) std::string idleAnimation_ = "idle";
+    TPROPERTY(Edit) std::string walkAnimation_ = "walk";
+    TPROPERTY(Edit) std::string eatAnimation_  = "eat";
+    TPROPERTY(Edit) std::string goodAnimation_ = "good";
+    TPROPERTY(Edit) std::string badAnimation_  = "bad";
+
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "eat の再生速度（1 が通常。小さいほどゆっくり）")
+    float eatAnimationSpeed_ = 1.0f;
+
+    /// アニメーションの状態
+    // 流したいアニメーション
+    std::string desiredAnimation_;
+    // 最後にモデルへ渡したアニメーションとモデル（モデルが読み直されたら渡し直す）
+    std::string appliedAnimation_;
+    const Tako::Model* appliedModel_ = nullptr;
+    /// 退場のパラメータ（神様ごとにプレハブで変える）
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.05, Tooltip = "good（満足）を流し始めてから、上へ動かし始めるまでの時間（秒）")
+    float goodExitDelay_ = 0.5f;
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "good（満足）で上へ飛んでいく速さ")
+    float goodExitSpeed_ = 20.0f;
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.05, Tooltip = "bad（不満）を流し始めてから、横へ動かし始めるまでの時間（秒）")
+    float badExitDelay_ = 0.5f;
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "bad（不満）でレーンの外側へはける速さ")
+    float badExitSpeed_ = 10.0f;
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "動き始めてから消えるまでの時間（秒）。画面外に出きる長さにする")
+    float exitMoveTime_ = 2.0f;
+
+    // 退場の反応（good / bad）を流し始めてからの時間
+    float exitReactionElapsed_ = 0.0f;
+    // 今回の退場で使う待ち時間と速度（EnterExiting で good / bad から決める）
+    float exitDelay_ = 0.0f;
+    Tako::Vector3 exitVelocity_ = {};
 };

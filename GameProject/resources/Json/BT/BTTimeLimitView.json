@@ -9,92 +9,127 @@
     },
     {
       "id": 30001,
-      "sourceNodeId": 10002,
-      "sourcePinId": 20004,
-      "targetNodeId": 10001,
-      "targetPinId": 20001
-    },
-    {
-      "id": 30002,
-      "sourceNodeId": 10002,
-      "sourcePinId": 20004,
-      "targetNodeId": 10003,
-      "targetPinId": 20005
-    },
-    {
-      "id": 30003,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10004,
       "targetPinId": 20007
     },
     {
-      "id": 30004,
+      "id": 30002,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10005,
       "targetPinId": 20008
     },
     {
-      "id": 30005,
-      "sourceNodeId": 10002,
-      "sourcePinId": 20004,
-      "targetNodeId": 10006,
-      "targetPinId": 20009
-    },
-    {
-      "id": 30006,
+      "id": 30003,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10007,
       "targetPinId": 20011
     },
     {
-      "id": 30007,
+      "id": 30004,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10008,
       "targetPinId": 20012
     },
     {
-      "id": 30008,
+      "id": 30005,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
       "targetNodeId": 10009,
       "targetPinId": 20013
     },
     {
-      "id": 30009,
+      "id": 30006,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
       "targetNodeId": 10010,
       "targetPinId": 20014
     },
     {
-      "id": 30010,
+      "id": 30007,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10011,
       "targetPinId": 20015
     },
     {
-      "id": 30011,
+      "id": 30008,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10012,
       "targetPinId": 20016
     },
     {
-      "id": 30015,
+      "id": 30009,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
+      "targetNodeId": 10013,
+      "targetPinId": 20017
+    },
+    {
+      "id": 30010,
+      "sourceNodeId": 10002,
+      "sourcePinId": 20004,
+      "targetNodeId": 10015,
+      "targetPinId": 20019
+    },
+    {
+      "id": 30011,
+      "sourceNodeId": 10015,
+      "sourcePinId": 20020,
       "targetNodeId": 10016,
-      "targetPinId": 20020
+      "targetPinId": 20021
+    },
+    {
+      "id": 30012,
+      "sourceNodeId": 10002,
+      "sourcePinId": 20004,
+      "targetNodeId": 10017,
+      "targetPinId": 20022
+    },
+    {
+      "id": 30013,
+      "sourceNodeId": 10018,
+      "sourcePinId": 20025,
+      "targetNodeId": 10003,
+      "targetPinId": 20005
+    },
+    {
+      "id": 30014,
+      "sourceNodeId": 10018,
+      "sourcePinId": 20025,
+      "targetNodeId": 10001,
+      "targetPinId": 20001
+    },
+    {
+      "id": 30015,
+      "sourceNodeId": 10018,
+      "sourcePinId": 20025,
+      "targetNodeId": 10006,
+      "targetPinId": 20009
+    },
+    {
+      "id": 30016,
+      "sourceNodeId": 10017,
+      "sourcePinId": 20023,
+      "targetNodeId": 10018,
+      "targetPinId": 20024
+    },
+    {
+      "id": 30017,
+      "sourceNodeId": 10017,
+      "sourcePinId": 20023,
+      "targetNodeId": 10014,
+      "targetPinId": 20018
     }
   ],
   "metadata": {
-    "created": "2026-12-04T15:14:59",
-    "modified": "2026-12-04T15:14:59",
+    "created": "2026-12-10T03:05:01",
+    "modified": "2026-12-10T03:05:01",
     "name": "Behavior Tree"
   },
   "nodes": [
@@ -103,8 +138,8 @@
       "id": 10000,
       "parameters": null,
       "position": {
-        "x": -380.0,
-        "y": 568.0
+        "x": 164.0,
+        "y": 930.0
       },
       "type": "BTTimeLimitViewWarn"
     },
@@ -113,8 +148,8 @@
       "id": 10001,
       "parameters": null,
       "position": {
-        "x": -380.0,
-        "y": 66.0
+        "x": 164.0,
+        "y": 428.0
       },
       "type": "BTSequence"
     },
@@ -123,8 +158,8 @@
       "id": 10002,
       "parameters": null,
       "position": {
-        "x": -367.0,
-        "y": -96.0
+        "x": -380.0,
+        "y": -168.0
       },
       "type": "BTSelector"
     },
@@ -133,8 +168,8 @@
       "id": 10003,
       "parameters": null,
       "position": {
-        "x": -108.0,
-        "y": 72.0
+        "x": 436.0,
+        "y": 434.0
       },
       "type": "BTSequence"
     },
@@ -143,8 +178,8 @@
       "id": 10004,
       "parameters": null,
       "position": {
-        "x": -108.0,
-        "y": 456.0
+        "x": 436.0,
+        "y": 818.0
       },
       "type": "BTTimeLimitViewTextUpdateNormal"
     },
@@ -153,8 +188,8 @@
       "id": 10005,
       "parameters": null,
       "position": {
-        "x": -380.0,
-        "y": 456.0
+        "x": 164.0,
+        "y": 818.0
       },
       "type": "BTTimeLimitViewTextUpdateWarn"
     },
@@ -163,8 +198,8 @@
       "id": 10006,
       "parameters": null,
       "position": {
-        "x": -652.0,
-        "y": 66.0
+        "x": -108.0,
+        "y": 428.0
       },
       "type": "BTSequence"
     },
@@ -203,8 +238,8 @@
         }
       },
       "position": {
-        "x": -108.0,
-        "y": 344.0
+        "x": 436.0,
+        "y": 706.0
       },
       "type": "BTUILayout"
     },
@@ -243,8 +278,8 @@
         }
       },
       "position": {
-        "x": -380.0,
-        "y": 344.0
+        "x": 164.0,
+        "y": 706.0
       },
       "type": "BTUILayout"
     },
@@ -261,8 +296,8 @@
         }
       },
       "position": {
-        "x": -652.0,
-        "y": 344.0
+        "x": -108.0,
+        "y": 706.0
       },
       "type": "BTUILayout"
     },
@@ -274,8 +309,8 @@
         "min": 0.0
       },
       "position": {
-        "x": -652.0,
-        "y": 232.0
+        "x": -108.0,
+        "y": 594.0
       },
       "type": "BTTimeLimitViewTimeCondition"
     },
@@ -287,8 +322,8 @@
         "min": 1.0
       },
       "position": {
-        "x": -380.0,
-        "y": 232.0
+        "x": 164.0,
+        "y": 594.0
       },
       "type": "BTTimeLimitViewTimeCondition"
     },
@@ -300,14 +335,14 @@
         "min": 10.0
       },
       "position": {
-        "x": -108.0,
-        "y": 232.0
+        "x": 436.0,
+        "y": 594.0
       },
       "type": "BTTimeLimitViewTimeCondition"
     },
     {
       "displayName": "Animation Player",
-      "id": 10016,
+      "id": 10013,
       "parameters": {
         "clipName": "AnimLittleTimeLeft",
         "operation": "Stop",
@@ -317,10 +352,72 @@
         }
       },
       "position": {
-        "x": -652.0,
-        "y": 568.0
+        "x": -108.0,
+        "y": 930.0
       },
       "type": "BTAnimationPlayer"
+    },
+    {
+      "displayName": "FlagLatch",
+      "id": 10014,
+      "parameters": {
+        "flagName": "IsGameStart"
+      },
+      "position": {
+        "x": -300.0,
+        "y": 248.0
+      },
+      "type": "BTFlagLatch"
+    },
+    {
+      "displayName": "Once",
+      "id": 10015,
+      "parameters": {
+        "maxUses": 1
+      },
+      "position": {
+        "x": -828.0,
+        "y": 56.0
+      },
+      "type": "BTOnce"
+    },
+    {
+      "displayName": "Change UI Layout Property",
+      "id": 10016,
+      "parameters": {
+        "elementName": "Time",
+        "layoutData": {
+          "visible": false
+        },
+        "targetActor": {
+          "actor": 24
+        }
+      },
+      "position": {
+        "x": -828.0,
+        "y": 190.0
+      },
+      "type": "BTUILayout"
+    },
+    {
+      "displayName": "Sequence",
+      "id": 10017,
+      "parameters": null,
+      "position": {
+        "x": 132.0,
+        "y": -14.0
+      },
+      "type": "BTSequence"
+    },
+    {
+      "displayName": "Selector",
+      "id": 10018,
+      "parameters": null,
+      "position": {
+        "x": 100.0,
+        "y": 194.0
+      },
+      "type": "BTSelector"
     }
   ],
   "version": "1.0"
