@@ -5,6 +5,7 @@
 #include <Model.h>
 #include <Object3d.h>
 #include <RandomEngine.h>
+#include <utility/Sound.h>
 
 #include <algorithm>
 #include <cmath>
@@ -194,6 +195,7 @@ void Kamisama::EnterMoving()
     moveElapsed_ = 0.0f;
     if (pEater_) pEater_->SetGaugeVisible(true);
     PlayAnimation(walkAnimation_);
+    Sound::Play(GetOwner(), "kamisama_Notice");
 }
 
 void Kamisama::UpdateMoving(float deltaTime)
@@ -240,6 +242,7 @@ void Kamisama::EnterExiting()
     // 満足したかで反応を変える（食べるのを止める前に調べる）
     const bool satisfied = pEater_ && pEater_->IsSatisfied();
     PlayAnimation(satisfied?goodAnimation_:badAnimation_);
+    Sound::Play(GetOwner(), satisfied ? "kamisama_Good" : "kamisama_Bad");
     exitReactionElapsed_ = 0.0f;
 
     if (satisfied)

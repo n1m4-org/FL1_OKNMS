@@ -71,7 +71,6 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Script\GameBGM.cpp" />
     <ClCompile Include="Source\flow\GameFlow.cpp" />
     <ClCompile Include="Script\director\GameFlowManager.cpp" />
     <ClCompile Include="Script\director\SaisenBoxDirector.cpp" />
@@ -106,7 +105,6 @@
     <ClCompile Include="Source\system\node\BTFlagLatch.cpp" />
     <ClCompile Include="Source\system\node\BTUILayout.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp" />
-    <ClInclude Include="Script\GameBGM.h" />
     <ClInclude Include="Source\flow\GameFlow.h" />
     <ClInclude Include="Script\director\GameFlowManager.h" />
     <ClInclude Include="Source\flow\GameFlowContext.h" />
@@ -122,6 +120,7 @@
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitViewWarn.cpp" />
     <ClCompile Include="Source\system\Microcontroller\CoinEstimate.cpp" />
     <ClCompile Include="Source\system\Microcontroller\MiconParse.cpp" />
+    <ClCompile Include="Source\utility\Sound.cpp" />
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -167,6 +166,7 @@
     <ClInclude Include="Source\utility\BTOutputLog.hpp" />
     <ClInclude Include="Source\utility\CommaLocale.h" />
     <ClInclude Include="Source\utility\GameLog.h" />
+    <ClInclude Include="Source\utility\Sound.h" />
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h" />
   </ItemGroup>
   <!-- エンジンが無い（clone した直後など）と設定ファイルを読めないので、ビルドの最初に、やることを伝えて止める。

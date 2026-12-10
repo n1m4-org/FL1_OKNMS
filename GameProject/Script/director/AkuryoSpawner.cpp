@@ -4,6 +4,7 @@
 #include <BaseScene.h>
 #include <RandomEngine.h>
 #include <utility/GameLog.h>
+#include <utility/Sound.h>
 
 #include "LaneManager.h"
 #include "entity/Akuryo.h"
@@ -155,6 +156,7 @@ void AkuryoSpawner::Spawn()
 
     akuryo->Initialize(kAkuryoSpawnPosition);
     akuryos_.push_back(akuryo);
+    Sound::Play(GetOwner(), "SE_EvilAppear");
 
     waitTimer_ = 0.f;
     lotteryTimer_ = 0.f;

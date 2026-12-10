@@ -49,6 +49,9 @@ private:
 
     void PublishEventIfFinished() const;
 
+    // 残り時間が少ない間だけ警告音を鳴らす
+    void UpdateWarningSound();
+
 
     TPROPERTY(Edit, ClampMin = 0)
     float maxLimitTime_ = 60.0f;
@@ -60,4 +63,6 @@ private:
     State state_ = State::Ready;
 
     std::optional<EventSubscription> ssGameStart_ = std::nullopt;
+
+    bool isWarning_ = false;
 };

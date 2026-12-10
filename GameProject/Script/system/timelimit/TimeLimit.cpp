@@ -11,8 +11,15 @@
 #include <utility/imgui/ImWidgetWrapper.h>
 #endif // TAKO_EDITOR
 #include <event/GameFlowEvent.h>
+#include <utility/Sound.h>
 
 using namespace Tako;
+
+namespace
+{
+    // UI が赤くなる範囲（BTTimeLimitView の DisplayTimeCondition：表示 10 以下 ＝ 残り 9 秒以下）と同じ値。変えるときは両方そろえる
+    constexpr float kWarningTime = 9.0f;
+}
 
 void TimeLimit::Tick(float deltaTime)
 {
@@ -34,6 +41,8 @@ void TimeLimit::Tick(float deltaTime)
     case State::Paused:
         break;
     }
+
+    UpdateWarningSound();
 }
 
 #ifdef TAKO_EDITOR
@@ -72,6 +81,7 @@ void TimeLimit::Reset()
 void TimeLimit::AddRemainingTime(float time)
 {
     remainingTime_ += time;
+    Sound::Play(GetOwner(), "SE_TimeAdd");
 }
 
 void TimeLimit::BeginPlay()
@@ -100,4 +110,14 @@ void TimeLimit::PublishEventIfFinished() const
     {
         EventListener::GetInstance()->Publish<Event::TimeUp>({});
     }
+}
+
+void TimeLimit::UpdateWarningSound()
+{
+    const bool warning = state_ == State::Running && remainingTime_ <= kWarningTime;
+    if (warning == isWarning_) return;
+
+    isWarning_ = warning;
+    if (warning) Sound::Play(GetOwner(), "SE_TimeWarning");
+    else         Sound::Stop(GetOwner(), "SE_TimeWarning");
 }
