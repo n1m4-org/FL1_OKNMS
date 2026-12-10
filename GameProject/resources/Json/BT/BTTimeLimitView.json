@@ -9,127 +9,148 @@
     },
     {
       "id": 30001,
-      "sourceNodeId": 10003,
-      "sourcePinId": 20006,
-      "targetNodeId": 10004,
-      "targetPinId": 20007
-    },
-    {
-      "id": 30002,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10005,
       "targetPinId": 20008
     },
     {
-      "id": 30003,
+      "id": 30002,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10007,
       "targetPinId": 20011
     },
     {
-      "id": 30004,
+      "id": 30003,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10008,
       "targetPinId": 20012
     },
     {
-      "id": 30005,
+      "id": 30004,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
       "targetNodeId": 10009,
       "targetPinId": 20013
     },
     {
-      "id": 30006,
+      "id": 30005,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
       "targetNodeId": 10010,
       "targetPinId": 20014
     },
     {
-      "id": 30007,
+      "id": 30006,
       "sourceNodeId": 10001,
       "sourcePinId": 20002,
       "targetNodeId": 10011,
       "targetPinId": 20015
     },
     {
-      "id": 30008,
+      "id": 30007,
       "sourceNodeId": 10003,
       "sourcePinId": 20006,
       "targetNodeId": 10012,
       "targetPinId": 20016
     },
     {
-      "id": 30009,
+      "id": 30008,
       "sourceNodeId": 10006,
       "sourcePinId": 20010,
       "targetNodeId": 10013,
       "targetPinId": 20017
     },
     {
-      "id": 30010,
+      "id": 30009,
       "sourceNodeId": 10002,
       "sourcePinId": 20004,
       "targetNodeId": 10015,
       "targetPinId": 20019
     },
     {
-      "id": 30011,
+      "id": 30010,
       "sourceNodeId": 10015,
       "sourcePinId": 20020,
       "targetNodeId": 10016,
       "targetPinId": 20021
     },
     {
-      "id": 30012,
+      "id": 30011,
       "sourceNodeId": 10002,
       "sourcePinId": 20004,
       "targetNodeId": 10017,
       "targetPinId": 20022
     },
     {
-      "id": 30013,
+      "id": 30012,
       "sourceNodeId": 10018,
       "sourcePinId": 20025,
       "targetNodeId": 10003,
       "targetPinId": 20005
     },
     {
-      "id": 30014,
+      "id": 30013,
       "sourceNodeId": 10018,
       "sourcePinId": 20025,
       "targetNodeId": 10001,
       "targetPinId": 20001
     },
     {
-      "id": 30015,
+      "id": 30014,
       "sourceNodeId": 10018,
       "sourcePinId": 20025,
       "targetNodeId": 10006,
       "targetPinId": 20009
     },
     {
-      "id": 30016,
+      "id": 30015,
       "sourceNodeId": 10017,
       "sourcePinId": 20023,
       "targetNodeId": 10018,
       "targetPinId": 20024
     },
     {
-      "id": 30017,
+      "id": 30016,
       "sourceNodeId": 10017,
       "sourcePinId": 20023,
       "targetNodeId": 10014,
       "targetPinId": 20018
+    },
+    {
+      "id": 30018,
+      "sourceNodeId": 10003,
+      "sourcePinId": 20006,
+      "targetNodeId": 10004,
+      "targetPinId": 20007
+    },
+    {
+      "id": 30019,
+      "sourceNodeId": 10003,
+      "sourcePinId": 20006,
+      "targetNodeId": 10020,
+      "targetPinId": 20027
+    },
+    {
+      "id": 30020,
+      "sourceNodeId": 10020,
+      "sourcePinId": 20028,
+      "targetNodeId": 10021,
+      "targetPinId": 20029
+    },
+    {
+      "id": 30021,
+      "sourceNodeId": 10020,
+      "sourcePinId": 20028,
+      "targetNodeId": 10022,
+      "targetPinId": 20030
     }
   ],
   "metadata": {
-    "created": "2026-12-11T05:52:26",
-    "modified": "2026-12-11T05:52:26",
+    "created": "2026-12-11T07:22:44",
+    "modified": "2026-12-11T07:22:44",
     "name": "Behavior Tree"
   },
   "nodes": [
@@ -418,6 +439,46 @@
         "y": 194.0
       },
       "type": "BTSelector"
+    },
+    {
+      "displayName": "Sequence",
+      "id": 10020,
+      "parameters": null,
+      "position": {
+        "x": 692.0,
+        "y": 600.0
+      },
+      "type": "BTSequence"
+    },
+    {
+      "displayName": "Animation Player",
+      "id": 10021,
+      "parameters": {
+        "clipName": "AnimTimeLimitIncrease",
+        "operation": "Play",
+        "target": "Time",
+        "targetActor": {
+          "actor": 24
+        }
+      },
+      "position": {
+        "x": 692.0,
+        "y": 856.0
+      },
+      "type": "BTAnimationPlayer"
+    },
+    {
+      "displayName": "FlagPulse",
+      "id": 10022,
+      "parameters": {
+        "enableOverwrite": true,
+        "flagName": "IsClaimedTimeBonus"
+      },
+      "position": {
+        "x": 692.0,
+        "y": 744.0
+      },
+      "type": "BTFlagPulse"
     }
   ],
   "version": "1.0"

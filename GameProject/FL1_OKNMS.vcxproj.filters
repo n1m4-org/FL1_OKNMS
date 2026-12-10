@@ -133,6 +133,8 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Source\system\node\BTFlagPulse.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -380,5 +382,6 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Source\system\node\BTFlagPulse.h" />
   </ItemGroup>
 </Project>

@@ -8,6 +8,7 @@
 #include <system/EventSubscription.h>
 #include <Source/event/GameFlowEvent.h>
 #include <BTBlackboard.h>
+#include <event/TimeLimitEvent.h>
 
 /// <summary>
 /// 制限時間UIのビュー
@@ -32,6 +33,7 @@ private:
 
     void SetPointersToBlackboard();
     void OnGameStart(const Event::GameStart& event);
+    void OnClaimTimeBonus(const Event::ClaimTimeBonus& event);
 
     TimeLimit* pTimeLimit_ = nullptr;
 
@@ -39,4 +41,5 @@ private:
     Tako::ActorRef timeLimitActor_;
 
     std::optional<EventSubscription> ssGameStart_ = std::nullopt;
+    std::optional<EventSubscription> ssClaimTimeBonus_ = std::nullopt;
 };

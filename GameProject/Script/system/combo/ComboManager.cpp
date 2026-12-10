@@ -1,21 +1,22 @@
 #include "ComboManager.h"
 #include <Actor.h>
 #include <system/combo/ComboView.h>
+#include <event/TimeLimitEvent.h>
 
 
 void ComboManager::BeginPlay()
 {
     auto pListener = EventListener::GetInstance();
     ssScoreAction_ = pListener->Subscribe<Event::ScoreAction>([this](const Event::ScoreAction& e)
-                                                              {
-                                                                  if (e.action == PointAction::SatisfiedGod)
-                                                                      AddCombo();
-                                                              });
+    {
+        if (e.action == PointAction::SatisfiedGod)
+            AddCombo();
+    });
 
     ssAngry_ = pListener->Subscribe<Event::KamisamaAngry>([this](const Event::KamisamaAngry& e)
-                                                          {
-                                                              ResetCombo();
-                                                          });
+    {
+        ResetCombo();
+    });
 }
 
 void ComboManager::EndPlay()
@@ -38,6 +39,7 @@ void ComboManager::ApplyToView()
 void  ComboManager::AddCombo(uint32_t val)
 {
     combo_ += val;
+    timeBonusCombo_ += val;
     Sound::Play(GetOwner(), "SE_ComboAdd");
     ApplyToView();
 }
@@ -49,4 +51,18 @@ void ComboManager::ResetCombo()
 
     combo_ = 0;
     ApplyToView();
+}
+
+void ComboManager::Tick(float deltaTime)
+{
+    if (!combosPerTimeBonus_ || !timeBonusCombo_) return;
+
+    if (timeBonusCombo_ % combosPerTimeBonus_ == 0)
+    {
+        // タイムボーナスを送信する
+        EventListener::GetInstance()->Publish(Event::ClaimTimeBonus{ timeBonus_ });
+
+        // タイムボーナス用のコンボ数を減らす
+        timeBonusCombo_ -= combosPerTimeBonus_;
+    }
 }

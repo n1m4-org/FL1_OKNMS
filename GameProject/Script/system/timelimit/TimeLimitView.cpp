@@ -29,6 +29,10 @@ void TimeLimitView::BeginPlay()
     ssGameStart_ = EventListener::GetInstance()->Subscribe<Event::GameStart>(
         std::bind(&TimeLimitView::OnGameStart, this, std::placeholders::_1)
     );
+
+    ssClaimTimeBonus_ = EventListener::GetInstance()->Subscribe<Event::ClaimTimeBonus>(
+        std::bind(&TimeLimitView::OnClaimTimeBonus, this, std::placeholders::_1)
+    );
 }
 
 void TimeLimitView::Tick(float deltaTime)
@@ -90,4 +94,12 @@ void TimeLimitView::OnGameStart(const Event::GameStart&)
     if (!bb) return;
 
     bb->SetValue<bool>("IsGameStart", true);
+}
+
+void TimeLimitView::OnClaimTimeBonus(const Event::ClaimTimeBonus& event)
+{
+    auto bb = GetBlackboard();
+    if (!bb) return;
+
+    bb->SetValue<bool>("IsClaimedTimeBonus", true);
 }
