@@ -8,7 +8,7 @@ class GameFlowTimeUp : public GameFlow
 public:
     using GameFlow::GameFlow;
 
-    enum class State { AnimFinishIn, AnimFinishOut };
+    enum class State { AnimFinishIn, GoNextScene};
 
     void Begin() override;
     void Tick(float deltaTime) override;
@@ -20,4 +20,7 @@ private:
 
     Tako::UILayoutComponent* pLayoutComponent_ = nullptr;
     State state_ = State::AnimFinishIn;
+
+    float timePointFinishIn_ = 0.0f;
+    float elapsedTime_ = 0.0f;
 };

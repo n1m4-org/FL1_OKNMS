@@ -1,6 +1,9 @@
 #include "GameFlowTimeUp.h"
 
 #include <UILayout.h>
+#include <Input.h>
+#include <TransitionManager.h>
+#include <SceneManager.h>
 
 namespace
 {
@@ -9,8 +12,13 @@ namespace
     const std::string kFinishBackgroundName = "background";
     const std::string kAnimationFinishIn = "AnimFinishIn";
     const std::string kAnimationFinishBgIn = "AnimFinishBGIn";
-    const std::string kAnimationFinishOut = "AnimFinishOut";
+    const std::string kNextSceneName = "title";
+    const std::string kGuideTextName = "guide";
+    constexpr float kDisplayInputGuideDelay = 1.5f; // 入力ガイドを表示するまでの遅延時間（秒）
+    constexpr float kInputGuideFadeInDuration = 2.0f; // 入力ガイドのフェードイン時間（秒）
 }
+
+using namespace Tako;
 
 void GameFlowTimeUp::Begin()
 {
@@ -28,9 +36,36 @@ void GameFlowTimeUp::Tick(float deltaTime)
         bool isPlaying = pLayoutComponent_->GetLayout().GetAnimator().IsPlaying(kAnimationFinishIn, kFinishTextName);
         if (!isPlaying)
         {
-            state_ = State::AnimFinishOut;
+            state_ = State::GoNextScene;
+            timePointFinishIn_ = elapsedTime_;
         }
     }
+
+    else if (state_ == State::GoNextScene)
+    {
+        if (Input::GetInstance()->TriggerKey(DIK_SPACE))
+        {
+            SceneManager::GetInstance()->ChangeScene(kNextSceneName, TransitionManager::EffectType::BlackFade, 0.8f);
+        }
+
+        // FinishInアニメーションが終了してからの経過時間
+        float timeSinceFinishIn = elapsedTime_ - timePointFinishIn_;
+
+        if (timeSinceFinishIn >= kDisplayInputGuideDelay)
+        {
+            /// 入力ガイドの表示とフェードイン
+            auto& layout = pLayoutComponent_->GetLayout();
+            layout.SetVisible(kGuideTextName, true);
+
+            // フェードインの処理
+            float alpha = (timeSinceFinishIn - kDisplayInputGuideDelay) / kInputGuideFadeInDuration; // フェードインの時間を0.5秒とする
+            alpha = std::clamp(alpha, 0.0f, 1.0f);
+            layout.SetAlpha(kGuideTextName, alpha);
+        }
+    }
+
+
+    elapsedTime_ += deltaTime;
 }
 
 void GameFlowTimeUp::End()
@@ -38,8 +73,8 @@ void GameFlowTimeUp::End()
     if (!pLayoutComponent_) return;
 
     auto& layout = pLayoutComponent_->GetLayout();
-    layout.GetAnimator().Play(kAnimationFinishOut, kFinishTextName);
-    layout.GetAnimator().Play(kAnimationFinishOut, kFinishBackgroundName);
+    layout.GetAnimator().Play(kAnimationFinishIn, kFinishTextName);
+    layout.GetAnimator().Play(kAnimationFinishBgIn, kFinishBackgroundName);
     layout.SetVisible(kFinishTextName, false);
     layout.SetVisible(kFinishBackgroundName, false);
 }
