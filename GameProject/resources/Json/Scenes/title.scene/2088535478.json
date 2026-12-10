@@ -1,0 +1,39 @@
+{
+  "id": 2088535478,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Floor",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [100.0, 1.0, 100.0],
+      "translate": [0.0, -3.7075293, 0.0]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Meshes": {
+            "plane_0": {
+              "Values": {
+                "color": [0.5291829, 0.4711362, 0.1029539, 1.0],
+                "uvTransform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+              }
+            }
+          }
+        },
+        "visible": true
+      }
+    }
+  }
+}
