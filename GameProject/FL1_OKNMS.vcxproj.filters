@@ -46,6 +46,12 @@
     <ClCompile Include="Script\entity\Kamisama.cpp">
       <Filter>Script\entity</Filter>
     </ClCompile>
+    <ClCompile Include="Script\fog\FogDisturber.cpp">
+      <Filter>Script\fog</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\fog\GroundFog.cpp">
+      <Filter>Script\fog</Filter>
+    </ClCompile>
     <ClCompile Include="Script\hud\SatisfactionGauge\SatisfactionGauge.cpp">
       <Filter>Script\hud\SatisfactionGauge</Filter>
     </ClCompile>
@@ -149,6 +155,9 @@
     </Filter>
     <Filter Include="Script\entity">
       <UniqueIdentifier>{a2f203a0-a4ac-4cc9-9c2b-71218984e208}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Script\fog">
+      <UniqueIdentifier>{a3a03f2d-55b7-4885-950a-1fad2a3aa340}</UniqueIdentifier>
     </Filter>
     <Filter Include="Script\hud">
       <UniqueIdentifier>{f8329b17-7af8-48a0-b6e4-622877624078}</UniqueIdentifier>
@@ -277,6 +286,12 @@
     </ClInclude>
     <ClInclude Include="Script\entity\Kamisama.h">
       <Filter>Script\entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\fog\FogDisturber.h">
+      <Filter>Script\fog</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\fog\GroundFog.h">
+      <Filter>Script\fog</Filter>
     </ClInclude>
     <ClInclude Include="Script\hud\SatisfactionGauge\SatisfactionGauge.h">
       <Filter>Script\hud\SatisfactionGauge</Filter>
