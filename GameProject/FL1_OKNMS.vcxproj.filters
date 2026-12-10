@@ -4,10 +4,10 @@
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\GameFlowManager.cpp">
+    <ClCompile Include="Script\director\GameFlowManager.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\SaisenBoxDirector.cpp">
+    <ClCompile Include="Script\director\SaisenBoxDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
     <ClCompile Include="Script\system\MicroController\MiconConnection.cpp">
@@ -19,19 +19,31 @@
     <ClCompile Include="Script\system\event\TimeUp.cpp">
       <Filter>Script\system\event</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Eating\Plate.cpp">
+    <ClCompile Include="Script\eating\Plate.cpp">
       <Filter>Script\Eating</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Eating\Eater.cpp">
+    <ClCompile Include="Script\eating\Eater.cpp">
       <Filter>Script\Eating</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Director\KamisamaDirector.cpp">
+    <ClCompile Include="Script\director\KamisamaDirector.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\Entity\Kamisama.cpp">
+    <ClCompile Include="Script\director\LaneInput.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\director\LaneManager.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\director\AkuryoSpawner.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\entity\Akuryo.cpp">
       <Filter>Script\Entity</Filter>
     </ClCompile>
-    <ClCompile Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.cpp">
+    <ClCompile Include="Script\entity\Kamisama.cpp">
+      <Filter>Script\Entity</Filter>
+    </ClCompile>
+    <ClCompile Include="Script\hud\SatisfactionGauge\SatisfactionGauge.cpp">
       <Filter>Script\HUD\SatisfactionGauge</Filter>
     </ClCompile>
     <ClCompile Include="Script\system\combo\ComboManager.cpp">
@@ -64,7 +76,7 @@
     <ClCompile Include="Script\system\timelimit\TimeLimitView.cpp">
       <Filter>Script\system\timelimit</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Director\Lane.cpp">
+    <ClCompile Include="Source\director\Lane.cpp">
       <Filter>Source\Director</Filter>
     </ClCompile>
     <ClCompile Include="Source\flow\GameFlowInGame.cpp">
@@ -112,6 +124,7 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -153,7 +166,7 @@
     <Filter Include="Source\utility">
       <UniqueIdentifier>{ffcc5f3c-9e40-4cbb-ac3c-b59dc71b4a5c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Script\HUD\SatisfactionGauge">
+    <Filter Include="Script\hud\SatisfactionGauge">
       <UniqueIdentifier>{c3a94dd3-09fc-4d56-b3dc-ec78e326c3a5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Script\system\combo">
@@ -191,7 +204,7 @@
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\GameFlowManager.h">
+    <ClInclude Include="Script\director\GameFlowManager.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlowContext.h">
@@ -212,7 +225,7 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h">
       <Filter>Source\system\timelimit\node</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\SaisenBoxDirector.h">
+    <ClInclude Include="Script\director\SaisenBoxDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Script\system\MicroController\MiconConnection.h">
@@ -224,19 +237,31 @@
     <ClInclude Include="Script\system\event\TimeUp.h">
       <Filter>Script\system\event</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Eating\Plate.h">
+    <ClInclude Include="Script\eating\Plate.h">
       <Filter>Script\Eating</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Eating\Eater.h">
+    <ClInclude Include="Script\eating\Eater.h">
       <Filter>Script\Eating</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Director\KamisamaDirector.h">
+    <ClInclude Include="Script\director\KamisamaDirector.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
-    <ClInclude Include="Script\Entity\Kamisama.h">
+    <ClInclude Include="Script\director\LaneInput.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\director\LaneManager.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\director\AkuryoSpawner.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\entity\Akuryo.h">
       <Filter>Script\Entity</Filter>
     </ClInclude>
-    <ClInclude Include="Script\HUD\SatisfactionGauge\SatisfactionGauge.h">
+    <ClInclude Include="Script\entity\Kamisama.h">
+      <Filter>Script\Entity</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\hud\SatisfactionGauge\SatisfactionGauge.h">
       <Filter>Script\HUD\SatisfactionGauge</Filter>
     </ClInclude>
     <ClInclude Include="Script\system\combo\ComboManager.h">
@@ -284,7 +309,7 @@
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h">
       <Filter>Source\system\timelimit\node</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Director\Lane.h">
+    <ClInclude Include="Source\director\Lane.h">
       <Filter>Source\Director</Filter>
     </ClInclude>
     <ClInclude Include="Source\event\TimeLimitEvent.h">

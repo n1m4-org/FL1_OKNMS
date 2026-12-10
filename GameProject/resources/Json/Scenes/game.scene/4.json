@@ -17,13 +17,12 @@
       "order": 0,
       "properties": {
         "kamisamaPrefabs": ["Kamisama1", "Kamisama2", "Kamisama3"],
-        "plateA": {
-          "actor": 14
+        "laneManager": {
+          "actor": 175269447
         },
-        "plateB": {
-          "actor": 15
-        },
-        "script": "KamisamaDirector"
+        "script": "KamisamaDirector",
+        "spawnIntervalMax": 10.0,
+        "spawnIntervalMin": 5.0
       }
     }
   }
