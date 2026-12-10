@@ -1,7 +1,6 @@
 #include "Plate.h"
 
 #include <algorithm>
-#include <cmath>
 
 #include <Actor.h>
 #include <BaseScene.h>
@@ -41,28 +40,27 @@ void Plate::Tick([[maybe_unused]] float deltaTime)
     }
 }
 
-void Plate::Add(float amount)
+void Plate::Add(uint32_t amount)
 {
-    if (amount <= 0.f) return;
+    if (amount == 0) return;
 
     amount_ += amount;
 
     // 出すのは Tick。ここでは枚数だけ増やす
-    coinTarget_ += static_cast<size_t>(std::ceil(amount));
+    coinTarget_ += amount;
 }
 
-float Plate::Take(float amount)
+uint32_t Plate::Take(uint32_t amount)
 {
-    if (amount <= 0.f) return 0.f;
+    if (amount == 0) return 0;
 
-    const float taken = std::min(amount, amount_);
+    const uint32_t taken = std::min(amount, amount_);
     amount_ -= taken;
 
     // 残りの量より多いコインは出しておかない。消すのは Tick
-    const size_t remaining = static_cast<size_t>(std::ceil(amount_));
-    if (remaining < coinTarget_)
+    if (amount_ < coinTarget_)
     {
-        coinTarget_ = remaining;
+        coinTarget_ = amount_;
     }
 
     return taken;

@@ -57,7 +57,7 @@ bool LaneInput::DrawCustomImGui()
 }
 #endif
 
-void LaneInput::Deliver(Lane::Side side, uint16_t amount) const 
+void LaneInput::Deliver(Lane::Side side, uint32_t amount) const
 {
     if (!pManager_) return;
 

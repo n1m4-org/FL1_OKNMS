@@ -17,7 +17,12 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
-        "points": [],
+        "points": [
+          {
+            "action": "SatisfiedGod",
+            "score": 500
+          }
+        ],
         "script": "PointTable"
       }
     }

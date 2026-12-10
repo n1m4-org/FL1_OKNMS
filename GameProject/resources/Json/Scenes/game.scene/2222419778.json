@@ -1,0 +1,30 @@
+{
+  "id": 2222419778,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Directional Light",
+    "tags": [],
+    "transform": {
+      "rotate": [0.8028515, -2.0071287, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 12.538004, 0.0]
+    }
+  },
+  "components": {
+    "LightComponent": {
+      "type": "LightComponent",
+      "order": 0,
+      "properties": {
+        "type": "Directional",
+        "castShadow": false,
+        "color": [0.9455253, 0.84158033, 0.7505337, 1.0],
+        "decay": 1.0,
+        "intensity": 0.86,
+        "range": 10.0,
+        "shadowDistance": 50.0,
+        "spotAngle": 1.0471976
+      }
+    }
+  }
+}
