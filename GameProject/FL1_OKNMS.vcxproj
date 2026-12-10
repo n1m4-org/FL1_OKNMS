@@ -77,6 +77,7 @@
     <ClCompile Include="Script\system\event\TimeUp.cpp" />
     <ClCompile Include="Script\eating\Plate.cpp" />
     <ClCompile Include="Script\eating\Eater.cpp" />
+    <ClCompile Include="Script\director\AkuryoSpawner.cpp" />
     <ClCompile Include="Script\director\KamisamaDirector.cpp" />
     <ClCompile Include="Script\director\LaneInput.cpp" />
     <ClCompile Include="Script\director\LaneManager.cpp" />
@@ -113,6 +114,7 @@
     <ClInclude Include="Script\system\event\TimeUp.h" />
     <ClInclude Include="Script\eating\Plate.h" />
     <ClInclude Include="Script\eating\Eater.h" />
+    <ClInclude Include="Script\director\AkuryoSpawner.h" />
     <ClInclude Include="Script\director\KamisamaDirector.h" />
     <ClInclude Include="Script\director\LaneInput.h" />
     <ClInclude Include="Script\director\LaneManager.h" />

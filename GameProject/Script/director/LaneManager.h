@@ -2,7 +2,6 @@
 
 #include <ActorRef.h>
 #include <array>
-#include <vector>
 #include <memory>
 #include <Script.h>
 
@@ -23,20 +22,10 @@ class LaneManager : public Tako::Script
     TPROPERTY(Edit, Required, ActorWith = "Plate")
     Tako::ActorRef plateRight_;
 
-    std::vector<Akuryo*> akuryos_;
-
 public:
     using Lanes = std::array<std::unique_ptr<Lane>, static_cast<size_t>(Lane::Side::Count)>;
 
     void Awake() override;
-
-    void Tick(float deltaTime) override;
-
-    void LateTick(float deltaTime) override;
-
-#ifdef TAKO_EDITOR
-    bool DrawCustomImGui() override;
-#endif
 
     /// <summary>
     /// side のレーン。範囲外か、まだ作っていなければ nullptr
@@ -47,13 +36,6 @@ public:
     /// 全部のレーン（Side の順）。要素が nullptr のこともある
     /// </summary>
     const Lanes& GetLanes() const { return lanes_; }
-
-    void SpawnAkuryo();
-
-    /// <summary>
-    /// 悪霊をまだ出せるか（数がレーンの数に達していない）
-    /// </summary>
-    bool CanSpawnAkuryo() const;
 
 private:
     void SetupLane(Lane::Side side, const Tako::Vector3& position, const Tako::ActorRef& plateRef);

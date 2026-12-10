@@ -28,6 +28,9 @@
     <ClCompile Include="Script\director\LaneManager.cpp">
       <Filter>Script\Director</Filter>
     </ClCompile>
+    <ClCompile Include="Script\director\AkuryoSpawner.cpp">
+      <Filter>Script\Director</Filter>
+    </ClCompile>
     <ClCompile Include="Script\entity\Akuryo.cpp">
       <Filter>Script\Entity</Filter>
     </ClCompile>
@@ -202,6 +205,9 @@
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Script\director\LaneManager.h">
+      <Filter>Script\Director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\director\AkuryoSpawner.h">
       <Filter>Script\Director</Filter>
     </ClInclude>
     <ClInclude Include="Script\entity\Akuryo.h">
