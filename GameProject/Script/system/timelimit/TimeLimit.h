@@ -3,6 +3,7 @@
 #include <Script.h>
 
 #include <system/EventListener.h>
+#include <optional>
 
 
 /// 制限時間クラス
@@ -57,4 +58,6 @@ private:
 
     TPROPERTY(Visible)
     State state_ = State::Ready;
+
+    std::optional<EventSubscription> ssGameStart_ = std::nullopt;
 };

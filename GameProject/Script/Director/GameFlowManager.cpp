@@ -1,5 +1,6 @@
 #include "GameFlowManager.h"
 #include <Source/flow/GameFlowIntro.h>
+#include <Source/flow/GameFlowInGame.h>
 #include <utility/GameLog.h>
 
 
@@ -50,7 +51,7 @@ void GameFlowManager::ChangeFlow(GameFlowType next)
         break;
 
     case GameFlowType::MainGame:
-        pCurrentFlow_ = nullptr;
+        pCurrentFlow_ = std::make_unique<GameFlowInGame>(flowCtx_);
     }
 
     // 現在のゲームフローの種類を更新
