@@ -69,7 +69,7 @@ void ScoreManager::ApplyToView()
 void ScoreManager::OnPointAction(Event::ScoreAction e)
 {
     auto pActor = GetOwner()->Resolve(pointTableActor_);
-    if (pActor)
+    if (!pActor)
     {
         GameLog::Error(*this, "ScoreManager::OnPointAction: PointTable actor is not resolved.");
         return;
