@@ -4,6 +4,9 @@
     <ClCompile Include="Script\director\TransitionToGame.cpp">
       <Filter>Script\director</Filter>
     </ClCompile>
+    <ClCompile Include="Script\model\Torii.cpp">
+      <Filter>Script\model</Filter>
+    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -150,6 +153,9 @@
     <Filter Include="Script\hud">
       <UniqueIdentifier>{f8329b17-7af8-48a0-b6e4-622877624078}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Script\model">
+      <UniqueIdentifier>{a0847006-5c10-436e-91f6-9af69f513361}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Script\system">
       <UniqueIdentifier>{2e17388b-f75b-4482-817a-8b4a645e519e}</UniqueIdentifier>
     </Filter>
@@ -208,6 +214,9 @@
   <ItemGroup>
     <ClInclude Include="Script\director\TransitionToGame.h">
       <Filter>Script\director</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\model\Torii.h">
+      <Filter>Script\model</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>

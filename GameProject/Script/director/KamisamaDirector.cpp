@@ -5,6 +5,8 @@
 #include <BaseScene.h>
 #include <RandomEngine.h>
 
+#include <algorithm>
+
 // 仮
 #include <Input.h>
 
@@ -18,12 +20,6 @@
 
 constexpr static int kMaxKamisamaCount = 10;
 
-// スポーン範囲(x, z)の範囲
-constexpr float kSpawnRangeX = 15.0f;
-constexpr float kSpawnRangeZ = 10.0f;
-
-// フロアを基準としたプレイヤーのy座標
-constexpr float kPlayerY = 0.0f;
 
 void KamisamaDirector::BeginPlay()
 {
@@ -153,11 +149,13 @@ Kamisama* KamisamaDirector::Spawn()
         return nullptr;
     }
 
-    Tako::Vector3 spawnPos = { Tako::RandomEngine::GetInstance()->GetFloat(-kSpawnRangeX, kSpawnRangeX),
-                            kPlayerY,
-                            Tako::RandomEngine::GetInstance()->GetFloat(-kSpawnRangeZ, kSpawnRangeZ) };
+    auto* random = Tako::RandomEngine::GetInstance();
+    auto pick = [random](float a, float b) { return random->GetFloat((std::min)(a, b), (std::max)(a, b)); };
+    const Tako::Vector3 spawnPos = { pick(spawnAreaMin_.x, spawnAreaMax_.x),
+                                     pick(spawnAreaMin_.y, spawnAreaMax_.y),
+                                     pick(spawnAreaMin_.z, spawnAreaMax_.z) };
 
-    kamisama->Initialize(spawnPos);
+    kamisama->Initialize(spawnPos, wanderAreaMin_, wanderAreaMax_);
 
     kamisamas_.push_back(kamisama);
 

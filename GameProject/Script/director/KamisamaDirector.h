@@ -29,6 +29,18 @@ class KamisamaDirector : public Tako::Script
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.1, Tooltip = "自動で出す間隔の最大（秒）")
     float spawnIntervalMax_ = 10.f;
 
+    TPROPERTY(Edit, Speed = 0.1, Tooltip = "かみさまを出す範囲の最小（x, y, z）。最小と最大の間からランダムに選ぶ。y は立つ高さ")
+    Tako::Vector3 spawnAreaMin_ = { -15.0f, 0.0f, -10.0f };
+
+    TPROPERTY(Edit, Speed = 0.1, Tooltip = "かみさまを出す範囲の最大（x, y, z）")
+    Tako::Vector3 spawnAreaMax_ = { 15.0f, 0.0f, 10.0f };
+
+    TPROPERTY(Edit, Speed = 0.1, Tooltip = "かみさまが徘徊する範囲の最小（x, z だけ使う）")
+    Tako::Vector3 wanderAreaMin_ = { -30.0f, 0.0f, -10.0f };
+
+    TPROPERTY(Edit, Speed = 0.1, Tooltip = "かみさまが徘徊する範囲の最大（x, z だけ使う）")
+    Tako::Vector3 wanderAreaMax_ = { 30.0f, 0.0f, 20.0f };
+
     TPROPERTY(Edit, Tooltip = "出すかみさまのプレハブ名。この中からランダムに選ぶ")
     std::vector<std::string> kamisamaPrefabs_ = { "Kamisama1", "Kamisama2", "Kamisama3" };
 

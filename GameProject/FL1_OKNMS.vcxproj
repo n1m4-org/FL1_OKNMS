@@ -72,6 +72,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Script\director\TransitionToGame.cpp" />
+    <ClCompile Include="Script\model\Torii.cpp" />
     <ClCompile Include="Source\flow\GameFlow.cpp" />
     <ClCompile Include="Script\director\GameFlowManager.cpp" />
     <ClCompile Include="Script\director\SaisenBoxDirector.cpp" />
@@ -109,6 +110,7 @@
     <ClCompile Include="Source\system\node\BTUILayout.cpp" />
     <ClCompile Include="Source\system\timelimit\node\BTTimeLimitOperation.cpp" />
     <ClInclude Include="Script\director\TransitionToGame.h" />
+    <ClInclude Include="Script\model\Torii.h" />
     <ClInclude Include="Source\flow\GameFlow.h" />
     <ClInclude Include="Script\director\GameFlowManager.h" />
     <ClInclude Include="Source\flow\GameFlowContext.h" />

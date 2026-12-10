@@ -43,6 +43,8 @@
           "type": "ScriptComponent",
           "order": 1,
           "properties": {
+            "angryMissedBites": 3,
+            "animationBlendTime": 0.1,
             "badAnimation": "bad",
             "badExitDelay": 0.5,
             "badExitSpeed": 10.0,
@@ -53,10 +55,13 @@
             "goodExitDelay": 0.5,
             "goodExitSpeed": 20.0,
             "idleAnimation": "idleANDwalk",
+            "moveDuration": 2.0,
             "possessedAnimationSpeed": 0.5,
             "script": "Kamisama",
             "walkAnimation": "idleANDwalk",
-            "wanderSpeed": 1.0
+            "wanderSpeed": 1.0,
+            "wanderWaitTimeMax": 5.0,
+            "wanderWaitTimeMin": 2.0
           }
         },
         "MeshComponent": {
@@ -70,7 +75,10 @@
               "translate": [0.0, 2.0, 0.0]
             },
             "renderSettings": {
-              "Material": ""
+              "Material": "",
+              "Values": {
+                "shininess": 24.0
+              }
             },
             "visible": true
           }

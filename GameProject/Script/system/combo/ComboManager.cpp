@@ -3,6 +3,26 @@
 #include <system/combo/ComboView.h>
 
 
+void ComboManager::BeginPlay()
+{
+    auto pListener = EventListener::GetInstance();
+    ssScoreAction_ = pListener->Subscribe<Event::ScoreAction>([this](const Event::ScoreAction& e)
+                                                              {
+                                                                  if (e.action == PointAction::SatisfiedGod)
+                                                                      AddCombo();
+                                                              });
+
+    ssAngry_ = pListener->Subscribe<Event::KamisamaAngry>([this](const Event::KamisamaAngry& e)
+                                                          {
+                                                              ResetCombo();
+                                                          });
+}
+
+void ComboManager::EndPlay()
+{
+    ssScoreAction_.reset();
+    ssAngry_.reset();
+}
 
 void ComboManager::ApplyToView()
 {
@@ -13,4 +33,20 @@ void ComboManager::ApplyToView()
     if (!pScript) return;
 
     pScript->Apply(combo_);
+}
+
+void  ComboManager::AddCombo(uint32_t val)
+{
+    combo_ += val;
+    Sound::Play(GetOwner(), "SE_ComboAdd");
+    ApplyToView();
+}
+
+void ComboManager::ResetCombo()
+{
+    if (combo_ > 0)
+        Sound::Play(GetOwner(), "SE_ComboBreak");
+
+    combo_ = 0;
+    ApplyToView();
 }
