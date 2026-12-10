@@ -1,0 +1,24 @@
+{
+  "id": 3189508785,
+  "type": "Actor",
+  "parent": 3875274837,
+  "properties": {
+    "active": true,
+    "name": "PostEffectOverall",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "PostProcessComponent": {
+      "type": "PostProcessComponent",
+      "order": 0,
+      "properties": {
+        "profile": "Overall"
+      }
+    }
+  }
+}

@@ -1,12 +1,13 @@
 {
   "id": 2222419778,
   "type": "Actor",
+  "parent": 3875274837,
   "properties": {
     "active": true,
     "name": "Directional Light",
     "tags": [],
     "transform": {
-      "rotate": [0.8028515, -2.0071287, 0.0],
+      "rotate": [-2.338741, -1.1344639, 3.1415927],
       "scale": [1.0, 1.0, 1.0],
       "translate": [0.0, 12.538004, 0.0]
     }

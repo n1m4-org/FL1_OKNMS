@@ -1,12 +1,13 @@
 {
   "id": 2111876833,
   "type": "Actor",
+  "parent": 2788916640,
   "properties": {
     "active": true,
     "name": "SaisenBoxDirector",
     "tags": [],
     "transform": {
-      "rotate": [0.0, 0.0, 0.0],
+      "rotate": [0.0, -0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
       "translate": [0.0, 0.0, 0.0]
     }
