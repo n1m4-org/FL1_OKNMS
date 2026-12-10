@@ -22,10 +22,10 @@
         "isTrigger": false,
         "layer": 31,
         "model": "",
-        "offset": [0.0, -1.4, 0.0],
+        "offset": [0.0, 0.0, 0.0],
         "radius": 1.0,
         "restitution": 0.0,
-        "shape": "Box",
+        "shape": "Mesh",
         "size": [3.0, 1.0, 3.0]
       }
     },
@@ -40,6 +40,20 @@
           "translate": [0.0, 0.1, 0.0]
         },
         "visible": true
+      }
+    },
+    "RigidbodyComponent": {
+      "type": "RigidbodyComponent",
+      "order": 3,
+      "properties": {
+        "type": "Kinematic",
+        "angularDamping": 0.05,
+        "centerOfMass": [0.0, 0.0, 0.0],
+        "gravityScale": 1.0,
+        "isContinuous": false,
+        "linearDamping": 0.05,
+        "lockedAxes": 0,
+        "mass": 1.0
       }
     },
     "Script": {
