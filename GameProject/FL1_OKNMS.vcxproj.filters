@@ -130,6 +130,8 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Script\model\Torii.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -371,5 +373,6 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Script\model\Torii.h" />
   </ItemGroup>
 </Project>

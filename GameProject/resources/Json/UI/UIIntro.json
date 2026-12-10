@@ -30,7 +30,7 @@
         0.0,
         0.0
       ],
-      "postEffect": false,
+      "postEffect": true,
       "preserveAspect": false,
       "rotation": 0.0,
       "size": [
@@ -80,7 +80,7 @@
         0.0,
         0.0
       ],
-      "postEffect": false,
+      "postEffect": true,
       "preserveAspect": false,
       "rotation": 0.0,
       "size": [

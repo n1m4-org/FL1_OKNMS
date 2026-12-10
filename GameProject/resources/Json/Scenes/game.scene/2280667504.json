@@ -1,10 +1,10 @@
 {
   "id": 2280667504,
   "type": "Actor",
-  "parent": 3875274837,
+  "parent": 19,
   "properties": {
     "active": true,
-    "name": "Mesh",
+    "name": "Torii",
     "tags": [],
     "transform": {
       "rotate": [0.0, -0.0, 0.0],
@@ -24,11 +24,20 @@
           "translate": [0.0, 0.0, 0.0]
         },
         "renderSettings": {
+          "CastShadow": false,
           "Values": {
-            "shininess": 100.0
+            "shininess": 17.0
           }
         },
         "visible": true
+      }
+    },
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 1,
+      "properties": {
+        "glowColor": [10.0, 0.0, 0.0, 1.0],
+        "script": "Torii"
       }
     }
   }
