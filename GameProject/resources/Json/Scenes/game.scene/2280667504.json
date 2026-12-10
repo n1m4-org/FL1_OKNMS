@@ -1,0 +1,34 @@
+{
+  "id": 2280667504,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Mesh",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [-0.11823833, 1.1081555, -9.864082]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "torii/torii.gltf",
+        "offset": {
+          "rotate": [0.0, -1.5707964, 0.0],
+          "scale": [2.0, 2.0, 2.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Values": {
+            "shininess": 100.0
+          }
+        },
+        "visible": true
+      }
+    }
+  }
+}
