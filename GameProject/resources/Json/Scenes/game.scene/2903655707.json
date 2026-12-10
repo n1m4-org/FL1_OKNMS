@@ -1,0 +1,30 @@
+{
+  "id": 2903655707,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Point Light",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 1.5832533, -1.0323157]
+    }
+  },
+  "components": {
+    "LightComponent": {
+      "type": "LightComponent",
+      "order": 0,
+      "properties": {
+        "type": "Point",
+        "castShadow": false,
+        "color": [0.9299611, 0.6618382, 0.42698604, 1.0],
+        "decay": 1.0,
+        "intensity": 1.04,
+        "range": 10.0,
+        "shadowDistance": 50.0,
+        "spotAngle": 1.0471976
+      }
+    }
+  }
+}
