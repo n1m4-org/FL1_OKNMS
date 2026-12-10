@@ -9,6 +9,9 @@
 #include <algorithm>
 #include <cmath>
 
+#include "Source/event/ScoreEvent.h"
+#include "Source/system/EventListener.h"
+
 using  namespace Tako;
 
 namespace
@@ -251,6 +254,10 @@ void Kamisama::EnterExiting()
         // good：上へ飛んでいく
         exitDelay_    = goodExitDelay_;
         exitVelocity_ = { 0.0f, goodExitSpeed_, 0.0f };
+
+        Event::ScoreAction event;
+        event.action = PointAction::SatisfiedGod;
+        EventListener::GetInstance()->Publish(event);
     }
     else
     {
