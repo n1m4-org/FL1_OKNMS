@@ -1,0 +1,108 @@
+{
+  "elements": [
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        0.9416342377662659,
+        0.35347816348075867,
+        0.12457418441772461,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "background",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": -7.639999866485596,
+      "size": [
+        2500.0,
+        400.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "EngineResources/Texture/white.dds",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        16.0,
+        16.0
+      ],
+      "visible": false
+    },
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "finish",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        1215.0,
+        316.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "finish.png",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        905.0,
+        235.0
+      ],
+      "visible": false
+    }
+  ],
+  "referenceResolution": [
+    1920.0,
+    1080.0
+  ]
+}

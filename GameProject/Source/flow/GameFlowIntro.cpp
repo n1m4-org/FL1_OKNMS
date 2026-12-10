@@ -2,11 +2,17 @@
 #include <UILayoutComponent.h>
 #include <UILayout.h>
 
+namespace
+{
+    constexpr std::string_view kLayoutName = "UIIntro";
+}
+
 using namespace Tako;
 
 void GameFlowIntro::Begin()
 {
     state_ = State::Wait;
+    pLayoutComponent_ = GetContext().FindLayoutComponent(kLayoutName);
 }
 
 void GameFlowIntro::Tick(float deltaTime)
@@ -19,67 +25,83 @@ void GameFlowIntro::Tick(float deltaTime)
             state_ = State::AnimReady;
         }
     }
+
+
     else if (state_ == State::AnimReady)
     {
-        // Readyアニメーションが終了したかどうかの判定を行う
-        auto ulc = GetContext().pLayoutComponent;
-        if (!ulc)
+        if (!pLayoutComponent_)
         {
             return;
         }
 
-        bool isPlaying = ulc->GetLayout().GetAnimator().IsPlaying("AnimIntroReady", "ready");
+        // Readyアニメーションが終了したかどうかの判定を行う
+        bool isPlaying = pLayoutComponent_->GetLayout().GetAnimator().IsPlaying("AnimIntroReady", "ready");
         if (!isPlaying)
         {
             PlayFightAnimation();
             state_ = State::AnimFight;
         }
     }
+
+
     else if (state_ == State::AnimFight)
     {
-        // Fightアニメーションが終了したかどうかの判定を行う
-        auto ulc = GetContext().pLayoutComponent;
-        if (!ulc)
+        if (!pLayoutComponent_)
         {
             return;
         }
 
-        bool isPlaying = ulc->GetLayout().GetAnimator().IsPlaying("AnimIntroFight", "fight");
+        // Fightアニメーションが終了したかどうかの判定を行う
+        bool isPlaying = pLayoutComponent_->GetLayout().GetAnimator().IsPlaying("AnimIntroFight", "fight");
         if (!isPlaying)
         {
-            // ゲーム開始イベントを発行
+            // 次のフローに遷移
             this->GoNextFlow();
         }
     }
+
 
     // 経過時間を更新
     elapsedTime_ += deltaTime;
 }
 
+void GameFlowIntro::End()
+{
+    if (!pLayoutComponent_) return;
+
+
+    /// アニメーションを停止し、レイヤーを非表示にする
+    auto& layout = pLayoutComponent_->GetLayout();
+
+    // 停止
+    layout.GetAnimator().Stop("AnimIntroReady", "ready");
+    layout.GetAnimator().Stop("AnimIntroFight", "fight");
+
+    // 非表示
+    layout.SetVisible("ready", false);
+    layout.SetVisible("fight", false);
+}
+
 void GameFlowIntro::PlayReadyAnimation()
 {
-    auto ulc = GetContext().pLayoutComponent;
-    if (!ulc)
+    if (!pLayoutComponent_)
     {
         return;
     }
 
-    // Readyアニメーションを再生するために、"ready"レイヤーを表示する
-    ulc->GetLayout().SetVisible("ready", true);
-
-    ulc->GetLayout().GetAnimator().Play("AnimIntroReady", "ready");
+    /// レイヤーを表示し、アニメーションを再生する
+    pLayoutComponent_->GetLayout().SetVisible("ready", true);
+    pLayoutComponent_->GetLayout().GetAnimator().Play("AnimIntroReady", "ready");
 }
 
 void GameFlowIntro::PlayFightAnimation()
 {
-    auto ulc = GetContext().pLayoutComponent;
-    if (!ulc)
+    if (!pLayoutComponent_)
     {
         return;
     }
 
-    // Fightアニメーションを再生するために、"fight"レイヤーを表示する
-    ulc->GetLayout().SetVisible("fight", true);
-
-    ulc->GetLayout().GetAnimator().Play("AnimIntroFight", "fight");
+    /// レイヤーを表示し、アニメーションを再生する
+    pLayoutComponent_->GetLayout().SetVisible("fight", true);
+    pLayoutComponent_->GetLayout().GetAnimator().Play("AnimIntroFight", "fight");
 }

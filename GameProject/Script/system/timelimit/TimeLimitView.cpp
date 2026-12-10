@@ -43,7 +43,7 @@ float TimeLimitView::GetRemainingTimeDisplayed() const
         return 0.0f;
     }
 
-    return pTimeLimit_->GetRemainingTime() - 1.0f;
+    return pTimeLimit_->GetRemainingTime() + 1.0f;
 }
 
 TimeLimit* TimeLimitView::GetTimeLimitScript() const

@@ -1,0 +1,23 @@
+{
+  "duration": 1.0,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 1.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 1.0,
+          "value": 0.0
+        }
+      ],
+      "property": "ColorA",
+      "target": ""
+    }
+  ]
+}

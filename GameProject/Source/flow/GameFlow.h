@@ -6,6 +6,7 @@ enum class GameFlowType
 {
     Intro,
     MainGame,
+    TimeUp,
     kCount
 };
 
@@ -18,6 +19,7 @@ public:
 
     virtual void Begin() = 0;
     virtual void Tick(float deltaTime) = 0;
+    virtual void End() {}
 
     bool IsFlowFinished() const { return isFlowFinished_; }
     GameFlowContext& GetContext() { return ctx_; }

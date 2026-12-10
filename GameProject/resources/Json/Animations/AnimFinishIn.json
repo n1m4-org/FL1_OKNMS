@@ -1,0 +1,65 @@
+{
+  "duration": 1.0,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "InExpo",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "InQuad",
+          "time": 0.15000000596046448,
+          "value": 1.2999999523162842
+        },
+        {
+          "ease": "Linear",
+          "time": 0.30000001192092896,
+          "value": 0.800000011920929
+        }
+      ],
+      "property": "ScaleX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "InExpo",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "InQuad",
+          "time": 0.15000000596046448,
+          "value": 1.2999999523162842
+        },
+        {
+          "ease": "Linear",
+          "time": 0.30000001192092896,
+          "value": 0.800000011920929
+        }
+      ],
+      "property": "ScaleY",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.15000000596046448,
+          "value": 0.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.6500000357627869,
+          "value": -7.630000114440918
+        }
+      ],
+      "property": "RotateZ",
+      "target": ""
+    }
+  ]
+}
