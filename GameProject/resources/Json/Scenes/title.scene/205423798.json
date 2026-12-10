@@ -1,0 +1,23 @@
+{
+  "id": 205423798,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "SaisenBoxSimulator",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "script": "SaisenBoxSimulator"
+      }
+    }
+  }
+}

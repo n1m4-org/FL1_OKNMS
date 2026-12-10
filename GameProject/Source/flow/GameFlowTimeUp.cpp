@@ -4,6 +4,8 @@
 #include <Input.h>
 #include <TransitionManager.h>
 #include <SceneManager.h>
+#include <system/Microcontroller/MiconMessage.h>
+#include <Source/system/EventListener.h>
 
 namespace
 {
@@ -26,6 +28,14 @@ void GameFlowTimeUp::Begin()
     PlayFinishInAnimation();
     PlayFinishBgInAnimation();
     state_ = State::AnimFinishIn;
+
+    /// マイコンが反応したときのイベントを購読する
+    auto pFuncOnMiconEvent = [this](const Event::MiconSensorOnEvent&)
+    {
+        OnMiconOnEvent();
+    };
+
+    ssMiconOn_ = EventListener::GetInstance()->Subscribe<Event::MiconSensorOnEvent>(pFuncOnMiconEvent);
 }
 
 void GameFlowTimeUp::Tick(float deltaTime)
@@ -95,4 +105,13 @@ void GameFlowTimeUp::PlayFinishBgInAnimation()
     auto& layout = pLayoutComponent_->GetLayout();
     layout.SetVisible(kFinishBackgroundName, true);
     layout.GetAnimator().Play(kAnimationFinishBgIn, kFinishBackgroundName);
+}
+
+void GameFlowTimeUp::OnMiconOnEvent() const
+{
+    // 次のシーンへ遷移可能な状態だったら
+    if (state_ == State::GoNextScene)
+    {
+        SceneManager::GetInstance()->ChangeScene(kNextSceneName, TransitionManager::EffectType::BlackFade, 0.8f);
+    }
 }
