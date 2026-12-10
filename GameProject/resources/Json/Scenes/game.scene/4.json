@@ -22,8 +22,12 @@
           "actor": 175269447
         },
         "script": "KamisamaDirector",
+        "spawnAreaMax": [15.0, 0.0, 10.0],
+        "spawnAreaMin": [-15.0, 0.0, -10.0],
         "spawnIntervalMax": 10.0,
-        "spawnIntervalMin": 5.0
+        "spawnIntervalMin": 5.0,
+        "wanderAreaMax": [30.0, 0.0, 20.0],
+        "wanderAreaMin": [-30.0, 0.0, -10.0]
       }
     }
   }

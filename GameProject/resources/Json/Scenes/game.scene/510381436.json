@@ -7,9 +7,9 @@
     "name": "Camera",
     "tags": [],
     "transform": {
-      "rotate": [0.0, -0.0, 0.0],
+      "rotate": [0.03490659, 0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
-      "translate": [0.0, 2.0, -53.7]
+      "translate": [0.0, 3.5, -50.4]
     }
   },
   "components": {
@@ -18,8 +18,8 @@
       "order": 0,
       "properties": {
         "farClip": 1000.0,
-        "fovY": 0.38397247,
-        "nearClip": 0.001,
+        "fovY": 0.43633235,
+        "nearClip": 0.1,
         "priority": 0
       }
     }

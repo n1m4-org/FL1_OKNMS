@@ -17,12 +17,14 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
+        "leftLanePosition": [-5.0, 0.0, -25.0],
         "plateLeft": {
           "actor": 14
         },
         "plateRight": {
           "actor": 15
         },
+        "rightLanePosition": [5.0, 0.0, -25.0],
         "script": "LaneManager"
       }
     }

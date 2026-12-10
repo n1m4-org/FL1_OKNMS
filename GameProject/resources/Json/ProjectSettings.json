@@ -1,7 +1,7 @@
 {
     "Application": {
         "ProductName": "4304_サンザンサンザイサイセン",
-        "StartupScene": "game"
+        "StartupScene": "title"
     },
     "Display": {
         "Height": 1080,
@@ -23,14 +23,14 @@
         "CollisionPairs": [],
         "Gravity": [
             0.0,
-            -9.8100004196167,
+            -30.0,
             0.0
         ],
         "LayerEnumHeader": "",
         "Layers": []
     },
     "Rendering": {
-        "AntiAliasing": "None",
+        "AntiAliasing": "FXAA",
         "ClearColor": [
             0.17000000178813934,
             0.17000000178813934,

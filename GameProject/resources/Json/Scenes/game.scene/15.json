@@ -9,7 +9,7 @@
     "transform": {
       "rotate": [0.0, 0.0, 0.0],
       "scale": [1.0, 1.0, 1.0],
-      "translate": [5.0, 1.5, -30.0]
+      "translate": [5.0, 1.6, -30.0]
     }
   },
   "components": {
@@ -27,6 +27,20 @@
         "restitution": 0.0,
         "shape": "Mesh",
         "size": [3.0, 1.0, 3.0]
+      }
+    },
+    "FogDisturber": {
+      "type": "ScriptComponent",
+      "order": 4,
+      "properties": {
+        "clear": 8.0,
+        "drag": 30.0,
+        "fog": {
+          "actor": 0
+        },
+        "radius": 2.5,
+        "reach": 1.2,
+        "script": "FogDisturber"
       }
     },
     "MeshComponent": {

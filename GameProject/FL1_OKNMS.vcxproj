@@ -86,6 +86,8 @@
     <ClCompile Include="Script\director\LaneManager.cpp" />
     <ClCompile Include="Script\entity\Akuryo.cpp" />
     <ClCompile Include="Script\entity\Kamisama.cpp" />
+    <ClCompile Include="Script\fog\FogDisturber.cpp" />
+    <ClCompile Include="Script\fog\GroundFog.cpp" />
     <ClCompile Include="Script\hud\SatisfactionGauge\SatisfactionGauge.cpp" />
     <ClCompile Include="Script\system\combo\ComboManager.cpp" />
     <ClCompile Include="Script\system\combo\ComboView.cpp" />
@@ -139,6 +141,8 @@
     <ClInclude Include="Script\director\LaneManager.h" />
     <ClInclude Include="Script\entity\Akuryo.h" />
     <ClInclude Include="Script\entity\Kamisama.h" />
+    <ClInclude Include="Script\fog\FogDisturber.h" />
+    <ClInclude Include="Script\fog\GroundFog.h" />
     <ClInclude Include="Script\hud\SatisfactionGauge\SatisfactionGauge.h" />
     <ClInclude Include="Script\system\combo\ComboManager.h" />
     <ClInclude Include="Script\system\combo\ComboView.h" />

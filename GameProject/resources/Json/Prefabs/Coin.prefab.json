@@ -51,7 +51,7 @@
             "angularDamping": 0.05,
             "centerOfMass": [0.0, 0.0, 0.0],
             "gravityScale": 1.0,
-            "isContinuous": false,
+            "isContinuous": true,
             "linearDamping": 0.05,
             "lockedAxes": 0,
             "mass": 1.0
