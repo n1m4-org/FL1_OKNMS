@@ -1,0 +1,76 @@
+{
+  "elements": [
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "ControlUI",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        757.932373046875,
+        463.7823791503906
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        299.99993896484375,
+        41.95402145385742
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "text": {
+        "align": [
+          0.0,
+          0.0
+        ],
+        "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+        "lineSpacing": 1.0,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "outlineWidth": 3.5999999046325684,
+        "size": 32.0,
+        "string": "←→で賽銭を入れる",
+        "wrap": true
+      },
+      "texture": "",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        0.0,
+        0.0
+      ],
+      "visible": true
+    }
+  ],
+  "referenceResolution": [
+    1920.0,
+    1080.0
+  ]
+}

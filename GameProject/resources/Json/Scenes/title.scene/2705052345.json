@@ -1,0 +1,29 @@
+{
+  "id": 2705052345,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "shrine",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [-0.8748596, -3.6560895, 6.923755]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "smallShrine/smallShrine.gltf",
+        "offset": {
+          "rotate": [0.0, -1.2042773, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": true
+      }
+    }
+  }
+}

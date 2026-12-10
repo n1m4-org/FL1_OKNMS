@@ -1,0 +1,126 @@
+{
+  "elements": [
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "control",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        -573.8630981445313,
+        250.8394317626953
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": -12.0,
+      "size": [
+        300.0000305175781,
+        63.60922622680664
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "text": {
+        "align": [
+          0.0,
+          0.0
+        ],
+        "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+        "lineSpacing": 1.0,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "outlineWidth": 0.0,
+        "size": 32.0,
+        "string": "スペースを押して開始",
+        "wrap": true
+      },
+      "texture": "",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        0.0,
+        0.0
+      ],
+      "visible": true
+    },
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "TItle",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        -337.4602966308594,
+        -78.80496215820313
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": -12.0,
+      "size": [
+        1208.0250244140625,
+        504.2305603027344
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "title.png",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        1980.0,
+        800.0
+      ],
+      "visible": true
+    }
+  ],
+  "referenceResolution": [
+    1920.0,
+    1080.0
+  ]
+}

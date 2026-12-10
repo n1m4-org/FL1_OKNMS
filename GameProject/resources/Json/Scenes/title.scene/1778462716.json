@@ -1,0 +1,25 @@
+{
+  "id": 1778462716,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Title",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [3.4250727, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "UILayoutComponent": {
+      "type": "UILayoutComponent",
+      "order": 0,
+      "properties": {
+        "layout": "TitleUI",
+        "sortingOrder": 0,
+        "visible": true
+      }
+    }
+  }
+}

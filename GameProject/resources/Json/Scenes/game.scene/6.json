@@ -17,7 +17,7 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
-        "maxLimitTime": 20.0,
+        "maxLimitTime": 90.0,
         "remainingTime": 20.0,
         "script": "TimeLimit",
         "state": "Ready"
