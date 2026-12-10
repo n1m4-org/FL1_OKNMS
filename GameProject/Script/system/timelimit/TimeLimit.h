@@ -49,9 +49,6 @@ private:
 
     void PublishEventIfFinished() const;
 
-    // 残り時間が少ない間だけ警告音を鳴らす
-    void UpdateWarningSound();
-
 
     TPROPERTY(Edit, ClampMin = 0)
     float maxLimitTime_ = 60.0f;

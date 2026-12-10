@@ -126,7 +126,7 @@
       "type": "AudioSourceComponent",
       "order": 11,
       "properties": {
-        "loop": true,
+        "loop": false,
         "playOnStart": false,
         "sound": "SE/SE_TimeWarning.mp3",
         "volume": 0.15

@@ -41,8 +41,6 @@ void TimeLimit::Tick(float deltaTime)
     case State::Paused:
         break;
     }
-
-    UpdateWarningSound();
 }
 
 #ifdef TAKO_EDITOR
@@ -110,14 +108,4 @@ void TimeLimit::PublishEventIfFinished() const
     {
         EventListener::GetInstance()->Publish<Event::TimeUp>({});
     }
-}
-
-void TimeLimit::UpdateWarningSound()
-{
-    const bool warning = state_ == State::Running && remainingTime_ <= kWarningTime;
-    if (warning == isWarning_) return;
-
-    isWarning_ = warning;
-    if (warning) Sound::Play(GetOwner(), "SE_TimeWarning");
-    else         Sound::Stop(GetOwner(), "SE_TimeWarning");
 }
