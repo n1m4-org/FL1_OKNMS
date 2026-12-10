@@ -19,7 +19,10 @@
         "laneManager": {
           "actor": 175269447
         },
-        "script": "AkuryoSpawner"
+        "lotteryInterval": 2.0,
+        "script": "AkuryoSpawner",
+        "spawnChance": 0.3,
+        "waitTime": 10.0
       }
     }
   }
