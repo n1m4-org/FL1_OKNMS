@@ -1,0 +1,58 @@
+{
+  "elements": [
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "input_to_return",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        -350.0,
+        350.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        389.0,
+        52.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "input_to_return.png",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        389.0,
+        52.0
+      ],
+      "visible": true
+    }
+  ],
+  "referenceResolution": [
+    1920.0,
+    1080.0
+  ]
+}

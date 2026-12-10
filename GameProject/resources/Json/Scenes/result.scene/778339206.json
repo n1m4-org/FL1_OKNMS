@@ -1,0 +1,247 @@
+{
+  "id": 778339206,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "DigitBoard",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -1.0471976, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [-3.4, 3.8, -12.8]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_1": {
+      "type": "MeshComponent",
+      "order": 1,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [1.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_10": {
+      "type": "MeshComponent",
+      "order": 10,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [3.48, 1.0, 1.0],
+          "translate": [-3.7, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "goriyaku.png"
+          },
+          "Values": {
+            "uvTransform": [1.0, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_2": {
+      "type": "MeshComponent",
+      "order": 2,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [2.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_3": {
+      "type": "MeshComponent",
+      "order": 3,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [3.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_4": {
+      "type": "MeshComponent",
+      "order": 4,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [4.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_5": {
+      "type": "MeshComponent",
+      "order": 5,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [5.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_6": {
+      "type": "MeshComponent",
+      "order": 6,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [6.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_7": {
+      "type": "MeshComponent",
+      "order": 7,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [7.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_8": {
+      "type": "MeshComponent",
+      "order": 8,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [8.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    },
+    "MeshComponent_9": {
+      "type": "MeshComponent",
+      "order": 9,
+      "properties": {
+        "model": "plane.obj",
+        "offset": {
+          "rotate": [-1.5707964, 0.0, 0.0],
+          "scale": [1.0, 1.0, 2.0],
+          "translate": [9.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "Textures": {
+            "gTexture": "YDW_bananaslip_plus_96x256.png"
+          },
+          "Values": {
+            "uvTransform": [0.1, 0.0, 0.0, 0.0, 0.0, -1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+          }
+        },
+        "visible": true
+      }
+    }
+  }
+}

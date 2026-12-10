@@ -1,0 +1,313 @@
+{
+  "elements": [
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        0.2373540997505188,
+        0.2373540997505188,
+        0.2373540997505188,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": true,
+      "name": "background",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        1920.0,
+        1080.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "EngineResources/Texture/white.dds",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        16.0,
+        16.0
+      ],
+      "visible": true
+    },
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [
+        {
+          "anchorMax": [
+            1.0,
+            0.5
+          ],
+          "anchorMin": [
+            1.0,
+            0.5
+          ],
+          "children": [],
+          "color": [
+            0.8599221706390381,
+            0.5555922985076904,
+            0.2342200130224228,
+            1.0
+          ],
+          "flip": [
+            false,
+            false
+          ],
+          "locked": true,
+          "name": "Score",
+          "pivot": [
+            1.0,
+            0.5
+          ],
+          "position": [
+            -160.0,
+            0.0
+          ],
+          "postEffect": false,
+          "preserveAspect": false,
+          "rotation": 0.0,
+          "size": [
+            512.0,
+            72.0
+          ],
+          "sliceOverride": false,
+          "sliced": false,
+          "text": {
+            "align": [
+              1.0,
+              0.5
+            ],
+            "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+            "lineSpacing": 1.0,
+            "outlineColor": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "outlineWidth": 4.0,
+            "size": 72.0,
+            "string": "0",
+            "wrap": true
+          },
+          "texture": "",
+          "uvLeftTop": [
+            0.0,
+            0.0
+          ],
+          "uvSize": [
+            0.0,
+            0.0
+          ],
+          "visible": true
+        },
+        {
+          "anchorMax": [
+            1.0,
+            0.5
+          ],
+          "anchorMin": [
+            1.0,
+            0.5
+          ],
+          "children": [],
+          "color": [
+            1.0,
+            0.6271252632141113,
+            0.268482506275177,
+            1.0
+          ],
+          "flip": [
+            false,
+            false
+          ],
+          "locked": false,
+          "name": "Unit",
+          "pivot": [
+            1.0,
+            0.5
+          ],
+          "position": [
+            0.0,
+            0.0
+          ],
+          "postEffect": false,
+          "preserveAspect": false,
+          "rotation": 0.0,
+          "size": [
+            300.0,
+            72.0
+          ],
+          "sliceOverride": false,
+          "sliced": false,
+          "text": {
+            "align": [
+              1.0,
+              1.0
+            ],
+            "font": "EngineResources/Fonts/Corporate-Logo-Bold-ver3.otf",
+            "lineSpacing": 1.0,
+            "outlineColor": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "outlineWidth": 3.299999952316284,
+            "size": 36.0,
+            "string": "ハッピー",
+            "wrap": true
+          },
+          "texture": "",
+          "uvLeftTop": [
+            0.0,
+            0.0
+          ],
+          "uvSize": [
+            0.0,
+            0.0
+          ],
+          "visible": true
+        }
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "Group",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        0.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        912.1041259765625,
+        134.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "texture": "",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        0.0,
+        0.0
+      ],
+      "visible": true
+    },
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        0.7237354516983032,
+        0.7237354516983032,
+        0.7237354516983032,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": false,
+      "name": "Text",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        -200.3855743408203
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        845.0,
+        224.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "text": {
+        "align": [
+          0.5,
+          0.5
+        ],
+        "font": "",
+        "lineSpacing": 1.0,
+        "outlineColor": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "outlineWidth": 0.0,
+        "size": 128.0,
+        "string": "リザルト",
+        "wrap": true
+      },
+      "texture": "",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        0.0,
+        0.0
+      ],
+      "visible": true
+    }
+  ],
+  "referenceResolution": [
+    1920.0,
+    1080.0
+  ]
+}
