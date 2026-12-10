@@ -37,7 +37,7 @@ void Lane::DetachAkuryo()
     pAkuryo_ = nullptr;
 }
 
-void Lane::ReceiveInput(float amount) const
+void Lane::ReceiveInput(uint32_t amount) const
 {    
     if (pAkuryo_ && pAkuryo_->IsPossessed())
     {
