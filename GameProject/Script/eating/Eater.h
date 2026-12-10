@@ -21,11 +21,11 @@ class Eater : public Tako::Script {
     TPROPERTY(Edit)
     bool active_ = false;
 
-    TPROPERTY(Edit, ClampMin = 0, Speed = 0.1)
-    float amount_ = 1.f;
+    TPROPERTY(Edit, ClampMin = 0)
+    uint32_t amount_ = 1;
 
     // ClampMin 0.05 秒 = BPM 1200 まで
-    TPROPERTY(Edit, ClampMin = 0.05, Speed = 0.01, Tooltip = "1 口の間隔（秒）。60 / BPM")
+    TPROPERTY(Edit, ClampMin = 0.05, Speed = 0.01, Tooltip = "Tempo/Interval(sec)")
     float interval_ = 1.f;
 
     TPROPERTY(Edit, Speed = 0.1)
@@ -37,7 +37,7 @@ class Eater : public Tako::Script {
 
     float elapsed_ = 0.f;
 
-    float pends_ = 0.f;
+    uint32_t pends_ = 0;
 
     std::optional<float> slideTarget_;
     float slideFrom_ = 0.f;
@@ -78,6 +78,9 @@ public: //メンバー関数
     void Activate(bool active);
 
     bool IsSatisfied() const;
+
+    // 食べる皿があり、賽銭が残っているか
+    bool HasFood() const { return pPlate_ && pPlate_->HasOffering(); }
 
     void SetGaugeVisible(bool visible) const;
 

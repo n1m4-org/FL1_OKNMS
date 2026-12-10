@@ -242,7 +242,8 @@ void Kamisama::UpdateEating()
 {
     if (!pEater_) return;
 
-    // 1口食べたらeatを頭から流す（前のeatがまだ途中でも流し直す）
+    // 1口食べたらeatを頭から流す（前のeatがまだ途中でも流し直す）。
+    // 皿に賽銭がなければ食べられず印も立たないので、idle のまま待つ
     if (pEater_->ConsumeBite())
     {
         PlayAnimation(eatAnimation_, true);
