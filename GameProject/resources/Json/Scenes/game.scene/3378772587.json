@@ -1,7 +1,7 @@
 {
   "id": 3378772587,
   "type": "Actor",
-  "parent": 14,
+  "parent": 15,
   "properties": {
     "active": true,
     "name": "Wall_x+",
@@ -9,7 +9,7 @@
     "transform": {
       "rotate": [0.0, -0.0, 0.0],
       "scale": [0.1, 1.0, 1.0],
-      "translate": [1.6, 0.0, 0.0]
+      "translate": [1.6, 1.5, 0.0]
     }
   },
   "components": {
@@ -25,8 +25,8 @@
         "offset": [0.0, 0.0, 0.0],
         "radius": 1.0,
         "restitution": 0.0,
-        "shape": "Mesh",
-        "size": [1.0, 1.0, 1.0]
+        "shape": "Box",
+        "size": [1.0, 6.0, 6.0]
       }
     },
     "MeshComponent": {
