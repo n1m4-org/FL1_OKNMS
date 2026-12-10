@@ -215,6 +215,13 @@ void Eater::Release()
     SetTempo(resumeInterval_);
 }
 
+bool Eater::ConsumeBite()
+{
+    const bool bitten = bitten_;
+    bitten_ = false;
+    return bitten;
+}
+
 void Eater::Eat() 
 {
     if(pends_ <= 0.f) return;
@@ -228,6 +235,8 @@ void Eater::Eat()
     pends_ = 0.f;
  
     if (taken <= 0.f) return;
+
+    bitten_ = true;
 
     gauge->Charge(taken * percentMul);
 
