@@ -2,6 +2,7 @@
 
 #include <Script.h>
 #include <Vector3.h>
+#include <Vector4.h>
 
 class Lane;
 
@@ -31,6 +32,15 @@ private:
     TPROPERTY(Edit, Speed = 0.1, Tooltip = "レーンからのオフセット")
     Tako::Vector3 possessOffset_ = { 0.0f, 4.0f, 0.0f };
 
+    TPROPERTY(Edit, ClampMin = 0, Speed = 0.01, Tooltip = "ダメージ変色時間")
+    float damageFlashTime_ = 0.2f;
+
+    TPROPERTY(Edit, Tooltip = "ダメージ色")
+    Tako::Vector4 damageColor_ = { 1.0f, 0.0f, 0.0f, 1.0f };
+
+    static constexpr float kTiltAngle  = 0.2f;
+    static constexpr float kTiltSwings = 2.0f;
+
     State state_ = State::Waiting;
 
     Lane* pLane_ = nullptr;
@@ -40,6 +50,8 @@ private:
     // 移動中のパラメータ
     Tako::Vector3 approachFrom_ = {};
     float approachElapsed_ = 0.0f;
+
+    float damageRemaining_ = 0.0f;
 
 public:
     void Tick(float deltaTime) override;
@@ -60,4 +72,9 @@ private:
     void UpdateApproaching(float deltaTime);
 
     void ReturnToWaiting();
+
+    void StartDamageEffect();
+    void UpdateDamageEffect(float deltaTime);
+    void EndDamageEffect();
+    void SetColor(const Tako::Vector4& color);
 };
