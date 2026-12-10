@@ -109,6 +109,9 @@
     <ClCompile Include="Source\system\node\BTFlagLatch.cpp">
       <Filter>Source\system\node</Filter>
     </ClCompile>
+    <ClCompile Include="Source\system\node\BTFlagPulse.cpp">
+      <Filter>Source\system\node</Filter>
+    </ClCompile>
     <ClCompile Include="Source\system\node\BTUILayout.cpp">
       <Filter>Source\system\node</Filter>
     </ClCompile>
@@ -139,8 +142,6 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
-    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
-    <ClCompile Include="Source\system\node\BTFlagPulse.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -251,6 +252,9 @@
       <Filter>Source\flow</Filter>
     </ClInclude>
     <ClInclude Include="Source\system\node\BTFlagLatch.h">
+      <Filter>Source\system\node</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\system\node\BTFlagPulse.h">
       <Filter>Source\system\node</Filter>
     </ClInclude>
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitOperation.h">
@@ -397,6 +401,5 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
-    <ClInclude Include="Source\system\node\BTFlagPulse.h" />
   </ItemGroup>
 </Project>
