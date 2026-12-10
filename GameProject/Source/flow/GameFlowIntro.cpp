@@ -1,6 +1,7 @@
 #include "GameFlowIntro.h"
 #include <UILayoutComponent.h>
 #include <UILayout.h>
+#include <utility/Sound.h>
 
 namespace
 {
@@ -13,6 +14,11 @@ void GameFlowIntro::Begin()
 {
     state_ = State::Wait;
     pLayoutComponent_ = GetContext().FindLayoutComponent(kLayoutName);
+
+    // ponytail: BGM は最初の Play で丸ごと展開され、その間（Develop で約 0.3 秒）画面が止まる。Audio Source に先読みが無いので、
+    // ここで鳴らしてすぐ止め、止まる位置をゲーム開始の瞬間からシーンの頭へ寄せる。エンジンに先読みが入ったら消す
+    Sound::Play(GetContext().pOwner, "BGM_Game");
+    Sound::Stop(GetContext().pOwner, "BGM_Game");
 }
 
 void GameFlowIntro::Tick(float deltaTime)
@@ -92,6 +98,7 @@ void GameFlowIntro::PlayReadyAnimation()
     /// レイヤーを表示し、アニメーションを再生する
     pLayoutComponent_->GetLayout().SetVisible("ready", true);
     pLayoutComponent_->GetLayout().GetAnimator().Play("AnimIntroReady", "ready");
+    Sound::Play(GetContext().pOwner, "SE_CountDown");
 }
 
 void GameFlowIntro::PlayFightAnimation()
@@ -104,4 +111,5 @@ void GameFlowIntro::PlayFightAnimation()
     /// レイヤーを表示し、アニメーションを再生する
     pLayoutComponent_->GetLayout().SetVisible("fight", true);
     pLayoutComponent_->GetLayout().GetAnimator().Play("AnimIntroFight", "fight");
+    Sound::Play(GetContext().pOwner, "SE_GameStart");
 }

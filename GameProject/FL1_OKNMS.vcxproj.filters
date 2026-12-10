@@ -4,9 +4,6 @@
     <ClCompile Include="Script\director\TransitionToGame.cpp">
       <Filter>Script\director</Filter>
     </ClCompile>
-    <ClCompile Include="Script\GameBGM.cpp">
-      <Filter>Script</Filter>
-    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -130,6 +127,10 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Source\utility\Sound.cpp">
+      <Filter>Source\utility</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -208,9 +209,6 @@
   <ItemGroup>
     <ClInclude Include="Script\director\TransitionToGame.h">
       <Filter>Script\director</Filter>
-    </ClInclude>
-    <ClInclude Include="Script\GameBGM.h">
-      <Filter>Script</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>
@@ -367,6 +365,9 @@
     </ClInclude>
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\utility\Sound.h">
+      <Filter>Source\utility</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -2,10 +2,11 @@
 
 #include <Actor.h>
 #include <EaseFunc.h>
+#include <RandomEngine.h>
+#include <utility/Sound.h>
 
 #include "Plate.h"
 #include "Script/hud/SatisfactionGauge/SatisfactionGauge.h"
-#include "AudioSourceComponent.h"
 
 #ifdef TAKO_EDITOR
 #include "imgui.h"
@@ -240,10 +241,7 @@ void Eater::Eat()
 
     gauge->Charge(static_cast<float>(taken) * percentMul);
 
-    if(auto audio = GetOwner()->GetComponent<Tako::AudioSourceComponent>())
-    {
-        audio->Play();
-    }
+    Sound::Play(GetOwner(), Tako::RandomEngine::GetInstance()->GetBool() ? "kamisama_Eat_01" : "kamisama_Eat_02");
 }
 
 void Eater::SlideTempo(float deltaTime)

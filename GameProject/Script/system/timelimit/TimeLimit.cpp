@@ -11,6 +11,7 @@
 #include <utility/imgui/ImWidgetWrapper.h>
 #endif // TAKO_EDITOR
 #include <event/GameFlowEvent.h>
+#include <utility/Sound.h>
 
 using namespace Tako;
 
@@ -72,6 +73,7 @@ void TimeLimit::Reset()
 void TimeLimit::AddRemainingTime(float time)
 {
     remainingTime_ += time;
+    Sound::Play(GetOwner(), "SE_TimeAdd");
 }
 
 void TimeLimit::BeginPlay()

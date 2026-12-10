@@ -1,6 +1,7 @@
 #include "GameFlowTimeUp.h"
 
 #include <UILayout.h>
+#include <utility/Sound.h>
 
 namespace
 {
@@ -18,6 +19,9 @@ void GameFlowTimeUp::Begin()
     PlayFinishInAnimation();
     PlayFinishBgInAnimation();
     state_ = State::AnimFinishIn;
+
+    Sound::Stop(GetContext().pOwner, "BGM_Game");
+    Sound::Play(GetContext().pOwner, "SE_TimeUp");
 }
 
 void GameFlowTimeUp::Tick(float deltaTime)

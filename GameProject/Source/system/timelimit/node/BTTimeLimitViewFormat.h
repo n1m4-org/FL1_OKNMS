@@ -21,4 +21,7 @@ class BTTimeLimitViewTextUpdateWarn : public Tako::BTNode
 
 public:
     Tako::BTNodeStatus Execute(Tako::BTBlackboard* bb) override;
+
+private:
+	int prevSec_ = -1;
 };

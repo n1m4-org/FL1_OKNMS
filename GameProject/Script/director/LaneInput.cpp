@@ -5,6 +5,7 @@
 
 #include "LaneManager.h"
 #include "utility/GameLog.h"
+#include "utility/Sound.h"
 
 #ifdef TAKO_EDITOR
 #include "imgui.h"
@@ -63,5 +64,6 @@ void LaneInput::Deliver(Lane::Side side, uint32_t amount) const
     auto lane = pManager_->FindBySide(side);
     if (!lane) return;
 
+    Sound::PlayOneShot(GetOwner(), "SE_CoinInsert");
     lane->ReceiveInput(amount);
 }

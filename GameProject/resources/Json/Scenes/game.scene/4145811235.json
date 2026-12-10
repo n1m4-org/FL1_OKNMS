@@ -1,0 +1,136 @@
+{
+  "id": 4145811235,
+  "type": "Actor",
+  "properties": {
+    "active": true,
+    "name": "Sound",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "BGM_Game": {
+      "type": "AudioSourceComponent",
+      "order": 0,
+      "properties": {
+        "loop": true,
+        "playOnStart": false,
+        "sound": "BGM/BGM_Game.mp3",
+        "volume": 0.1
+      }
+    },
+    "SE_CoinInsert": {
+      "type": "AudioSourceComponent",
+      "order": 1,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_CoinInsert.mp3",
+        "volume": 0.3
+      }
+    },
+    "SE_ComboAdd": {
+      "type": "AudioSourceComponent",
+      "order": 2,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_ComboAdd.mp3",
+        "volume": 0.45
+      }
+    },
+    "SE_ComboBreak": {
+      "type": "AudioSourceComponent",
+      "order": 3,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_ComboBreak.mp3",
+        "volume": 0.4
+      }
+    },
+    "SE_CountDown": {
+      "type": "AudioSourceComponent",
+      "order": 4,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_CountDown.mp3",
+        "volume": 0.15
+      }
+    },
+    "SE_EvilAppear": {
+      "type": "AudioSourceComponent",
+      "order": 5,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_EvilAppear.mp3",
+        "volume": 0.15
+      }
+    },
+    "SE_EvilDisappear": {
+      "type": "AudioSourceComponent",
+      "order": 6,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_EvilDisappear.mp3",
+        "volume": 0.15
+      }
+    },
+    "SE_EvilHit": {
+      "type": "AudioSourceComponent",
+      "order": 7,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_EvilHit.mp3",
+        "volume": 0.2
+      }
+    },
+    "SE_GameStart": {
+      "type": "AudioSourceComponent",
+      "order": 8,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_GameStart.mp3",
+        "volume": 0.25
+      }
+    },
+    "SE_TimeAdd": {
+      "type": "AudioSourceComponent",
+      "order": 9,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_TimeAdd.mp3",
+        "volume": 0.15
+      }
+    },
+    "SE_TimeUp": {
+      "type": "AudioSourceComponent",
+      "order": 10,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_TimeUp.mp3",
+        "volume": 0.25
+      }
+    },
+    "SE_TimeWarning": {
+      "type": "AudioSourceComponent",
+      "order": 11,
+      "properties": {
+        "loop": false,
+        "playOnStart": false,
+        "sound": "SE/SE_TimeWarning.mp3",
+        "volume": 0.15
+      }
+    }
+  }
+}
