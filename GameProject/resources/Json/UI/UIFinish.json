@@ -20,7 +20,7 @@
         false,
         false
       ],
-      "locked": false,
+      "locked": true,
       "name": "background",
       "pivot": [
         0.5,
@@ -70,7 +70,7 @@
         false,
         false
       ],
-      "locked": false,
+      "locked": true,
       "name": "finish",
       "pivot": [
         0.5,
@@ -97,6 +97,74 @@
       "uvSize": [
         905.0,
         235.0
+      ],
+      "visible": false
+    },
+    {
+      "anchorMax": [
+        0.5,
+        0.5
+      ],
+      "anchorMin": [
+        0.5,
+        0.5
+      ],
+      "children": [],
+      "color": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "flip": [
+        false,
+        false
+      ],
+      "locked": true,
+      "name": "guide",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "position": [
+        0.0,
+        280.0
+      ],
+      "postEffect": false,
+      "preserveAspect": false,
+      "rotation": 0.0,
+      "size": [
+        600.0,
+        128.0
+      ],
+      "sliceOverride": false,
+      "sliced": false,
+      "text": {
+        "align": [
+          0.5,
+          0.5
+        ],
+        "font": "",
+        "lineSpacing": 1.0,
+        "outlineColor": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "outlineWidth": 2.0,
+        "size": 48.0,
+        "string": "賽銭を入れて次へ",
+        "wrap": true
+      },
+      "texture": "",
+      "uvLeftTop": [
+        0.0,
+        0.0
+      ],
+      "uvSize": [
+        0.0,
+        0.0
       ],
       "visible": false
     }
