@@ -18,6 +18,9 @@
       "properties": {
         "estimateIntervalMs": 90,
         "estimateMaxCount": 3,
+        "laneInput": {
+          "actor": 4126786836
+        },
         "script": "SaisenBoxDirector"
       }
     }

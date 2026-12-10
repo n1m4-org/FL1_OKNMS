@@ -5,7 +5,7 @@
 
 #include <string>
 
-#include "Eating/Eater.h"
+#include "eating/Eater.h"
 
 class Plate;
 
@@ -30,6 +30,7 @@ private:
         Wandering,
         Moving,
         Eating,
+        Possessed,
         Exiting,
         Exited
     };
@@ -45,12 +46,17 @@ public:
     void BeginExit();
 
     void AttachToLane(const Tako::Vector3& target, Plate* plate);
-    bool IsWandering() const { return state_ == State::Wandering; }
-    bool IsAttachedToLane() const { return state_ == State::Moving || state_ == State::Eating; }
-    bool IsExited() const { return state_ == State::Exited; }
 
+    bool Possess();
+    void Exorcise();
+
+    bool IsAttachedToLane() const { return state_ == State::Moving || state_ == State::Eating || state_ == State::Possessed; }
+
+    bool IsWandering() const { return state_ == State::Wandering; }
+    bool IsExited() const { return state_ == State::Exited; }
     bool IsEating() const { return state_ == State::Eating; }
     bool IsSatisfied() const { return state_ == State::Eating && pEater_ && pEater_->IsSatisfied(); }
+    bool IsPossessed() const { return state_ == State::Possessed; }
 
 private:
 
@@ -81,6 +87,9 @@ private:
     void ApplyAnimation();
 
     Tako::Model* GetModel() const;
+
+    void EnterPossessed();
+    void UpdatePossessed();
 
 private:
 

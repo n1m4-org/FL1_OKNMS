@@ -1,0 +1,46 @@
+{
+  "id": 3378772587,
+  "type": "Actor",
+  "parent": 14,
+  "properties": {
+    "active": true,
+    "name": "Wall_x+",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [0.1, 1.0, 1.0],
+      "translate": [1.6, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "ColliderComponent": {
+      "type": "ColliderComponent",
+      "order": 1,
+      "properties": {
+        "friction": 0.5,
+        "height": 2.0,
+        "isTrigger": false,
+        "layer": 31,
+        "model": "",
+        "offset": [0.0, 0.0, 0.0],
+        "radius": 1.0,
+        "restitution": 0.0,
+        "shape": "Mesh",
+        "size": [1.0, 1.0, 1.0]
+      }
+    },
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "EngineResources/Model/white_cube.gltf",
+        "offset": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": false
+      }
+    }
+  }
+}

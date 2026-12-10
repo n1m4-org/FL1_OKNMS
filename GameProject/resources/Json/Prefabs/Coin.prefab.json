@@ -1,0 +1,63 @@
+{
+  "actors": [
+    {
+      "id": 1,
+      "type": "Actor",
+      "properties": {
+        "active": true,
+        "name": "Coin",
+        "tags": [],
+        "transform": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [0.3, 0.3, 0.3],
+          "translate": [0.0, 2.5, 0.0]
+        }
+      },
+      "components": {
+        "ColliderComponent": {
+          "type": "ColliderComponent",
+          "order": 1,
+          "properties": {
+            "friction": 0.5,
+            "height": 2.0,
+            "isTrigger": false,
+            "layer": 31,
+            "model": "",
+            "offset": [0.0, 0.0, 0.0],
+            "radius": 1.0,
+            "restitution": 0.0,
+            "shape": "ConvexHull",
+            "size": [1.0, 1.0, 1.0]
+          }
+        },
+        "MeshComponent": {
+          "type": "MeshComponent",
+          "order": 0,
+          "properties": {
+            "model": "coin/coin.gltf",
+            "offset": {
+              "rotate": [0.0, 0.0, 0.0],
+              "scale": [1.0, 1.0, 1.0],
+              "translate": [0.0, 0.0, 0.0]
+            },
+            "visible": true
+          }
+        },
+        "RigidbodyComponent": {
+          "type": "RigidbodyComponent",
+          "order": 2,
+          "properties": {
+            "type": "Dynamic",
+            "angularDamping": 0.05,
+            "centerOfMass": [0.0, 0.0, 0.0],
+            "gravityScale": 1.0,
+            "isContinuous": false,
+            "linearDamping": 0.05,
+            "lockedAxes": 0,
+            "mass": 1.0
+          }
+        }
+      }
+    }
+  ]
+}
