@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include <Vector3.h>
 
 
@@ -37,7 +39,7 @@ public:
 
     bool IsAttachedTo(Kamisama* kamisama) const { return pKamisama_ == kamisama; }
 
-    void ReceiveInput(float amount) const;
+    void ReceiveInput(uint32_t amount) const;
 
     bool HasAkuryo() const { return pAkuryo_ != nullptr; }
 
