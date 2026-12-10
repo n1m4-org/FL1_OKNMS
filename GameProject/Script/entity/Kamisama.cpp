@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include "Source/event/KamisamaEvent.h"
 #include "Source/event/ScoreEvent.h"
 #include "Source/system/EventListener.h"
 
@@ -20,11 +21,6 @@ namespace
     static constexpr Vector3 kWanderCenter = { 0.0f, 0.0f, 0.0f };
     static constexpr Vector3 kWanderRectMin = { -30.0f, 0.0f, -10.0f };
     static constexpr Vector3 kWanderRectMax = { 30.0f, 0.0f, 20.0f };
-
-    static constexpr float kWanderWaitTimeMin = 2.0f; // 徘徊中の待機時間の最小値
-    static constexpr float kWanderWaitTimeMax = 5.0f; // 徘徊中の待機時間の最大値
-
-    static constexpr float kAnimationBlendTime = 0.1f;  // アニメーションを切り替えるときに、前の動きから移る時間（秒）
 }
 
 void Kamisama::Tick(float deltaTime)
@@ -160,7 +156,7 @@ void Kamisama::UpdateWandering(float deltaTime)
         PlayAnimation(idleAnimation_);  // 立ち止まって待つ
         // wanderWaitStateを用意するのを検討
         if (wanderWaitElapsed_ == 0.0f)// 初回の待機時間を設定
-            wanderWaitTime_ = RandomEngine::GetInstance()->GetFloat(kWanderWaitTimeMin, kWanderWaitTimeMax); // 2秒から5秒のランダムな待機時間
+            wanderWaitTime_ = RandomEngine::GetInstance()->GetFloat(std::min(wanderWaitTimeMin_, wanderWaitTimeMax_), std::max(wanderWaitTimeMin_, wanderWaitTimeMax_)); // 最小と最大の間のランダムな待機時間
         wanderWaitElapsed_ += deltaTime;
         if (wanderWaitTime_ > wanderWaitElapsed_)
         {
@@ -284,6 +280,16 @@ void Kamisama::EnterExiting()
         const float side = GetOwner()->GetTransform().translate.x < 0.0f?-1.0f:1.0f;
         exitDelay_    = badExitDelay_;
         exitVelocity_ = { side * badExitSpeed_, 0.0f, 0.0f };
+        // はけていく方向を向く
+        FaceDirection(exitVelocity_);
+
+        // 怒って帰るときは知らせる（スコアはなし、コンボはリセット）。
+        // ここでは状態がもう Exiting なので、IsAngry ではなく回数を直接見る
+        const bool angry = pEater_ && angryMissedBites_ <= pEater_->GetMissedBites();
+        if (angry)
+        {
+            EventListener::GetInstance()->Publish(Event::KamisamaAngry{});
+        }
     }
 
     if (!pEater_) return;
@@ -386,7 +392,7 @@ void Kamisama::ApplyAnimation()
         return;
     }
     // 前の動きから少しずつ移る（再生時間も頭に戻る）
-    model->SetAnimation(desiredAnimation_, kAnimationBlendTime);
+    model->SetAnimation(desiredAnimation_, animationBlendTime_);
     appliedAnimation_ = desiredAnimation_;
     restartAnimation_ = false;
 }

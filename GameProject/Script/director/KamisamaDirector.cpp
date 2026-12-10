@@ -202,7 +202,8 @@ bool KamisamaDirector::ShouldExit(const Kamisama& kamisama) const
 {
     if(!kamisama.IsEating()) return false;
 
-    return kamisama.IsSatisfied();
+    // 満足したら帰る。賽銭がなくて何回も食べられなかったら怒って帰る
+    return kamisama.IsSatisfied() || kamisama.IsAngry();
 }
 
 void KamisamaDirector::UpdateAutoSpawn(float deltaTime)

@@ -151,6 +151,7 @@
     <ClInclude Include="Script\system\timelimit\TimeLimit.h" />
     <ClInclude Include="Script\system\timelimit\TimeLimitView.h" />
     <ClInclude Include="Source\event\ScoreEvent.h" />
+    <ClInclude Include="Source\event\KamisamaEvent.h" />
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h" />
     <ClInclude Include="Source\system\node\BTUILayout.h" />
     <ClInclude Include="Source\system\timelimit\node\BTTimeLimitTimeCondition.h" />

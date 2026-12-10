@@ -311,6 +311,9 @@
     <ClInclude Include="Source\event\ScoreEvent.h">
       <Filter>Source\event</Filter>
     </ClInclude>
+    <ClInclude Include="Source\event\KamisamaEvent.h">
+      <Filter>Source\event</Filter>
+    </ClInclude>
     <ClInclude Include="Source\system\node\BTAnimationPlayer.h">
       <Filter>Source\system\node</Filter>
     </ClInclude>
