@@ -29,12 +29,12 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 5.4,
+            "amount": 7.0,
             "gauge": {
               "actor": 2
             },
-            "interval": 1.6,
-            "percentMul": 1.0,
+            "interval": 2.5,
+            "percentMul": 1.4,
             "script": "Eater"
           }
         },
@@ -46,11 +46,13 @@
             "badExitDelay": 0.5,
             "badExitSpeed": 10.0,
             "eatAnimation": "eat",
+            "eatAnimationSpeed": 1.0,
             "exitMoveTime": 2.0,
             "goodAnimation": "good",
             "goodExitDelay": 0.5,
             "goodExitSpeed": 20.0,
             "idleAnimation": "idle",
+            "possessedAnimationSpeed": 0.5,
             "script": "Kamisama",
             "walkAnimation": "walk",
             "wanderSpeed": 1.0
@@ -67,7 +69,10 @@
               "translate": [0.0, 2.9, 0.0]
             },
             "renderSettings": {
-              "Material": ""
+              "Material": "",
+              "Textures": {
+                "gTexture": "kamisama2/eyes.png"
+              }
             },
             "visible": true
           }
@@ -113,7 +118,8 @@
           "type": "ScriptComponent",
           "order": 1,
           "properties": {
-            "script": "SatisfactionGauge"
+            "script": "SatisfactionGauge",
+            "texture": "kamisamaGauge.png"
           }
         }
       }
