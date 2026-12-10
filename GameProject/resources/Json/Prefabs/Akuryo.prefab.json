@@ -35,7 +35,9 @@
           "order": 1,
           "properties": {
             "approachDuration": 1.5,
-            "maxHp": 3,
+            "damageColor": [1.0, 0.0, 0.0, 1.0],
+            "damageFlashTime": 0.2,
+            "maxHp": 15,
             "possessOffset": [0.0, 4.7, 2.0],
             "script": "Akuryo"
           }

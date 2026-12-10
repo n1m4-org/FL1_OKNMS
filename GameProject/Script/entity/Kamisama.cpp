@@ -24,7 +24,7 @@ namespace
     static constexpr float kWanderWaitTimeMin = 2.0f; // 徘徊中の待機時間の最小値
     static constexpr float kWanderWaitTimeMax = 5.0f; // 徘徊中の待機時間の最大値
 
-    static constexpr float kAnimationBlendTime = 0.5f;  // アニメーションを切り替えるときに、前の動きから移る時間（秒）
+    static constexpr float kAnimationBlendTime = 0.1f;  // アニメーションを切り替えるときに、前の動きから移る時間（秒）
 }
 
 void Kamisama::Tick(float deltaTime)
@@ -228,9 +228,11 @@ void Kamisama::UpdateMoving(float deltaTime)
 
 void Kamisama::EnterEating()
 {
-    PlayAnimation(eatAnimation_);
+    // 1 口目を食べるまでは待つ。eatは食べた瞬間だけ流す
+    PlayAnimation(idleAnimation_);
     if (!pEater_)
         return;
+    pEater_->ConsumeBite();   // bittenフラグのリセット
     pEater_->Activate(true);
     FaceDirection(Tako::Vector3(0, 0, -1.f));
 
@@ -238,8 +240,25 @@ void Kamisama::EnterEating()
 
 void Kamisama::UpdateEating()
 {
-    // 食事中の処理
-    // アニメーションやゲージの更新イベントなどをここで処理する
+    if (!pEater_) return;
+
+    // 1口食べたらeatを頭から流す（前のeatがまだ途中でも流し直す）。
+    // 皿に賽銭がなければ食べられず印も立たないので、idle のまま待つ
+    if (pEater_->ConsumeBite())
+    {
+        PlayAnimation(eatAnimation_, true);
+        return;
+    }
+
+    // eat を流し終えたら、次の1口まで待つ
+    if (desiredAnimation_ == eatAnimation_)
+    {
+        const Tako::Model* model = GetModel();
+        if (!model || model->IsAnimationFinished(eatAnimation_))
+        {
+            PlayAnimation(idleAnimation_);
+        }
+    }
 }
 
 void Kamisama::EnterExiting()
@@ -316,9 +335,10 @@ void Kamisama::FaceDirection(const Tako::Vector3& direction)
 
     GetOwner()->GetTransform().rotate.y = std::atan2(direction.x, direction.z);
 }
-void Kamisama::PlayAnimation(const std::string& name)
+void Kamisama::PlayAnimation(const std::string& name, bool restart)
 {
     desiredAnimation_ = name;
+    restartAnimation_ = restartAnimation_ || restart;
 }
 
 void Kamisama::ApplyAnimation()
@@ -343,23 +363,32 @@ void Kamisama::ApplyAnimation()
     // モデルが読み直されたら、ループの設定からやり直す
     if (model != appliedModel_) 
     {
-        // good / bad は 1 回だけ流す（それ以外はエンジンの既定どおりループ）
+        // eat / good / bad は 1 回だけ流す（それ以外はエンジンの既定どおりループ）
+        model->SetAnimationLoop(eatAnimation_, false);
         model->SetAnimationLoop(goodAnimation_, false);
         model->SetAnimationLoop(badAnimation_, false);
         // 読み直したモデルは名前順で先頭の動きになっているので、すぐ切り替える
         model->SetAnimation(desiredAnimation_);
         appliedModel_     = model;
         appliedAnimation_ = desiredAnimation_;
+        restartAnimation_ = false;
         return;
     }
 
     if (appliedAnimation_ == desiredAnimation_)
     {
+        // 同じ動きを頭から流し直す（切り替え時間つきの SetAnimation は同じ名前だと何もしないので、こちらを使う）
+        if (restartAnimation_)
+        {
+            model->SetAnimation(desiredAnimation_);
+            restartAnimation_ = false;
+        }
         return;
     }
-    // 前の動きから少しずつ移る
+    // 前の動きから少しずつ移る（再生時間も頭に戻る）
     model->SetAnimation(desiredAnimation_, kAnimationBlendTime);
     appliedAnimation_ = desiredAnimation_;
+    restartAnimation_ = false;
 }
 
 Tako::Model* Kamisama::GetModel() const

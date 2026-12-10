@@ -82,7 +82,8 @@ private:
     void FaceDirection(const Tako::Vector3& direction);
 
     // 次のアニメーションを決める
-    void PlayAnimation(const std::string& name);
+    // restart が true なら、同じ動きでも頭から流し直す
+    void PlayAnimation(const std::string& name, bool restart = false);
 
     void ApplyAnimation();
 
@@ -140,6 +141,8 @@ private:
     // 最後にモデルへ渡したアニメーションとモデル（モデルが読み直されたら渡し直す）
     std::string appliedAnimation_;
     const Tako::Model* appliedModel_ = nullptr;
+    // 同じ動きでも頭から流し直す（eat を 1 口ごとに流すため）
+    bool restartAnimation_ = false;
     /// 退場のパラメータ（神様ごとにプレハブで変える）
     TPROPERTY(Edit, ClampMin = 0, Speed = 0.05, Tooltip = "good（満足）を流し始めてから、上へ動かし始めるまでの時間（秒）")
     float goodExitDelay_ = 0.5f;
