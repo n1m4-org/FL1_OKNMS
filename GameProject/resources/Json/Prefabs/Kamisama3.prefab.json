@@ -19,11 +19,11 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 2,
+            "amount": 4,
             "gauge": {
               "actor": 2
             },
-            "interval": 1.74,
+            "interval": 0.5,
             "percentMul": 1.6,
             "script": "Eater"
           }
@@ -34,6 +34,9 @@
           "properties": {
             "clear": 14.0,
             "drag": 3.0,
+            "fog": {
+              "actor": 0
+            },
             "radius": 1.2,
             "reach": 1.2,
             "script": "FogDisturber"
@@ -151,7 +154,7 @@
         "name": "SatisfactionGauge",
         "tags": [],
         "transform": {
-          "rotate": [-1.5707964, 0.0, 0.0],
+          "rotate": [-1.3707963, -1.4307597, 0.0],
           "scale": [3.0, 1.0, 3.0],
           "translate": [0.0, 4.0, 0.0]
         }

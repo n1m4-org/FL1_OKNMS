@@ -8,9 +8,9 @@
         "name": "Kamisama",
         "tags": [],
         "transform": {
-          "rotate": [0.0, 0.0, 0.0],
+          "rotate": [0.0, 1.8353577, 0.0],
           "scale": [1.0, 1.0, 1.0],
-          "translate": [0.0, 0.0, 0.0]
+          "translate": [18.783936, 0.0, 5.0371137]
         }
       },
       "components": {
@@ -19,7 +19,7 @@
           "order": 2,
           "properties": {
             "active": false,
-            "amount": 10,
+            "amount": 30,
             "gauge": {
               "actor": 2
             },
@@ -34,6 +34,9 @@
           "properties": {
             "clear": 14.0,
             "drag": 3.0,
+            "fog": {
+              "actor": 0
+            },
             "radius": 2.5,
             "reach": 1.2,
             "script": "FogDisturber"
@@ -144,7 +147,7 @@
         "name": "SatisfactionGauge",
         "tags": [],
         "transform": {
-          "rotate": [0.0, 0.0, 0.0],
+          "rotate": [-1.3707963, -1.8353577, 0.0],
           "scale": [3.0, 1.0, 3.0],
           "translate": [0.0, 4.0, 0.0]
         }
