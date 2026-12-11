@@ -48,6 +48,7 @@ void Kamisama::AttachToLane(const Tako::Vector3& target, Plate* plate)
     targetPosition_.y = GetOwner()->GetTransform().translate.y; // Y座標は現在の位置を維持
 
     if (pEater_) pEater_->SetPlate(plate);
+    pPlate_ = plate;
 
     ChangeState(State::Moving);
 }
@@ -235,6 +236,8 @@ void Kamisama::UpdateEating()
 {
     if (!pEater_) return;
 
+    ApplyPlateTempo();
+
     // 1口食べたらeatを頭から流す（前のeatがまだ途中でも流し直す）。
     // 皿に賽銭がなければ食べられず印も立たないので、idle のまま待つ
     if (pEater_->ConsumeBite())
@@ -290,9 +293,12 @@ void Kamisama::EnterExiting()
         }
     }
 
+    pPlate_ = nullptr;
+
     if (!pEater_) return;
     pEater_->Activate(false);
     pEater_->SetPlate(nullptr);
+    pEater_->SetAdditionalBpm(0.f);
 }
 
 void Kamisama::UpdateExiting(float deltaTime)
@@ -329,6 +335,14 @@ void Kamisama::EnterPossessed()
 
 void Kamisama::UpdatePossessed()
 {
+}
+
+void Kamisama::ApplyPlateTempo()
+{
+    if (!pPlate_ || !pEater_) return;
+
+    const uint32_t steps = std::min(pPlate_->GetAmount() / coinsPerTempoStep_, maxTempoSteps_);
+    pEater_->SetAdditionalBpm(static_cast<float>(steps) * bpmPerTempoStep_);
 }
 
 void Kamisama::FaceDirection(const Tako::Vector3& direction)

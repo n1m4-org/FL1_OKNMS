@@ -95,6 +95,9 @@ private:
     void EnterPossessed();
     void UpdatePossessed();
 
+    // 皿の枚数の段階が変わったら、食べるテンポを上げ下げする
+    void ApplyPlateTempo();
+
 private:
 
     State state_ = State::Wandering;
@@ -133,6 +136,16 @@ private:
     // 
     Eater* pEater_ = nullptr;
 
+    Plate* pPlate_ = nullptr;
+
+    TPROPERTY(Edit, ClampMin = 1, Tooltip = "テンポを 1 段階上げる皿の枚数")
+    uint32_t coinsPerTempoStep_ = 10;
+
+    TPROPERTY(Edit, Speed = 0.5, Tooltip = "1 段階で上げる BPM")
+    float bpmPerTempoStep_ = 10.f;
+
+    TPROPERTY(Edit, ClampMin = 0, Tooltip = "テンポを上げる段階の上限")
+    uint32_t maxTempoSteps_ = 3;
 
     // モデルファイルごとにアニメーション名が異なるため個別で設定
     TPROPERTY(Edit) std::string idleAnimation_ = "idle";
