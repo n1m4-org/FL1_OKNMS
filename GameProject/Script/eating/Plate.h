@@ -48,6 +48,8 @@ public:
     /** @brief 皿に賽銭が残っているか */
     bool HasOffering() const { return amount_ > 0.0f; }
 
+    uint32_t GetAmount() const { return amount_; }
+
 private:
     /** @brief コインを 1 枚、皿の上に落とす */
     void DropCoin();

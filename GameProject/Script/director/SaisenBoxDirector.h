@@ -40,7 +40,7 @@ private:
     uint32_t estimateIntervalMs_ = 90;
 
     TPROPERTY(Edit, ClampMin = 1, Tooltip = "1 回の ON で数える最大の枚数")
-    uint32_t estimateMaxCount_ = 3;
+    uint32_t estimateMaxCount_ = 10;
 
     TPROPERTY(Edit, Required, ActorWith = "LaneInput")
     Tako::ActorRef laneInput_;

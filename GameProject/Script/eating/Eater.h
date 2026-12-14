@@ -53,6 +53,9 @@ class Eater : public Tako::Script {
     bool suppress_ = false;
     float resumeInterval_ = 0.f;
 
+    // 基準のテンポに足している BPM
+    float additionalBpm_ = 0.f;
+
 #ifdef TAKO_EDITOR
     // デバッグメニュー用（保存しない）
     float debugTargetBpm_ = 120.f;
@@ -74,6 +77,9 @@ public: //メンバー関数
 
     void SetTempo(float sec, float time = 1.f);
     void SetTempoFromBpm(float bpm, float time = 1.f);
+
+    /** @brief 基準のテンポに足しておく BPM を決める。憑依中は止めたまま、払われたら足した分で戻る */
+    void SetAdditionalBpm(float bpm, float time = 1.f);
 
     /** @brief 食べる状態変更
      * @param active 食べるかbool
@@ -100,4 +106,7 @@ private:
     void Eat();
 
     void SlideTempo(float deltaTime);
+
+    /** @brief 今のテンポに BPM を足す（負なら下げる） */
+    void AddBpm(float bpm, float time);
 };

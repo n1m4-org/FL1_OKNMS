@@ -177,6 +177,24 @@ void Eater::SetTempoFromBpm(float bpm, float time)
     SetTempo(60.f / bpm, time);
 }
 
+void Eater::SetAdditionalBpm(float bpm, float time)
+{
+    if (bpm == additionalBpm_) return;
+
+    AddBpm(bpm - additionalBpm_, time);
+    additionalBpm_ = bpm;
+}
+
+void Eater::AddBpm(float bpm, float time)
+{
+    // スライド中は行き先のテンポに足す。憑依中は払われたあとのテンポに足す（SetTempo が止めたままにする）
+    float sec = interval_;
+    if (slideTarget_) sec = *slideTarget_;
+    if (suppress_) sec = resumeInterval_;
+
+    SetTempoFromBpm(std::max(60.f / sec + bpm, kMinBpm), time);
+}
+
 void Eater::Activate(bool active)
 {
     active_ = active;

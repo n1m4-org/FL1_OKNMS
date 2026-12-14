@@ -18,7 +18,7 @@
       "order": 0,
       "properties": {
         "estimateIntervalMs": 90,
-        "estimateMaxCount": 3,
+        "estimateMaxCount": 10,
         "laneInput": {
           "actor": 4126786836
         },
