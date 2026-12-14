@@ -1,0 +1,30 @@
+{
+  "id": 4005929003,
+  "type": "Actor",
+  "parent": 19,
+  "properties": {
+    "active": true,
+    "name": "Pipe1",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.5, 1.5, 1.5],
+      "translate": [-5.0, 8.138021, -30.0]
+    }
+  },
+  "components": {
+    "MeshComponent": {
+      "type": "MeshComponent",
+      "order": 0,
+      "properties": {
+        "model": "Pipe/pipe.gltf",
+        "offset": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        },
+        "visible": true
+      }
+    }
+  }
+}
