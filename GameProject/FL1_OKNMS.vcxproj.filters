@@ -58,9 +58,6 @@
     <ClCompile Include="Script\system\combo\ComboManager.cpp">
       <Filter>Script\system\combo</Filter>
     </ClCompile>
-    <ClCompile Include="Script\system\combo\ComboView.cpp">
-      <Filter>Script\system\combo</Filter>
-    </ClCompile>
     <ClCompile Include="Script\system\event\EventDispatcher.cpp">
       <Filter>Script\system\event</Filter>
     </ClCompile>
@@ -142,6 +139,8 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Script\director\HappyObjectDirector.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -305,9 +304,6 @@
     <ClInclude Include="Script\system\combo\ComboManager.h">
       <Filter>Script\system\combo</Filter>
     </ClInclude>
-    <ClInclude Include="Script\system\combo\ComboView.h">
-      <Filter>Script\system\combo</Filter>
-    </ClInclude>
     <ClInclude Include="Script\system\event\EventDispatcher.h">
       <Filter>Script\system\event</Filter>
     </ClInclude>
@@ -401,5 +397,7 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Script\director\HappyObjectDirector.h" />
+    <ClInclude Include="Source\utility\ShuffleArray.h" />
   </ItemGroup>
 </Project>
