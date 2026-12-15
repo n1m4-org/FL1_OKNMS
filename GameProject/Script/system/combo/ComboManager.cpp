@@ -1,6 +1,6 @@
 #include "ComboManager.h"
 #include <Actor.h>
-#include <system/combo/ComboView.h>
+
 #include <event/TimeLimitEvent.h>
 
 
@@ -27,13 +27,6 @@ void ComboManager::EndPlay()
 
 void ComboManager::ApplyToView()
 {
-    auto pActor = GetOwner()->Resolve(viewActor_);
-    if (!pActor) return;
-
-    auto pScript = pActor->GetScript<ComboView>();
-    if (!pScript) return;
-
-    pScript->Apply(combo_);
 }
 
 void  ComboManager::AddCombo(uint32_t val)

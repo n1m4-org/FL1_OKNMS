@@ -1,0 +1,70 @@
+{
+  "duration": 0.550000011920929,
+  "events": [],
+  "loop": "Once",
+  "tracks": [
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.1499999761581421,
+          "value": 1.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.550000011920929,
+          "value": 1.0
+        }
+      ],
+      "property": "ScaleX",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "InCubic",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "InOutQuart",
+          "time": 0.1499999761581421,
+          "value": 3.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.550000011920929,
+          "value": 1.0
+        }
+      ],
+      "property": "ScaleY",
+      "target": ""
+    },
+    {
+      "keys": [
+        {
+          "ease": "OutCubic",
+          "time": 0.0,
+          "value": 0.0
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.1499999761581421,
+          "value": 1.5
+        },
+        {
+          "ease": "OutCubic",
+          "time": 0.550000011920929,
+          "value": 1.0
+        }
+      ],
+      "property": "ScaleZ",
+      "target": ""
+    }
+  ]
+}

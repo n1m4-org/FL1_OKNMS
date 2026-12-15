@@ -1,0 +1,33 @@
+{
+  "id": 615907244,
+  "type": "Actor",
+  "parent": 2788916640,
+  "properties": {
+    "active": true,
+    "name": "HappyObjectDirector",
+    "tags": [],
+    "transform": {
+      "rotate": [0.0, -0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "translate": [0.0, 0.0, 0.0]
+    }
+  },
+  "components": {
+    "Script": {
+      "type": "ScriptComponent",
+      "order": 0,
+      "properties": {
+        "happyObjectModelPathes": ["kadomatu/kadomatu.gltf", "manekineko/manekineko.gltf", "kagamimochi/kagamimochi.gltf"],
+        "prefabScaleOverride": [1.0, 1.0, 1.0],
+        "script": "HappyObjectDirector",
+        "snapOffset": 0.0,
+        "snapWidth": 2.0,
+        "spawnAnimationName": "AnimHappyObjectSpawn",
+        "spawnRangeX": [-20.0, 20.0],
+        "spawnWidthZ": 74.9,
+        "spawnY": 1.0,
+        "spawnZ": 5.0
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "actors": [
+    {
+      "id": 1,
+      "type": "Actor",
+      "properties": {
+        "active": true,
+        "name": "Pf_HappyObject",
+        "tags": [],
+        "transform": {
+          "rotate": [0.0, 0.0, 0.0],
+          "scale": [1.0, 1.0, 1.0],
+          "translate": [0.0, 0.0, 0.0]
+        }
+      },
+      "components": {
+        "MeshComponent": {
+          "type": "MeshComponent",
+          "order": 0,
+          "properties": {
+            "model": "",
+            "offset": {
+              "rotate": [0.0, -1.5707964, 0.0],
+              "scale": [1.0, 1.0, 1.0],
+              "translate": [0.0, 0.0, 0.0]
+            },
+            "visible": true
+          }
+        }
+      }
+    }
+  ]
+}
