@@ -17,6 +17,7 @@
       "type": "ScriptComponent",
       "order": 0,
       "properties": {
+        "despawnInterval": 0.3,
         "happyObjectModelPathes": ["kadomatu/kadomatu.gltf", "manekineko/manekineko.gltf", "kagamimochi/kagamimochi.gltf"],
         "prefabScaleOverride": [1.0, 1.0, 1.0],
         "script": "HappyObjectDirector",

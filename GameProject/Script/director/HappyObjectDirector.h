@@ -28,17 +28,32 @@ public:
 
 #ifdef TAKO_EDITOR
     bool DrawCustomImGui() override;
-#endif // TAKO_EDITOR
+#endif
+
+    /// 生成済みのHappyObjectをすべて破壊する
+    void DestroyAll();
 
 private:
     using SnapId = int;
 
+    /// HappyObjectを生成する
     void Spawn();
+
+    /// 設定されたモデルからランダムに選択してメッシュコンポーネントに設定する
     void SetRandomModel(Tako::MeshComponent* component);
-    Tako::Vector3 GenerateRandomPosition();
+
+    /// ランダムな座標を生成する
+    Tako::Vector3 GeneratePosition();
+
+    /// スナップ幅が有効な場合、スナップIDの残りからランダムにX座標を取得する
     std::optional<float> PickSpawnX();
+
+    /// スナップ幅が有効な場合、スナップIDとX座標の対応表を作成する
     void CreateSnappedTable();
+
+    /// デバッグ用のスナップテーブル表示用のウィジェット
     void ImGuiSnapTable();
+
 
     TPROPERTY(Edit, Tooltip = "生成範囲 X軸")
     Tako::Vector2 spawnRangeX_ = {};
@@ -67,6 +82,10 @@ private:
     TPROPERTY(Edit, Asset = "AnimationClip", Tooltip = "生成時に再生するアニメーション名（空欄なら再生しない）")
     std::string spawnAnimationName_ = "";
 
+    TPROPERTY(Edit, Tooltip = "まとめて消すときのデスポーン間隔")
+    float despawnInterval_ = 0.0f;
+
+    // 生成済みのHappyObjectを管理する配列
     std::vector<Tako::Actor*> happyObjects_;
     
     // 生成済みのX座標を管理するテーブル。スナップ幅が有効な場合に使用する

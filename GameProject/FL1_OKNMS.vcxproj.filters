@@ -142,6 +142,9 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
+    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
+    <ClCompile Include="Script\director\HappyObjectDirector.cpp" />
+    <ClCompile Include="Script\presentation\Despawner.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -404,5 +407,8 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
+    <ClInclude Include="Script\director\HappyObjectDirector.h" />
+    <ClInclude Include="Source\utility\ShuffleArray.h" />
+    <ClInclude Include="Script\presentation\Despawner.h" />
   </ItemGroup>
 </Project>

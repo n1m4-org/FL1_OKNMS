@@ -21,6 +21,7 @@
         false
       ],
       "locked": true,
+      "maskId": 0,
       "name": "control",
       "pivot": [
         0.5,
@@ -89,7 +90,8 @@
         false
       ],
       "locked": false,
-      "name": "TItle",
+      "maskId": 2,
+      "name": "title",
       "pivot": [
         0.5,
         0.5

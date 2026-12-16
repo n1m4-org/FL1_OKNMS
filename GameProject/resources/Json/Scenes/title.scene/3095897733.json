@@ -1,6 +1,7 @@
 {
   "id": 3095897733,
   "type": "Actor",
+  "parent": 164143397,
   "properties": {
     "active": true,
     "name": "Sky",

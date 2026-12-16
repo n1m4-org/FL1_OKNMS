@@ -74,6 +74,7 @@
     <ClCompile Include="Script\director\HappyObjectDirector.cpp" />
     <ClCompile Include="Script\director\TransitionToGame.cpp" />
     <ClCompile Include="Script\model\Torii.cpp" />
+    <ClCompile Include="Script\presentation\Despawner.cpp" />
     <ClCompile Include="Source\flow\GameFlow.cpp" />
     <ClCompile Include="Script\director\GameFlowManager.cpp" />
     <ClCompile Include="Script\director\SaisenBoxDirector.cpp" />
@@ -113,6 +114,7 @@
     <ClInclude Include="Script\director\HappyObjectDirector.h" />
     <ClInclude Include="Script\director\TransitionToGame.h" />
     <ClInclude Include="Script\model\Torii.h" />
+    <ClInclude Include="Script\presentation\Despawner.h" />
     <ClInclude Include="Source\flow\GameFlow.h" />
     <ClInclude Include="Script\director\GameFlowManager.h" />
     <ClInclude Include="Source\flow\GameFlowContext.h" />
