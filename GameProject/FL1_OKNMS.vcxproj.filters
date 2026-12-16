@@ -10,6 +10,9 @@
     <ClCompile Include="Script\model\Torii.cpp">
       <Filter>Script\model</Filter>
     </ClCompile>
+    <ClCompile Include="Script\presentation\Despawner.cpp">
+      <Filter>Script\presentation</Filter>
+    </ClCompile>
     <ClCompile Include="Source\flow\GameFlow.cpp">
       <Filter>Source\flow</Filter>
     </ClCompile>
@@ -142,9 +145,6 @@
     <ClCompile Include="Source\utility\imgui\ImWidgetWrapper.cpp">
       <Filter>Source\utility\imgui</Filter>
     </ClCompile>
-    <ClCompile Include="$(IntDir)TakoReflection.gen.cpp" />
-    <ClCompile Include="Script\director\HappyObjectDirector.cpp" />
-    <ClCompile Include="Script\presentation\Despawner.cpp" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="Script">
@@ -170,6 +170,9 @@
     </Filter>
     <Filter Include="Script\model">
       <UniqueIdentifier>{a0847006-5c10-436e-91f6-9af69f513361}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Script\presentation">
+      <UniqueIdentifier>{b72927a2-aa24-45e8-a0d4-becfb3ae5866}</UniqueIdentifier>
     </Filter>
     <Filter Include="Script\system">
       <UniqueIdentifier>{2e17388b-f75b-4482-817a-8b4a645e519e}</UniqueIdentifier>
@@ -235,6 +238,9 @@
     </ClInclude>
     <ClInclude Include="Script\model\Torii.h">
       <Filter>Script\model</Filter>
+    </ClInclude>
+    <ClInclude Include="Script\presentation\Despawner.h">
+      <Filter>Script\presentation</Filter>
     </ClInclude>
     <ClInclude Include="Source\flow\GameFlow.h">
       <Filter>Source\flow</Filter>
@@ -407,8 +413,5 @@
     <ClInclude Include="Source\utility\imgui\ImWidgetWrapper.h">
       <Filter>Source\utility\imgui</Filter>
     </ClInclude>
-    <ClInclude Include="Script\director\HappyObjectDirector.h" />
-    <ClInclude Include="Source\utility\ShuffleArray.h" />
-    <ClInclude Include="Script\presentation\Despawner.h" />
   </ItemGroup>
 </Project>
