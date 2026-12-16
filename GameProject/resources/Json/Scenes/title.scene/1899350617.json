@@ -3,7 +3,7 @@
   "type": "Actor",
   "properties": {
     "active": true,
-    "name": "PostEffectOverall",
+    "name": "PostEffectTitle",
     "tags": [],
     "transform": {
       "rotate": [0.0, -0.0, 0.0],
@@ -16,7 +16,7 @@
       "type": "PostProcessComponent",
       "order": 0,
       "properties": {
-        "profile": "Overall"
+        "profile": "Title"
       }
     }
   }

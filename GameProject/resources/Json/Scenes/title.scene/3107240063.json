@@ -1,6 +1,7 @@
 {
   "id": 3107240063,
   "type": "Actor",
+  "parent": 164143397,
   "properties": {
     "active": true,
     "name": "Torii",
@@ -24,6 +25,7 @@
         },
         "renderSettings": {
           "CastShadow": false,
+          "MaskId": 1,
           "Values": {
             "enableHighlight": 1,
             "shininess": 24.0

@@ -26,6 +26,14 @@
             },
             "visible": true
           }
+        },
+        "Script": {
+          "type": "ScriptComponent",
+          "order": 1,
+          "properties": {
+            "clipName": "AnimHappyObjectDestroy",
+            "script": "Despawner"
+          }
         }
       }
     }

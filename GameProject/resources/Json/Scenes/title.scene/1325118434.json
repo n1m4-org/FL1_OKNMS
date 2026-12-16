@@ -1,9 +1,10 @@
 {
   "id": 1325118434,
   "type": "Actor",
+  "parent": 164143397,
   "properties": {
     "active": true,
-    "name": "Mesh",
+    "name": "Manekineko",
     "tags": [],
     "transform": {
       "rotate": [0.0, -0.0, 0.0],
@@ -21,6 +22,9 @@
           "rotate": [0.0, -2.0420353, 0.0],
           "scale": [1.0, 1.0, 1.0],
           "translate": [0.0, 0.0, 0.0]
+        },
+        "renderSettings": {
+          "MaskId": 1
         },
         "visible": true
       }

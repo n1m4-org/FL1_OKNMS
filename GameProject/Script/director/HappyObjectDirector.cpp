@@ -14,7 +14,11 @@
 #ifdef TAKO_EDITOR
 #include <utility/imgui/ImWidgetWrapper.h>
 #endif // TAKO_EDITOR
+
+#include <algorithm>
 #include <cmath>
+#include <Script/presentation/Despawner.h>
+
 
 using namespace Tako;
 
@@ -54,11 +58,8 @@ bool HappyObjectDirector::DrawCustomImGui()
 
     if (ImGui::ButtonColored("Regenerate all", ImGui::blueHSV, { 0.0f, 50.0f }))
     {
-        for (auto* pHappyObject : happyObjects_)
-        {
-            pHappyObject->Destroy();
-        }
-        happyObjects_.clear();
+        DestroyAll();
+
         for (int i = 0; i < numSpawn_; ++i)
         {
             Spawn();
@@ -75,11 +76,7 @@ bool HappyObjectDirector::DrawCustomImGui()
 
     if (ImGui::ButtonColored("Destroy all", ImGui::redHSV, { 0.0f, 50.0f }))
     {
-        for (auto* pHappyObject : happyObjects_)
-        {
-            pHappyObject->Destroy();
-        }
-        happyObjects_.clear();
+        DestroyAll();
     }
 
     ImGui::EndDisabled();
@@ -139,6 +136,33 @@ bool HappyObjectDirector::DrawCustomImGui()
 
     return true;
 }
+
+void HappyObjectDirector::DestroyAll()
+{
+    std::ranges::sort(happyObjects_, std::greater{}, [](Actor* a)
+    {
+        return a->GetTransform().translate.x;
+    });
+
+    // デスポーンを少しだけ遅らせるため
+    float delay = 0.0f;
+
+    for (auto* pActor : happyObjects_)
+    {
+        if (auto d = pActor->GetScript<Despawner>())
+        {
+            d->Despawn(delay);
+            delay += despawnInterval_;
+        }
+        else
+        {
+            pActor->Destroy();
+        }
+    }
+
+    happyObjects_.clear();
+}
+
 #endif // TAKO_EDITOR
 
 
@@ -150,7 +174,7 @@ void HappyObjectDirector::Spawn()
 
     /// 座標をランダム生成して設定
     auto& tf = pHappyObject->GetTransform();
-    tf.translate = GenerateRandomPosition();
+    tf.translate = GeneratePosition();
 
 
     /// スケールを設定（オプション）
@@ -206,7 +230,7 @@ void HappyObjectDirector::SetRandomModel(Tako::MeshComponent* component)
     component->SetModel(modelPath);
 }
 
-Tako::Vector3 HappyObjectDirector::GenerateRandomPosition()
+Tako::Vector3 HappyObjectDirector::GeneratePosition()
 {
     Vector3 p = {};
 
